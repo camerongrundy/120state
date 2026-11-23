@@ -1239,6 +1239,12 @@
     .field input{width:100%}
   }
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.cell-head select.ctl-sel{font:inherit;font-size:12px;line-height:1.5;color:var(--text-2);background:var(--surface);
+  border:1px solid var(--border);border-radius:6px;padding:2px 22px 2px 7px;cursor:pointer;-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23484D57' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 6px center}
+.cell-head select.ctl-sel:hover{border-color:var(--border-2);color:var(--text)}
+.cell-head select.ctl-sel:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 </style>
 
 <style id="calypso-layer">
@@ -2306,6 +2312,65 @@ a.rp-tc:hover{text-decoration:underline;background:none}
 .rp-attsel{margin-left:auto;padding:6px 10px!important;gap:8px}
 .rp-attsel span{font-size:13px;color:var(--text-2)}
 .rp-attsel select{font-size:13px}
+
+/* ---- v2 hierarchy: groups, sections, labelled blocks, comment threads ---- */
+.rp-group{margin-top:0}
+.rp-group+.rp-group{margin-top:52px;padding-top:36px;border-top:1px solid var(--border-2)}
+.rp-group>.sec-head{font-size:22px;letter-spacing:-.01em;margin-bottom:16px}
+.rp-group>.sec-head small{font-size:13px;font-weight:500;color:var(--text-3)}
+.rp-sec+.rp-sec{margin-top:22px}
+.rp-sec-head{padding:20px 24px 18px;border-bottom:1px solid var(--border)}
+.rp-sec.is-na .rp-sec-head{border-bottom:0;padding-bottom:6px}
+.rp-sec-title h3{font-size:17px}
+.rp-sec-head .rp-q{border:0;margin:8px 0 0;padding:0;font-size:13px;color:var(--text-2);max-width:72ch}
+.rp-sec-body{padding:20px 24px 22px 66px;display:flex;flex-direction:column;gap:22px}
+.rp-sec.is-na .rp-sec-body{padding-top:4px}
+.rp-ov{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px}
+.rp-ov svg{flex:none}
+.rp-block .files{margin-top:0}
+.rp-block .rp-facts{margin-bottom:14px}
+
+/* comments: a tinted band so they read as their own layer */
+.rp-thread{background:var(--brand-tint);border-top:1px solid var(--border);padding:16px 24px 18px 66px}
+.rp-thread-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rp-thread-h .rp-ov{margin:0;color:var(--brand)}
+.rp-thread-h .btn-text{margin-left:auto;min-height:28px;padding:4px 8px}
+.rp-thread-list{display:flex;flex-direction:column;gap:10px}
+.rp-c{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px}
+.rp-c.is-rej{box-shadow:inset 3px 0 0 var(--crit)}
+.rp-c-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;line-height:1.5;color:var(--text-2)}
+.rp-c-h b{color:var(--text);font-weight:600;font-size:13px}
+.rp-c-h .when{margin-left:auto;color:var(--text-3)}
+.rp-kind{font-size:12px;font-weight:600;color:var(--text-2)}
+.rp-kind.rej{color:var(--crit)}
+.rp-c p{font-size:14px;line-height:1.55;color:var(--text);margin-top:8px;white-space:pre-wrap}
+.rp-c .rp-ed{font-size:12px;color:var(--text-3);margin-top:6px}
+.rp-c-f{display:flex;align-items:center;gap:10px;margin-top:10px;min-height:24px}
+.rp-c-f .vis{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3)}
+.rp-c-f .vis svg{flex:none}
+.rp-c-acts{margin-left:auto;display:flex;gap:2px}
+.rp-c-acts .btn-text{min-height:28px;padding:4px 8px;font-size:12px}
+.rp-c-ev{display:flex;align-items:center;gap:8px;background:none;border:0;padding:2px 2px;font-size:12px;color:var(--text-2)}
+.rp-c-ev svg{flex:none;color:var(--text-3)}
+.rp-thread .rp-compose{margin:12px 0 0}
+.rp-thread .rp-thread-list:empty{display:none}
+.rp-thread .rp-thread-list:empty + .rp-compose{margin-top:0}
+.rp-sec-foot .btn-text svg{flex:none}
+.rp-sec-foot .note{padding-left:6px}
+
+/* side outline: comment counts */
+.rp-toc a .cc{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--text-3);flex:none;font-variant-numeric:tabular-nums}
+.rp-det-foot{display:flex;flex-direction:column;gap:8px}
+/* status edge drawn above the tinted bands, so it runs the full height of the card */
+.rp-sec{position:relative}
+.rp-sec.is-rej,.rp-sec.is-carry{box-shadow:var(--shadow)}
+.rp-sec.is-rej::before,.rp-sec.is-carry::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;border-radius:var(--r) 0 0 var(--r);background:var(--crit);z-index:1}
+.rp-sec.is-carry::before{background:var(--warn)}
+/* comment pages */
+.rp-thread-pg{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:12px;color:var(--text-2)}
+.rp-thread-pg .pager{margin-left:auto;display:flex;align-items:center;gap:8px}
+.rp-thread-pg .pager button{padding:5px 12px;font-size:12px}
+.rp-thread-pg .pg-n{font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -2549,9 +2614,12 @@ a.rp-tc:hover{text-decoration:underline;background:none}
             <p class="caption">411,000 lines remain unknown. At the current pace the state clears them in 2031 — seven years past the LCRI deadline.</p>
           </div>
           <div class="cell">
-            <div class="cell-head"><h3>Utility material makeup</h3><span class="ctl">Unknown %</span></div>
+            <div class="cell-head"><h3>Utility material makeup</h3>
+              <select class="ctl ctl-sel" id="makeupMetric" aria-label="Measure systems by">
+                <option value="unk">Unknown %</option><option value="lead">Lead %</option>
+              </select></div>
             <div id="makeupBars"></div>
-            <p class="caption">1,442 systems report no unknown lines. 211 report that three quarters or more of their inventory is still unknown.</p>
+            <p class="caption" id="makeupCap">1,442 systems report no unknown lines. 211 report that three quarters or more of their inventory is still unknown.</p>
           </div>
         </div>
       </section>
@@ -2609,6 +2677,7 @@ a.rp-tc:hover{text-decoration:underline;background:none}
               </div>
             </div>
             <div class="syslist" id="morOverdue"></div>
+            <a class="card-link footer" href="#" data-go="mor-missed">View all outstanding facilities <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
           <div class="cell cell--link" data-go="mor-gaps" role="link" tabindex="0">
             <div class="cell-head"><h3>Data completeness</h3></div>
@@ -3362,13 +3431,7 @@ a.rp-tc:hover{text-decoration:underline;background:none}
         Each §141.84(c)(1) element is its own response block, in the same order as
         the 120Utility wizard and the generated PDF. Filled by renderRpReview(). -->
    <section class="view rv" id="view-rp-review" hidden>
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <button type="button" data-crumb="submissions">Submissions</button>
-      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <button type="button" id="rpCrumbTab">Replacement Plans</button>
-      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span aria-current="page" id="rpCrumbNow">Plan</span>
-    </nav>
+    <nav class="crumbs" aria-label="Breadcrumb" id="rpCrumbs"></nav>
     <header class="page-head" style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px">
       <div>
         <div class="br-title"><h1 id="rpTitle">Replacement Plan</h1><span id="rpStatus"></span></div>
@@ -4064,13 +4127,21 @@ a.rp-tc:hover{text-decoration:underline;background:none}
   $("unknownTrend").innerHTML = area([641,618,597,572,548,523,501,484,466,447,428,411], MONTHS,
     {color:C().dvNavy, min:400, max:650, lowLabel:"411k", highLabel:"641k", alt:"Unknown service lines remaining, twelve months"});
 
-  $("makeupBars").innerHTML = bars([
-    {label:"0% unknown", v:1442, tone:"ok"},
-    {label:"1–24%", v:98, tone:"accent"},
-    {label:"25–49%", v:74, tone:"accent"},
-    {label:"50–74%", v:78, tone:"warn"},
-    {label:"75–100%", v:211, tone:"crit"}
-  ]);
+  /* the same 1,903 systems, bucketed by share of lines still unknown or known lead */
+  var MAKEUP = {
+    unk:{rows:[{label:"0% unknown", v:1442, tone:"ok"}, {label:"1–24%", v:98, tone:"accent"}, {label:"25–49%", v:74, tone:"accent"},
+               {label:"50–74%", v:78, tone:"warn"}, {label:"75–100%", v:211, tone:"crit"}],
+         cap:"1,442 systems report no unknown lines. 211 report that three quarters or more of their inventory is still unknown."},
+    lead:{rows:[{label:"0% lead", v:1214, tone:"ok"}, {label:"1–24%", v:551, tone:"accent"}, {label:"25–49%", v:92, tone:"warn"},
+                {label:"50–74%", v:31, tone:"crit"}, {label:"75–100%", v:15, tone:"crit"}],
+         cap:"1,214 systems report no known lead lines. 46 report that half or more of their lines are lead."}
+  };
+  function renderMakeup(k){
+    $("makeupBars").innerHTML = bars(MAKEUP[k].rows);
+    $("makeupCap").textContent = MAKEUP[k].cap;
+  }
+  renderMakeup("unk");
+  $("makeupMetric").addEventListener("change", function(){ renderMakeup(this.value); });
 
   $("lslTrend").innerHTML = area([1120,1285,1340,980,860,1105,1420,1610,1755,1880,2140,2325], MONTHS,
     {color:C().sevHealthy, min:800, max:2400, lowLabel:"860", highLabel:"2,325", alt:"Lead service lines replaced per month"});
@@ -6501,7 +6572,7 @@ a.rp-tc:hover{text-decoration:underline;background:none}
     var r = baseSubs[brIx];
     var needReplace = r.lead + r.grr;
 
-    if (key === "slrp" && rpIndexOf(r.id) > -1){ closeDrawer(); rpOpen(rpIndexOf(r.id)); return; }
+    if (key === "slrp" && rpIndexOf(r.id) > -1){ closeDrawer(); rpOpen(rpIndexOf(r.id), {base:brIx}); return; }
     if (key === "slrp"){
       /* LCRI sets a 10% annual pace, so the schedule follows from the count rather
          than being carried as its own number. */
@@ -7288,8 +7359,8 @@ a.rp-tc:hover{text-decoration:underline;background:none}
      service line replacement plan by 11/01/2027. The state reviews it element by
      element: any rejected section rejects the plan, and the utility only sees the
      section comments once the Rejected decision is recorded. */
-  var RP_ME = "Cam Grundy", RP_TODAY = "11/16/2026";
-  var RP_ST = {"Submitted":"info", "Approved":"ok", "Rejected":"crit", "Voided":"neutral", "Not submitted":"warn"};
+  var RP_ME = "Cam Grundy", RP_TODAY = "11/23/2026";
+  var RP_ST = {"Submitted":"info", "Accepted":"ok", "Rejected":"crit", "Voided":"neutral", "Not submitted":"warn"};
   var RP_GROUPS = ["Baseline Inventory", "Addressing Unknowns", "Replacements", "Communications", "Funding and Access", "State Requirements"];
   var ICO_WARN = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8v3.6M8 11.1v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   var ICO_INFO = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.4v3.8M8 4.9v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -7416,7 +7487,18 @@ a.rp-tc:hover{text-decoration:underline;background:none}
      prev:{notice:["Customers receive a door hanger 7 days before work begins, with the crew schedule and a contact number."]},
      secs:{
        notice:{changed:true, prior:{att:1, by:"M. Okafor", on:"09/30/2026",
-         text:"The plan only describes a door hanger 7 days before work. Describe how customers are notified ahead of a planned replacement, and how tenants who aren't the account holder are reached."}},
+         text:"The plan only describes a door hanger 7 days before work. Describe how customers are notified ahead of a planned replacement, and how tenants who aren't the account holder are reached."},
+         notes:[{by:"A. Whitfield", on:"10/05/2026", text:"The new 45-day letter goes to the service address as well as the account holder, so tenants are covered. I'd still like to see how they handle multi-unit buildings on one meter."},
+                {by:"M. Okafor", on:"10/08/2026", text:"Multi-unit is in the attached letter, second paragraph: one notice per unit. I'm fine clearing this."},
+                {by:"A. Whitfield", on:"10/09/2026", text:"Found it, thanks. Does the 45 days run from mailing or from delivery?"},
+                {by:"M. Okafor", on:"10/12/2026", text:"From mailing. The letter template has the mail date printed at the top."},
+                {by:"J. Patel", on:"10/14/2026", text:"Program staff asked whether Spanish versions go out by default or on request. The plan only mentions the door hanger in Spanish."},
+                {by:"M. Okafor", on:"10/15/2026", text:"I'll ask Caryn on Friday's call rather than rejecting over it."},
+                {by:"M. Okafor", on:"10/19/2026", text:"Caryn says both languages go out by default for every address in the replacement area."},
+                {by:"J. Patel", on:"10/20/2026", text:"Good. Can we get that added to the plan text at the next annual update?"},
+                {by:"A. Whitfield", on:"10/28/2026", text:"Noted for the 2029 update checklist. Nothing more needed for this attempt."},
+                {by:"J. Patel", on:"11/04/2026", text:"Agreed."},
+                {by:"Cam Grundy", on:"11/12/2026", text:"Read the letter and agree with Mike. I'll clear it once I've finished the rest of the plan."}]},
        prio:{changed:false, prior:{att:1, by:"M. Okafor", on:"09/30/2026",
          text:"Prioritization doesn't mention community-specific factors. Describe how schools, childcare facilities and disadvantaged neighborhoods are weighted."}}
      },
@@ -7449,7 +7531,8 @@ a.rp-tc:hover{text-decoration:underline;background:none}
      over:{fund:["Costs will be covered through rates."], law:["We do not believe any laws apply."]},
      secs:{
        fund:{rej:{by:"Cam Grundy", on:"10/06/2026", sent:"10/06/2026",
-         text:"The plan says costs are covered through rates but doesn't say how customers who can't pay are assisted. Describe the assistance available, or confirm customers are not charged for replacement."}},
+         text:"The plan says costs are covered through rates but doesn't say how customers who can't pay are assisted. Describe the assistance available, or confirm customers are not charged for replacement."},
+         notes:[{by:"Cam Grundy", on:"10/20/2026", text:"Utility called. They plan to add a hardship credit when they resubmit."}]},
        law:{rej:{by:"Cam Grundy", on:"10/06/2026", sent:"10/06/2026",
          text:"List the tariff provisions, ordinances or state laws that affect access to customer-owned lines, with citations, including any consent or cost-sharing requirements. If none apply, explain how access is obtained."}}
      },
@@ -7469,16 +7552,17 @@ a.rp-tc:hover{text-decoration:underline;background:none}
      pdf:["11/04/2026"], secs:{}, log:[["11/04/2026", "Attempt 1 submitted", "Dana Kerr"]]},
 
     {pws:"Two Way Utilities", id:"GA1270154", type:"CWS", cty:"Glynn", terr:"Coastal", conns:1180, pop:3100, req:"req",
-     st:"Approved", date:"09/22/2026", by:"Rick Smith", att:1, assign:"A. Whitfield",
+     st:"Accepted", date:"09/22/2026", by:"Rick Smith", att:1, assign:"A. Whitfield",
      pool:{lead:0, grr:31, unk:96}, asOf:"09/08/2026", base:{on:"09/08/2026", lead:0, grr:31, unk:96},
-     pdf:["09/22/2026"], decided:{on:"10/09/2026", by:"A. Whitfield"}, secs:{},
-     log:[["09/22/2026", "Attempt 1 submitted", "Rick Smith"], ["10/09/2026", "Plan approved", "A. Whitfield · review locked"]]},
+     pdf:["09/22/2026"], decided:{on:"10/09/2026", by:"A. Whitfield"},
+     secs:{sop:{notes:[{by:"A. Whitfield", on:"10/09/2026", text:"Clear, complete SOP. Worth sharing as an example with smaller systems."}]}},
+     log:[["09/22/2026", "Attempt 1 submitted", "Rick Smith"], ["10/09/2026", "Plan accepted", "A. Whitfield · review locked"]]},
 
     {pws:"Spring Creek Mobile Home Park", id:"GA1830008", type:"CWS", cty:"Long", terr:"Coastal", conns:28, pop:240, req:"req",
-     st:"Approved", date:"09/10/2026", by:"John Floyd", att:1, assign:"M. Okafor",
+     st:"Accepted", date:"09/10/2026", by:"John Floyd", att:1, assign:"M. Okafor",
      pool:{lead:0, grr:0, unk:2}, asOf:"08/27/2026", base:{on:"08/27/2026", lead:0, grr:0, unk:2},
      pdf:["09/10/2026"], decided:{on:"09/24/2026", by:"M. Okafor"}, secs:{},
-     log:[["09/10/2026", "Attempt 1 submitted", "John Floyd"], ["09/24/2026", "Plan approved", "M. Okafor · review locked"]]},
+     log:[["09/10/2026", "Attempt 1 submitted", "John Floyd"], ["09/24/2026", "Plan accepted", "M. Okafor · review locked"]]},
 
     {pws:"North Doublegate Water System", id:"GA1770026", type:"CWS", cty:"Lee", terr:"Southwest", conns:39, pop:1450, req:"req",
      st:"Voided", date:"09/02/2026", by:"Reid Mills", att:1, assign:"A. Whitfield",
@@ -7514,7 +7598,7 @@ a.rp-tc:hover{text-decoration:underline;background:none}
   (function rpCards(){
     var st = [
       {label:"Submitted",     v:214, c:C().dvBlue},
-      {label:"Approved",      v:386, c:C().sevHealthy},
+      {label:"Accepted",      v:386, c:C().sevHealthy},
       {label:"Rejected",      v:41,  c:C().sevCrit},
       {label:"Voided",        v:6,   c:C().text3},
       {label:"Not Submitted", v:665, c:C().sevCaution}
@@ -7583,16 +7667,31 @@ a.rp-tc:hover{text-decoration:underline;background:none}
 
   /* ---- review page ---- */
   var rpIx = 0, rpUi = null;
-  function rpResetUi(){ rpUi = {compose:{}, edit:{}, draft:{}, err:{}, view:{}}; }
-  function rpOpen(ix){ rpIx = ix; rpResetUi(); renderRpReview(); showView("rp-review", "submissions"); }
-  $("rpCrumbTab").addEventListener("click", function(){ showView("submissions"); selectSubTab("stab-rp"); });
+  function rpResetUi(){ rpUi = {compose:{}, edit:{}, draft:{}, err:{}, view:{}, note:{}, noteEdit:{}, hist:{}, page:{}}; }
+  /* where the plan was opened from, so the breadcrumb can lead back there */
+  var rpFrom = null;
+  function rpOpen(ix, from){ rpIx = ix; rpFrom = from || null; rpResetUi(); renderRpReview(); showView("rp-review", "submissions"); }
+  function rpBaseIx(id){ for (var i = 0; i < baseSubs.length; i++) if (baseSubs[i].id === id) return i; return -1; }
+  var CHEV = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function rpCrumbsHtml(p){
+    if (rpFrom && rpFrom.base !== undefined){
+      return '<button type="button" data-rp-crumb="subs">Submissions</button>' + CHEV
+        + '<button type="button" data-rp-crumb="base-tab">Baseline Inventory</button>' + CHEV
+        + '<button type="button" data-rp-crumb="base">' + esc(baseSubs[rpFrom.base].pws) + '</button>' + CHEV
+        + '<span aria-current="page">Replacement Plan</span>';
+    }
+    return '<button type="button" data-rp-crumb="subs">Submissions</button>' + CHEV
+      + '<button type="button" data-rp-crumb="rp-tab">Replacement Plans</button>' + CHEV
+      + '<span aria-current="page">' + esc(p.pws) + '</span>';
+  }
+  function rpGoBase(ix){ renderBaseReview(ix); showView("base-review", "submissions"); }
 
   function rpGateHtml(tone, ico, html){ return '<div class="rp-gate ' + tone + '">' + ico + '<p>' + html + '</p></div>'; }
 
   function renderRpReview(){
     var p = rpPlans[rpIx], open = p.st === "Submitted";
     var rc = rpRejCount(p), carry = rpCarryOpen(p);
-    $("rpCrumbNow").textContent = p.pws;
+    $("rpCrumbs").innerHTML = rpCrumbsHtml(p);
     $("rpTitle").textContent = p.pws;
     $("rpStatus").innerHTML = spill(RP_ST[p.st], p.st);
     $("rpSub").textContent = "Service line replacement plan · Attempt " + p.att + " · Due Nov 1, 2027";
@@ -7602,7 +7701,7 @@ a.rp-tc:hover{text-decoration:underline;background:none}
     var acts = '<button class="btn-pill" type="button" id="rpPdfBtn">' + ICO_FILE + ' View plan PDF</button>';
     if (open){
       acts += '<button class="btn-danger" type="button" id="rpRejectBtn"' + (rc && !carry ? '' : ' disabled') + '>Reject plan' + (rc ? ' (' + rc + ')' : '') + '</button>'
-            + '<button class="btn-solid" type="button" id="rpApproveBtn"' + (!rc && !carry ? '' : ' disabled') + '>Approve plan</button>';
+            + '<button class="btn-solid" type="button" id="rpApproveBtn"' + (!rc && !carry ? '' : ' disabled') + '>Accept plan</button>';
     }
     $("rpActs").innerHTML = acts;
     $("rpPdfBtn").addEventListener("click", function(){ rpPdf(p.att); });
@@ -7616,9 +7715,9 @@ a.rp-tc:hover{text-decoration:underline;background:none}
     if (open){
       if (carry) gate += rpGateHtml("warn", ICO_WARN, "<b>" + carry + " section" + (carry > 1 ? "s were" : " was") + " rejected in attempt " + (p.att - 1) + ".</b> <span>Clear each one or reject it again before recording a decision.</span> <a href=\"#\" class=\"rp-link\" data-go-sec=\"carry\">Go to first</a>");
       else if (rc) gate += rpGateHtml("crit", ICO_WARN, "<b>" + rc + " section" + (rc > 1 ? "s" : "") + " rejected, so this plan can only be rejected.</b> <span>The utility sees your comments only after you reject the plan.</span>");
-      else gate += rpGateHtml("", ICO_INFO, "<b>No sections rejected.</b> <span>Approve the plan, or reject a section to send it back to the utility with a comment.</span>");
-    } else if (p.st === "Approved"){
-      gate += rpGateHtml("ok", ICO_OK, "<b>Approved " + esc(longDate(p.decided.on)) + " by " + esc(p.decided.by) + ".</b> <span>The review is locked.</span>");
+      else gate += rpGateHtml("", ICO_INFO, "<b>No sections rejected.</b> <span>Accept the plan, or reject a section to send it back to the utility with a comment.</span>");
+    } else if (p.st === "Accepted"){
+      gate += rpGateHtml("ok", ICO_OK, "<b>Accepted " + esc(longDate(p.decided.on)) + " by " + esc(p.decided.by) + ".</b> <span>The review is locked.</span>");
     } else if (p.st === "Rejected"){
       gate += rpGateHtml("crit", ICO_WARN, "<b>Rejected " + esc(longDate(p.decided.on)) + " by " + esc(p.decided.by) + ".</b> <span>" + rc + " section comment" + (rc > 1 ? "s were" : " was") + " sent to the utility. A resubmission arrives in this same period as attempt " + (p.att + 1) + ".</span>");
     } else if (p.st === "Voided"){
@@ -7655,7 +7754,8 @@ a.rp-tc:hover{text-decoration:underline;background:none}
       + (rpDetailsOpen ? '' : '<span class="rp-det-sum">' + esc(sum) + '</span>') + '</span>'
       + '<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
       + '<div class="rp-det-body" id="rpDetBody"' + (rpDetailsOpen ? '' : ' hidden') + '><div class="cols">' + review + sys + '</div></div>'
-      + '<div class="rp-det-foot"><a href="#" class="rp-link" id="rpActivity">Show activity and comments</a></div>'
+      + '<div class="rp-det-foot"><a href="#" class="rp-link" id="rpActivity">Show activity and comments</a>'
+      + (rpBaseIx(p.id) > -1 ? '<a href="#" class="rp-link" data-rp-base="' + rpBaseIx(p.id) + '">View baseline inventory</a>' : '') + '</div>'
       + '</section>';
   }
 
@@ -7679,7 +7779,9 @@ a.rp-tc:hover{text-decoration:underline;background:none}
         var s = p.secs[d.key] || {}, na = rpNA(p, d);
         var dot = na ? "na" : s.rej ? "crit" : (s.prior && !s.prior.res) ? "warn" : "";
         var tag = na ? '<span class="s na">N/A</span>' : s.rej ? '<span class="s crit">Rejected</span>' : (s.prior && !s.prior.res) ? '<span class="s warn">Re-review</span>' : "";
-        toc += '<a href="#" data-go-sec="' + d.key + '"><span class="rp-dot ' + dot + '"></span><span class="t">' + n + '. ' + esc(d.title) + '</span>' + tag + '</a>';
+        var cc = na ? 0 : rpCommentCount(p, d.key);
+        toc += '<a href="#" data-go-sec="' + d.key + '"><span class="rp-dot ' + dot + '"></span><span class="t">' + n + '. ' + esc(d.title) + '</span>'
+          + (cc ? '<span class="cc" title="' + cc + ' comment' + (cc > 1 ? 's' : '') + '">' + ICO_CHAT + cc + '</span>' : '') + tag + '</a>';
       });
     });
     toc += '</nav>';
@@ -7733,7 +7835,8 @@ a.rp-tc:hover{text-decoration:underline;background:none}
   function rpMainHtml(p){
     var html = "", n = 0;
     RP_GROUPS.forEach(function(g){
-      html += '<div class="rp-group"><h2 class="sec-head">' + esc(g) + '</h2>';
+      var gn = RP_SECS.filter(function(d){ return d.group === g; }).length;
+      html += '<div class="rp-group"><h2 class="sec-head">' + esc(g) + (gn ? '<small>' + gn + ' section' + (gn > 1 ? 's' : '') + '</small>' : '') + '</h2>';
       if (g === "Baseline Inventory") html += rpPoolHtml(p);
       else RP_SECS.filter(function(d){ return d.group === g; }).forEach(function(d){ n++; html += rpSecHtml(p, d, n); });
       html += '</div>';
@@ -7792,33 +7895,100 @@ a.rp-tc:hover{text-decoration:underline;background:none}
       + '</div>';
   }
 
-  function rpCmtHtml(c, opts){
-    var vis = "";
-    if (opts.cur){
-      vis = c.sent
-        ? '<span class="vis sent">' + ICO_SEND + ' Sent to utility ' + esc(longDate(c.sent)) + '</span>'
-        : '<span class="vis">' + ICO_EYE_OFF + ' Not visible to the utility yet</span>';
+  /* ---- comment threads ----
+     A section's history is one thread: rejections (shared with the utility once the
+     plan is rejected), team comments (never shared), and when a rejection was cleared.
+     Only the newest entry shows on load; the rest fold away behind a count. */
+  var ICO_LOCK = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.6" y="7" width="8.8" height="6.4" rx="1.4" stroke="currentColor" stroke-width="1.4"/><path d="M5.8 7V5.4a2.2 2.2 0 0 1 4.4 0V7" stroke="currentColor" stroke-width="1.4"/></svg>';
+  var ICO_OUT = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M11.5 9.5V12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1h2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICO_CHAT = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 3.2h10.4v7.4H7.4L4.4 13v-2.4H2.8V3.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  function rpDateKey(d){ var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d || ""); return m ? m[3] + m[1] + m[2] : "0"; }
+  function rpThread(p, key){
+    var s = p.secs[key] || {}, out = [], seq = 0;
+    var add = function(e){ e.seq = seq++; out.push(e); };
+    if (s.prior){
+      add({k:"rej", by:s.prior.by, on:s.prior.on, att:s.prior.att, text:s.prior.text, sent:s.prior.on});
+      if (s.prior.res === "cleared") add({k:"event", on:s.prior.resOn, text:s.prior.resBy + " cleared the attempt " + s.prior.att + " rejection"});
     }
-    return '<div class="rp-cmt' + (opts.cur ? '' : ' prior') + '">'
-      + '<div class="rp-cmt-h"><span class="rp-av">' + esc(rpInitials(c.by)) + '</span><b>' + esc(c.by) + '</b>'
-      + '<span>' + (opts.cur ? 'Rejected ' : 'Attempt ' + c.att + ' · rejected ') + esc(longDate(c.on)) + '</span>' + vis + '</div>'
-      + '<p>' + esc(c.text) + '</p>'
-      + (c.edited ? '<div class="rp-ed">Edited by ' + esc(c.edited.by) + ' · ' + esc(longDate(c.edited.on)) + '</div>' : '')
-      + (opts.res || '') + '</div>';
+    (s.notes || []).forEach(function(nt, i){ add({k:"note", by:nt.by, on:nt.on, text:nt.text, edited:nt.edited, i:i}); });
+    if (s.rej) add({k:"rej", cur:true, by:s.rej.by, on:s.rej.on, att:p.att, text:s.rej.text, sent:s.rej.sent, edited:s.rej.edited});
+    return out.sort(function(a, b){ return a.on === b.on ? a.seq - b.seq : (rpDateKey(a.on) < rpDateKey(b.on) ? -1 : 1); });
+  }
+  function rpCommentCount(p, key){ return rpThread(p, key).filter(function(e){ return e.k !== "event"; }).length; }
+
+  function rpEntryHtml(p, key, e){
+    if (e.k === "event"){
+      return '<div class="rp-c rp-c-ev">' + ICO_OK + '<span>' + esc(e.text) + ' · ' + esc(longDate(e.on)) + '</span></div>';
+    }
+    if (e.k === "note" && rpUi.noteEdit[key] === e.i) return rpComposer(key, "note-edit");
+    if (e.cur && rpUi.edit[key]) return rpComposer(key, "edit");
+    var kind, vis;
+    if (e.k === "rej"){
+      kind = '<span class="rp-kind rej">Rejection' + (p.att > 1 || !e.cur ? ' · attempt ' + e.att : '') + '</span>';
+      /* sharing is a fact, not a success: neutral text, no check, no colour */
+      vis = e.sent
+        ? '<span class="vis">' + ICO_OUT + ' Shared with the utility ' + esc(longDate(e.sent)) + '</span>'
+        : '<span class="vis">' + ICO_EYE_OFF + ' Not shared yet · sends when you reject the plan</span>';
+    } else {
+      kind = '<span class="rp-kind">Comment</span>';
+      vis = '<span class="vis">' + ICO_LOCK + ' Team only</span>';
+    }
+    var acts = "";
+    if (e.k === "note"){
+      acts = '<div class="rp-c-acts"><button class="btn-text" type="button" data-rp="note-edit" data-key="' + key + '" data-i="' + e.i + '">Edit</button>'
+        + '<button class="btn-text" type="button" data-rp="note-del" data-key="' + key + '" data-i="' + e.i + '">Delete</button></div>';
+    }
+    return '<div class="rp-c' + (e.k === "rej" ? ' is-rej' : '') + '">'
+      + '<div class="rp-c-h"><span class="rp-av">' + esc(rpInitials(e.by)) + '</span><b>' + esc(e.by) + '</b>' + kind
+      + '<span class="when">' + esc(longDate(e.on)) + '</span></div>'
+      + '<p>' + esc(e.text) + '</p>'
+      + (e.edited ? '<div class="rp-ed">Edited by ' + esc(e.edited.by) + ' · ' + esc(longDate(e.edited.on)) + '</div>' : '')
+      + '<div class="rp-c-f">' + vis + acts + '</div></div>';
+  }
+  function rpThreadHtml(p, d){
+    var key = d.key, list = rpThread(p, key);
+    var composing = rpUi.compose[key] || rpUi.note[key];
+    if (!list.length && !composing) return "";
+    var count = list.filter(function(e){ return e.k !== "event"; }).length;
+    /* collapsed: newest entry only. Open: five at a time, newest page first */
+    var PER = 5, open = !!rpUi.hist[key], older = list.length - 1;
+    var pages = Math.max(1, Math.ceil(list.length / PER));
+    var pg = Math.min(rpUi.page[key] || 0, pages - 1);
+    var end = list.length - pg * PER, start = Math.max(0, end - PER);
+    var shown = open ? list.slice(start, end) : list.slice(-1);
+    var pager = (open && pages > 1)
+      ? '<div class="rp-thread-pg"><span>' + (start + 1) + '\u2013' + end + ' of ' + list.length + '</span>'
+        + '<div class="pager">'
+        + '<button type="button" data-rp="pg-older" data-key="' + key + '"' + (start === 0 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.6 3.4 5 8l4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Older</button>'
+        + '<span class="pg-n">Page ' + (pages - pg) + ' of ' + pages + '</span>'
+        + '<button type="button" data-rp="pg-newer" data-key="' + key + '"' + (pg === 0 ? ' disabled' : '') + '>Newer <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.4 3.4 11 8l-4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+        + '</div></div>'
+      : '';
+    var head = '<div class="rp-thread-h"><span class="rp-ov">' + ICO_CHAT + ' Comments' + (count ? ' · ' + count : '') + '</span>'
+      + (older > 0 ? '<button class="btn-text" type="button" data-rp="hist" data-key="' + key + '">'
+          + (open ? 'Hide earlier' : 'Show ' + older + ' earlier') + '</button>' : '') + '</div>';
+    return '<div class="rp-thread">' + (list.length ? head : '')
+      + '<div class="rp-thread-list">' + shown.map(function(e){ return rpEntryHtml(p, key, e); }).join("") + '</div>'
+      + pager
+      + (rpUi.compose[key] ? rpComposer(key, "new") : '')
+      + (rpUi.note[key] ? rpComposer(key, "note") : '')
+      + '</div>';
   }
   function rpComposer(key, mode){
-    var val = rpUi.draft[key] !== undefined ? rpUi.draft[key] : "";
-    var label = mode === "edit" ? "Edit rejection comment" : "Why is this section rejected?";
-    return '<div class="rp-compose' + (rpUi.err[key] ? ' has-err' : '') + '">'
-      + '<label for="rp-ta-' + key + '">' + label + '</label>'
-      + '<textarea id="rp-ta-' + key + '" data-rp-ta="' + key + '" placeholder="Say what is missing or wrong, and what the utility needs to change.">' + esc(val) + '</textarea>'
-      + '<div class="err">' + ICO_WARN + ' Add a comment. The utility needs to know what to fix.</div>'
-      + '<div class="hint">Required. The utility sees this only after you reject the plan. Anyone on your team can edit it until then.</div>'
-      + '<div class="rp-compose-acts"><button class="btn-pill btn-sm" type="button" data-rp="cancel" data-key="' + key + '">Cancel</button>'
-      + (mode === "edit"
-          ? '<button class="btn-solid btn-sm" type="button" data-rp="save-edit" data-key="' + key + '">Save comment</button>'
-          : '<button class="btn-danger btn-sm" type="button" data-rp="save-rej" data-key="' + key + '">Reject section</button>')
-      + '</div></div>';
+    var dk = mode === "note" || mode === "note-edit" ? key + "#n" : key;
+    var val = rpUi.draft[dk] !== undefined ? rpUi.draft[dk] : "";
+    var M = {
+      "new":       {label:"Why is this section rejected?", hint:"Required. Shared with the utility only when you reject the plan. Anyone on your team can edit it until then.", go:'<button class="btn-danger btn-sm" type="button" data-rp="save-rej" data-key="' + key + '">Reject section</button>', ph:"Say what is missing or wrong, and what the utility needs to change."},
+      "edit":      {label:"Edit rejection comment", hint:"Shared with the utility only when you reject the plan.", go:'<button class="btn-solid btn-sm" type="button" data-rp="save-edit" data-key="' + key + '">Save comment</button>', ph:""},
+      "note":      {label:"Add a comment", hint:"Team only. The utility never sees comments, only rejections.", go:'<button class="btn-solid btn-sm" type="button" data-rp="save-note" data-key="' + key + '">Post comment</button>', ph:"Notes for your team about this section."},
+      "note-edit": {label:"Edit comment", hint:"Team only.", go:'<button class="btn-solid btn-sm" type="button" data-rp="save-note-edit" data-key="' + key + '">Save comment</button>', ph:""}
+    }[mode];
+    return '<div class="rp-compose' + (rpUi.err[dk] ? ' has-err' : '') + '">'
+      + '<label for="rp-ta-' + dk + '">' + M.label + '</label>'
+      + '<textarea id="rp-ta-' + dk + '" data-rp-ta="' + dk + '" placeholder="' + esc(M.ph) + '">' + esc(val) + '</textarea>'
+      + '<div class="err">' + ICO_WARN + (mode === "new" ? ' Add a comment. The utility needs to know what to fix.' : ' Write something before saving.') + '</div>'
+      + '<div class="hint">' + M.hint + '</div>'
+      + '<div class="rp-compose-acts"><button class="btn-pill btn-sm" type="button" data-rp="cancel" data-key="' + key + '">Cancel</button>' + M.go + '</div></div>';
   }
 
   function rpSecHtml(p, d, n){
@@ -7834,51 +8004,44 @@ a.rp-tc:hover{text-decoration:underline;background:none}
     else if (carryOpen) tags.push(spill("warn", "Rejected in attempt " + s.prior.att));
     if (na) tags.push(spill("neutral", "Not applicable"));
 
-    var body;
+    var head = '<div class="rp-sec-head"><span class="rp-num">' + n + '</span>'
+      + '<div class="rp-sec-title"><h3>' + esc(d.title) + '</h3><div class="rp-cite">' + esc(d.cite) + '</div>'
+      + '<p class="rp-q">' + esc(d.q) + '</p></div>'
+      + (tags.length ? '<div class="rp-tags">' + tags.join("") + '</div>' : '') + '</div>';
+
     if (na){
-      body = '<div class="rp-sec-body"><p class="rp-na">' + esc(na) + '</p></div>';
-    } else {
-      var resp = (p.over && p.over[d.key]) || d.resp(p);
-      body = '<div class="rp-sec-body"><p class="rp-q">' + esc(d.q) + '</p>'
-        + (d.key === "def" ? rpDeferredFacts(p) : '')
-        + '<div class="rp-resp">' + rpMd(resp) + '</div>'
-        + rpFiles(p, d.key, p.over && p.over[d.key] ? [] : d.files) + '</div>';
+      return '<section class="' + cls + '" id="rp-sec-' + d.key + '">' + head
+        + '<div class="rp-sec-body"><p class="rp-na">' + esc(na) + '</p></div></section>';
     }
+    var resp = (p.over && p.over[d.key]) || d.resp(p);
+    var files = p.over && p.over[d.key] ? [] : d.files;
+    var body = '<div class="rp-sec-body">'
+      + '<div class="rp-block"><div class="rp-ov">Utility response</div>'
+      + (d.key === "def" ? rpDeferredFacts(p) : '')
+      + '<div class="rp-resp">' + rpMd(resp) + '</div></div>'
+      + (files.length ? '<div class="rp-block"><div class="rp-ov">Attachments · ' + files.length + '</div>' + rpFiles(p, d.key, files) + '</div>' : '')
+      + '</div>';
 
-    var blocks = "";
-    if (s.prior){
-      var res = "";
-      if (s.prior.res === "cleared") res = '<div class="res">' + ICO_OK + ' Cleared by ' + esc(s.prior.resBy) + ' · ' + esc(longDate(s.prior.resOn)) + '</div>';
-      if (s.prior.res === "again") res = '<div class="res" style="color:var(--text-2)">Rejected again in attempt ' + p.att + '</div>';
-      blocks += rpCmtHtml(s.prior, {cur:false, res:res});
-    }
-    if (s.rej){
-      blocks += rpUi.edit[d.key] ? rpComposer(d.key, "edit") : rpCmtHtml(s.rej, {cur:true});
-    }
-    if (rpUi.compose[d.key]) blocks += rpComposer(d.key, "new");
-
+    var thread = rpThreadHtml(p, d);
+    var busy = rpUi.compose[d.key] || rpUi.edit[d.key] || rpUi.note[d.key] || rpUi.noteEdit[d.key] !== undefined;
     var foot = "";
-    if (open && !na && !rpUi.compose[d.key] && !rpUi.edit[d.key]){
+    if (!busy && p.st !== "Voided"){
       var b = "", note = "";
-      if (s.rej){
+      if (open && s.rej){
         note = "Clearing the rejection removes its comment. The original stays in the activity log.";
-        b = '<button class="btn-text" type="button" data-rp="edit" data-key="' + d.key + '">Edit comment</button>'
+        b = '<button class="btn-text" type="button" data-rp="edit" data-key="' + d.key + '">Edit rejection</button>'
           + '<button class="btn-pill btn-sm" type="button" data-rp="unreject" data-key="' + d.key + '">Clear rejection</button>';
-      } else if (carryOpen){
+      } else if (open && carryOpen){
         note = s.changed ? "The utility changed this section after it was rejected." : "The utility didn’t change this section after it was rejected.";
         b = '<button class="btn-pill btn-sm" type="button" data-rp="carry-clear" data-key="' + d.key + '">Clear rejection</button>'
           + '<button class="btn-ghost-danger btn-sm" type="button" data-rp="carry-again" data-key="' + d.key + '">Reject again</button>';
-      } else {
+      } else if (open){
         b = '<button class="btn-ghost-danger btn-sm" type="button" data-rp="reject" data-key="' + d.key + '">Reject section</button>';
       }
-      foot = '<div class="rp-sec-foot"><span class="note">' + note + '</span><div class="acts">' + b + '</div></div>';
+      foot = '<div class="rp-sec-foot"><button class="btn-text" type="button" data-rp="note" data-key="' + d.key + '">' + ICO_CHAT + ' Add comment</button>'
+        + '<span class="note">' + note + '</span><div class="acts">' + b + '</div></div>';
     }
-
-    return '<section class="' + cls + '" id="rp-sec-' + d.key + '">'
-      + '<div class="rp-sec-head"><span class="rp-num">' + n + '</span>'
-      + '<div class="rp-sec-title"><h3>' + esc(d.title) + '</h3><div class="rp-cite">' + esc(d.cite) + '</div></div>'
-      + (tags.length ? '<div class="rp-tags">' + tags.join("") + '</div>' : '') + '</div>'
-      + body + blocks + foot + '</section>';
+    return '<section class="' + cls + (thread ? ' has-thread' : '') + '" id="rp-sec-' + d.key + '">' + head + body + thread + foot + '</section>';
   }
 
   function rpLog(p, what, who){ p.log.push([RP_TODAY, what, who]); }
@@ -7916,6 +8079,17 @@ a.rp-tc:hover{text-decoration:underline;background:none}
       return;
     }
     if (e.target.closest("#rpActivity")){ e.preventDefault(); rpActivity(); return; }
+    var cr = e.target.closest("[data-rp-crumb]");
+    if (cr){
+      var c = cr.getAttribute("data-rp-crumb");
+      if (c === "subs") showView("submissions");
+      if (c === "rp-tab"){ showView("submissions"); selectSubTab("stab-rp"); }
+      if (c === "base-tab"){ showView("submissions"); selectSubTab("stab-base"); }
+      if (c === "base") rpGoBase(rpFrom.base);
+      return;
+    }
+    var vb = e.target.closest("[data-rp-base]");
+    if (vb){ e.preventDefault(); rpGoBase(Number(vb.getAttribute("data-rp-base"))); return; }
     var f = e.target.closest("[data-rp-file]");
     if (f){ e.stopPropagation(); showToast("Download started", f.getAttribute("data-rp-file")); return; }
     var pv = e.target.closest("[data-rp-view]");
@@ -7932,8 +8106,53 @@ a.rp-tc:hover{text-decoration:underline;background:none}
       rpRerender(key); return;
     }
     if (act === "cancel"){
-      rpUi.compose[key] = false; rpUi.edit[key] = false; rpUi.err[key] = false; delete rpUi.draft[key];
+      rpUi.compose[key] = false; rpUi.edit[key] = false; rpUi.note[key] = false; delete rpUi.noteEdit[key];
+      rpUi.err[key] = rpUi.err[key + "#n"] = false; delete rpUi.draft[key]; delete rpUi.draft[key + "#n"];
       rpRerender(); return;
+    }
+    if (act === "hist"){ rpUi.hist[key] = !rpUi.hist[key]; rpUi.page[key] = 0; rpRerender(); return; }
+    if (act === "pg-older" || act === "pg-newer"){
+      rpUi.page[key] = Math.max(0, (rpUi.page[key] || 0) + (act === "pg-older" ? 1 : -1));
+      rpRerender();
+      var th = document.querySelector("#rp-sec-" + key + " .rp-thread");
+      if (th && th.getBoundingClientRect().top < 0) th.scrollIntoView({block:"start"});
+      return;
+    }
+    if (act === "note"){
+      rpUi.note[key] = true; rpUi.draft[key + "#n"] = ""; rpUi.err[key + "#n"] = false;
+      rpRerender(key + "#n"); return;
+    }
+    if (act === "save-note"){
+      var nt = (rpUi.draft[key + "#n"] || "").trim();
+      if (!nt){ rpUi.err[key + "#n"] = true; rpRerender(key + "#n"); return; }
+      (s.notes = s.notes || []).push({by:RP_ME, on:RP_TODAY, text:nt});
+      rpUi.note[key] = false; delete rpUi.draft[key + "#n"]; rpUi.page[key] = 0;
+      rpLog(p, "Comment added: " + d.title, RP_ME + " · team only");
+      rpRerender(); showToast("Comment posted", "Only your team can see it."); return;
+    }
+    if (act === "note-edit"){
+      var ni = Number(btn.getAttribute("data-i"));
+      rpUi.noteEdit[key] = ni; rpUi.draft[key + "#n"] = s.notes[ni].text; rpUi.hist[key] = true;
+      var tl = rpThread(p, key), pos = 0;
+      tl.forEach(function(x, j){ if (x.k === "note" && x.i === ni) pos = j; });
+      rpUi.page[key] = Math.floor((tl.length - 1 - pos) / 5);
+      rpRerender(key + "#n"); return;
+    }
+    if (act === "save-note-edit"){
+      var ei = rpUi.noteEdit[key], et = (rpUi.draft[key + "#n"] || "").trim();
+      if (!et){ rpUi.err[key + "#n"] = true; rpRerender(key + "#n"); return; }
+      if (et !== s.notes[ei].text){
+        rpLog(p, "Comment edited: " + d.title, RP_ME + " · original kept in this log: “" + s.notes[ei].text + "”");
+        s.notes[ei].text = et; s.notes[ei].edited = {by:RP_ME, on:RP_TODAY};
+      }
+      delete rpUi.noteEdit[key]; delete rpUi.draft[key + "#n"];
+      rpRerender(); showToast("Comment saved", d.title); return;
+    }
+    if (act === "note-del"){
+      var di = Number(btn.getAttribute("data-i")), gone = s.notes[di];
+      rpLog(p, "Comment deleted: " + d.title, RP_ME + " · original kept in this log: “" + gone.text + "” (" + gone.by + ")");
+      s.notes.splice(di, 1);
+      rpRerender(); showToast("Comment deleted", "The original stays in the activity log."); return;
     }
     if (act === "save-rej"){
       var txt = (rpUi.draft[key] || "").trim();
@@ -7997,15 +8216,15 @@ a.rp-tc:hover{text-decoration:underline;background:none}
     } else {
       $("rpMIco").className = "cf-ico ok";
       $("rpMIco").innerHTML = ICO_OK;
-      $("rpMTitle").textContent = "Approve " + p.pws + "’s replacement plan?";
-      $("rpMLead").textContent = "The utility will see the plan as Approved. The review locks, so sections can’t be rejected after this.";
+      $("rpMTitle").textContent = "Accept " + p.pws + "’s replacement plan?";
+      $("rpMLead").textContent = "The utility will see the plan as Accepted. The review locks, so sections can’t be rejected after this. Your team can still add comments.";
       $("rpMBody").innerHTML = '<dl class="dw-facts">'
         + '<dt>Sections</dt><dd>' + RP_SECS.filter(function(d){ return !rpNA(p, d); }).length + ' reviewed, none rejected</dd>'
         + '<dt>Replacement pool</dt><dd>' + fmt(rpTotal(p)) + ' lines</dd>'
         + '<dt>Deadline</dt><dd>' + (p.deferred ? 'Deferred to ' + esc(longDate(p.deferred.deadline)) : 'Standard · Dec 31, 2037') + '</dd>'
         + '</dl>' + (!rpPoolMatch(p) ? '<p class="dw-note" style="color:var(--warn);font-weight:600">The replacement pool doesn’t match the most recent baseline inventory.</p>' : '');
       $("rpMGo").className = "btn-solid";
-      $("rpMGo").textContent = "Approve plan";
+      $("rpMGo").textContent = "Accept plan";
     }
     $("rpScrim").hidden = false;
     requestAnimationFrame(function(){ $("rpScrim").classList.add("in"); });
@@ -8021,7 +8240,7 @@ a.rp-tc:hover{text-decoration:underline;background:none}
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !$("rpScrim").hidden) rpCloseModal(); });
   $("rpMGo").addEventListener("click", function(){
     var p = rpPlans[rpIx], kind = rpPending;
-    runBusy(this, kind === "reject" ? "Rejecting…" : "Approving…", 1000, function(){
+    runBusy(this, kind === "reject" ? "Rejecting…" : "Accepting…", 1000, function(){
       p.decided = {on:RP_TODAY, by:RP_ME};
       if (kind === "reject"){
         var n = 0;
@@ -8030,9 +8249,9 @@ a.rp-tc:hover{text-decoration:underline;background:none}
         rpLog(p, "Plan rejected", RP_ME + " · " + n + " section comment" + (n > 1 ? "s" : "") + " sent to the utility");
         showToast("Plan rejected", p.pws + " can now see your " + n + " comment" + (n > 1 ? "s" : "") + " and resubmit.");
       } else {
-        p.st = "Approved";
-        rpLog(p, "Plan approved", RP_ME + " · review locked");
-        showToast("Plan approved", p.pws + "’s replacement plan is approved.");
+        p.st = "Accepted";
+        rpLog(p, "Plan accepted", RP_ME + " · review locked");
+        showToast("Plan accepted", p.pws + "’s replacement plan is accepted.");
       }
       rpCloseModal(); rpResetUi(); rpRerender();
       window.scrollTo({top:0, behavior:"smooth"});
