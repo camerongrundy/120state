@@ -2371,6 +2371,124 @@ a.rp-tc:hover{text-decoration:underline;background:none}
 .rp-thread-pg .pager{margin-left:auto;display:flex;align-items:center;gap:8px}
 .rp-thread-pg .pager button{padding:5px 12px;font-size:12px}
 .rp-thread-pg .pg-n{font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums}
+
+/* ==================== UTILITY RECORD FLYOUT (wide, resizable) ==================== */
+.drawer.drawer--xl{width:min(1020px,max(560px,calc(100vw - 280px)),100vw);max-width:100vw}
+.drawer.drawer--xl .dw-body{background:var(--bg);padding:20px 24px 28px;gap:16px}
+.drawer.drawer--xl .dw-head{padding:18px 24px}
+.drawer.drawer--xl .dw-head h4{font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.drawer.drawer--xl .dw-foot{padding:14px 24px;align-items:center}
+.dw-foot.uf-foot > button:nth-child(3){margin-left:auto}
+.uf-step{min-height:40px;padding:8px 10px}
+.uf-step[disabled]{color:var(--btn-disabled-ink);cursor:not-allowed;background:none}
+
+/* resizable edge, from the 120Utility inventory flyout */
+.rd-resize{display:none;position:absolute;left:-7px;top:0;bottom:0;width:14px;z-index:40;cursor:col-resize;touch-action:none;outline:none}
+.drawer--xl .rd-resize{display:block}
+.rd-grip{position:absolute;left:5px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:99px;background:var(--border-2);opacity:0;transition:opacity .18s ease,background .18s ease}
+.rd-resize:hover .rd-grip,.rd-resize:focus-visible .rd-grip{opacity:1;background:var(--text-3)}
+.rd-resize::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--brand);opacity:0;transition:opacity .18s ease}
+.rd-resize:focus-visible::before{opacity:.5}
+.rd-anchor{position:absolute;left:50%;top:var(--ay,50%);width:34px;height:34px;margin:-17px 0 0 -17px;display:grid;place-items:center;border-radius:50%;background:var(--brand);color:#fff;box-shadow:0 0 0 4px rgba(41,64,136,.16),0 6px 16px rgba(16,24,40,.22);opacity:0;transform:scale(.6);transition:opacity .16s ease,transform .22s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.rd-width{position:absolute;right:24px;top:var(--ay,50%);margin-top:-12px;padding:3px 8px;border-radius:6px;background:var(--text);color:#fff;font-size:11px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .16s ease;pointer-events:none}
+.drawer.is-resizing{transition:none!important}
+.drawer.is-resizing .rd-resize::before{opacity:1}
+.drawer.is-resizing .rd-anchor{opacity:1;transform:scale(1)}
+.drawer.is-resizing .rd-width{opacity:1}
+.drawer.is-resizing .rd-grip{opacity:0}
+.rd-resize.at-limit .rd-anchor{background:var(--text-2)}
+body.rd-resizing,body.rd-resizing *{cursor:col-resize!important;user-select:none!important}
+@media (max-width:760px){.rd-resize{display:none!important}}
+
+/* content scales with the panel, not the window */
+.uf{container-type:inline-size;display:flex;flex-direction:column;gap:16px}
+.uf-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@container (min-width:760px){
+  .uf-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .uf-info{grid-row:span 2}
+}
+
+.uf-card{container-type:inline-size;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);min-width:0;display:flex;flex-direction:column}
+.uf-card-h{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.uf-card-h h3{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.uf-card-h .uf-meta{font-size:12px;font-weight:600;color:var(--text-3)}
+.uf-card-h .uf-act{margin-left:auto;min-height:32px;padding:6px 8px}
+.uf-card-b{padding:20px 20px 22px}
+.uf-live{font-size:12px;padding:3px 10px}
+.uf-tipwrap{margin-left:auto}
+.uf-tip{left:auto;right:-6px}
+
+/* utility information: two equal columns split by a hairline */
+.uf-two{display:grid;grid-template-columns:minmax(0,1fr)}
+.uf-two > div{padding:20px 20px 22px}
+.uf-two > div + div{border-top:1px solid var(--border)}
+@container (min-width:440px){
+  .uf-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .uf-two > div + div{border-top:0;border-left:1px solid var(--border)}
+}
+.uf-two .rp-ov{margin-bottom:6px}
+.uf-dl{display:flex;flex-direction:column;gap:12px;margin:0}
+.uf-dl dt{font-size:12px;line-height:1.5;color:var(--text-2)}
+.uf-dl dd{margin:3px 0 0;font-size:14px;color:var(--text);overflow-wrap:anywhere}
+.uf-sel{font:inherit;font-size:14px;color:var(--text);border:1px solid var(--border-2);border-radius:8px;padding:6px 30px 6px 10px;background:var(--surface);min-height:36px;max-width:100%;cursor:pointer;-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23484D57' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.uf-sel:hover{border-color:var(--btn-line-hover)}
+.uf-sel:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+/* materials */
+.uf-donut-row{gap:20px;flex-wrap:wrap}
+.uf-mat .caption{margin-top:14px}
+
+/* contacts */
+.uf-contacts{display:flex;flex-direction:column;padding-top:8px;padding-bottom:12px}
+.uf-contact{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--border)}
+.uf-contact:first-child{border-top:0}
+.uf-contact b{display:block;font-size:14px;font-weight:600}
+.uf-contact div > span{display:block;font-size:12px;color:var(--text-2);margin-top:2px}
+.uf-contact-r{margin-left:auto;text-align:right;font-size:13px;color:var(--text-2);display:flex;flex-direction:column;gap:2px;min-width:0}
+.uf-contact-r a{overflow-wrap:anywhere}
+.uf-form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@container (min-width:520px){.uf-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.uf-field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-2)}
+.uf-field input{font:inherit;font-size:14px;color:var(--text);border:1px solid var(--border-2);border-radius:8px;padding:8px 10px;min-height:38px}
+.uf-field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--brand)}
+.uf-field.has-err input{border-color:var(--crit)}
+.uf-field em{font-style:normal;font-weight:600;color:var(--crit)}
+.uf-form-acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+
+/* empty states */
+.uf-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:28px 20px;color:var(--text-3)}
+.uf-empty b{font-size:14px;font-weight:600;color:var(--text)}
+.uf-empty span{font-size:13px;color:var(--text-2);max-width:42ch}
+.uf-empty--card{flex:1;justify-content:center}
+
+/* submissions */
+.uf-sec{font-size:18px;font-weight:600;letter-spacing:-.01em;margin-top:8px}
+.uf-tabs{margin:-4px 0 0}
+.uf-tc{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--surface-3);color:var(--text-2);font-size:11px;font-weight:600;margin-left:4px;font-variant-numeric:tabular-nums}
+.uf-tbl-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px}
+.uf-search{flex:1 1 240px;max-width:340px;padding:9px 14px}
+.uf-count{font-size:13px;color:var(--text-2)}
+.uf-count b{color:var(--text);font-weight:600}
+.uf-tbl-tools .btn-pill{margin-left:auto}
+.uf-tbl td,.uf-tbl th{padding:12px 16px}
+.uf-tbl th.num,.uf-tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+.uf-tbl tr.uf-row{cursor:pointer}
+.uf-tbl tr.uf-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.uf-tbl tbody tr:not(.uf-row):hover{background:none}
+.uf-tbl .state-row td{padding:0}
+.uf-od{color:var(--crit);font-weight:600}
+.uf-tbl-foot{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--border);font-size:13px;color:var(--text-2)}
+.uf-tbl-foot .per-page{margin-left:auto}
+
+@container (max-width:400px){.uf-contact{flex-wrap:wrap}.uf-contact-r{margin-left:36px;text-align:left;width:100%}}
+/* open-as-page link in the flyout head */
+.dw-head .uf-expand{margin-left:auto;flex:none}
+.dw-head .uf-expand + .dw-close{margin-left:10px}
+/* full page */
+.uf-page-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px}
+.uf-acts-gap{width:8px}
+.uf-page-body .uf-sec{margin-top:16px}
 </style>
 </head>
 <body>
@@ -3446,6 +3564,27 @@ a.rp-tc:hover{text-decoration:underline;background:none}
     </div>
    </section>
 
+   <!-- ============ UTILITY RECORD (full page) ============
+        The same record as the utility flyout, opened as a page for longer work. -->
+   <section class="view" id="view-util-page" hidden>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <button type="button" data-crumb="utilities">Utilities</button>
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span aria-current="page" id="ufCrumbNow">Utility</span>
+    </nav>
+    <header class="page-head uf-page-head">
+      <div>
+        <h1 id="ufPageTitle">Utility</h1>
+        <p class="sub" id="ufPageSub"></p>
+      </div>
+      <div class="br-acts">
+        <button class="btn-pill" type="button" id="ufPageExport">Export record</button>
+        <button class="btn-solid" type="button" id="ufPageSubs">View in Submissions</button>
+      </div>
+    </header>
+    <div id="ufPageBody" class="uf-page-body"></div>
+   </section>
+
    <!-- ==================== SETTINGS ==================== -->
    <section class="view" id="view-settings" hidden>
     <header class="page-head">
@@ -3886,6 +4025,11 @@ a.rp-tc:hover{text-decoration:underline;background:none}
   <!-- ==================== RECORD FLYOUT ==================== -->
   <div class="scrim" id="scrim" hidden></div>
   <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dwTitle" hidden>
+    <div class="rd-resize" id="rdResize" role="separator" aria-orientation="vertical" aria-label="Resize panel" aria-valuemin="560" aria-valuemax="1280" tabindex="0" title="Drag to resize · double-click to reset">
+      <span class="rd-grip" aria-hidden="true"></span>
+      <span class="rd-anchor" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 6 3.5 10l4 4M12.5 6l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 4.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.5 2.6"/></svg></span>
+      <span class="rd-width num" aria-hidden="true"></span>
+    </div>
     <div class="dw-head">
       <div>
         <h4 id="dwTitle">Record</h4>
@@ -4670,6 +4814,10 @@ a.rp-tc:hover{text-decoration:underline;background:none}
       if (back){ cfg.actions = [back].concat(cfg.actions || []); cfg.wide = true; }
     }
     drawer.classList.toggle("drawer--wide", !!cfg.wide);
+    drawer.classList.toggle("drawer--xl", !!cfg.xl);
+    $("dwFoot").classList.remove("uf-foot");
+    if (window._ufApplyWidth) window._ufApplyWidth(!!cfg.xl);
+    if (!cfg.xl && $("ufExpand")) $("ufExpand").remove();
     $("dwTitle").innerHTML = esc(cfg.title) + (cfg.badge ? ' <span class="dw-badge">' + cfg.badge + '</span>' : '');
     $("dwSub").textContent = cfg.sub || "";
     $("dwBody").innerHTML = cfg.body;
@@ -5234,7 +5382,7 @@ a.rp-tc:hover{text-decoration:underline;background:none}
   }
 
   /* ---- Utilities ---- */
-  function utilDrawer(ix){
+  function utilDrawerLegacy(ix){
     var u = utilities[ix];
     openDrawer({
       title: u.name,
@@ -7353,6 +7501,371 @@ a.rp-tc:hover{text-decoration:underline;background:none}
   var morPrefSaved = "1";
   try { morPrefSaved = localStorage.getItem("gaepd.morTab") || "1"; } catch(err){}
   setMorTab(morPrefSaved !== "0");
+
+  /* ================= UTILITY RECORD FLYOUT =================
+     Everything the legacy utility page carries, in the wide resizable flyout from
+     the 120Utility inventory design: utility and SDWIS information, contacts, the
+     live material breakdown from the PWS, and its submissions by type. */
+  var UF_TODAY = "12/04/2026";
+  var UF_TERR = ["Unassigned", "Territory 1", "Central", "Coastal", "Northeast", "Northwest", "South", "Southwest"];
+  var UF_OWN = {L:"Local government", P:"Private", S:"State government", F:"Federal government", M:"Mixed public/private", N:"Native American"};
+  var ufIx = 0, ufTab = "inv", ufQ = "", ufAdding = false, ufErr = {};
+  function ufBase(id){ for (var i = 0; i < baseSubs.length; i++) if (baseSubs[i].id === id) return i; return -1; }
+  function ufFind(list, id){ var out = []; list.forEach(function(r, i){ if (r.id === id) out.push(i); }); return out; }
+  function ufPast(d){ return rpDateKey(d) < rpDateKey(UF_TODAY); }
+
+  /* live material counts: the screenshot system exactly, a baseline filer from its
+     inventory, anyone else derived from connections and percent non-lead */
+  function ufMaterials(u){
+    if (u.id === "GA9999050") return {lead:0, grr:2, nonlead:6, unk:1, on:"12/04/2026"};
+    var b = ufBase(u.id);
+    if (b > -1){ var r = baseSubs[b]; return {lead:r.lead, grr:r.grr, nonlead:r.nonlead, unk:r.unk, on:r.date}; }
+    if (!u.nl) return null;
+    var total = u.conn, nonlead = Math.round(total * parseInt(u.nl, 10) / 100), rest = total - nonlead;
+    var lead = Math.round(rest * .3), grr = Math.round(rest * .2);
+    return {lead:lead, grr:grr, nonlead:nonlead, unk:rest - lead - grr, on:"12/01/2026"};
+  }
+  function ufContacts(u){
+    if (u.contacts) return u.contacts;
+    var b = ufBase(u.id), list = [];
+    if (b > -1){
+      var n = baseSubs[b].by, slug = n.toLowerCase().replace(/[^a-z]+/g, ".").replace(/^\.|\.$/g, "");
+      list.push({name:n, role:"Compliance contact", email:slug + "@" + u.name.toLowerCase().replace(/[^a-z]+/g, "").slice(0, 14) + ".org", phone:"(912) 555-01" + String(10 + b).slice(-2)});
+    }
+    return (u.contacts = list);
+  }
+
+  /* submissions by type, including assigned periods that haven't been filed */
+  function ufRows(u, tab){
+    var rows = [];
+    if (tab === "inv"){
+      var b = ufBase(u.id);
+      if (b > -1){
+        var r = baseSubs[b], tot = r.total;
+        rows.push({open:["base", b], period:"Baseline Inventory", due:"11/01/2027", date:r.date, by:r.by, total:tot,
+          known:pctKnown(r), lead:r.lead, grr:r.grr, unk:r.unk, nonlead:r.nonlead, st:r.st, overdue:false});
+      }
+      ufFind(submissions, u.id).forEach(function(i){
+        var s = submissions[i];
+        rows.push({open:["inv", i], period:"Initial Inventory", due:"10/17/2024", date:s.date, by:s.by, total:s.total,
+          known:s.known, lead:s.lead, grr:s.grr, unk:s.unk, nonlead:s.nonlead, st:["ok", "Accepted"], overdue:false});
+      });
+      if (u.inv && !rows.some(function(x){ return x.period === u.inv[0]; })){
+        rows.push({period:u.inv[0], due:u.inv[1], st:["neutral", "Not submitted"], overdue:ufPast(u.inv[1])});
+      }
+    } else if (tab === "cnc"){
+      ufFind(certs, u.id).forEach(function(i){
+        var c = certs[i], filed = c.date && c.date !== "—";
+        rows.push({open:filed ? ["cnc", i] : null, period:c.notice, due:CNC_DUE[c.notice] || "—", date:filed ? c.date : null,
+          by:filed ? c.by : null, method:filed ? c.method : null, st:c.status, overdue:c.status[1] === "Overdue"});
+      });
+      if (u.cnc && !rows.some(function(x){ return x.period === u.cnc[0]; })){
+        rows.push({period:u.cnc[0], due:u.cnc[1], st:["neutral", "Not submitted"], overdue:ufPast(u.cnc[1])});
+      }
+    } else {
+      var k = rpIndexOf(u.id);
+      if (k > -1){
+        var p = rpPlans[k];
+        if (rpFiled(p)) rows.push({open:["rp", k], period:"Initial Replacement Plan", due:"11/01/2027", date:p.date, by:p.by,
+          att:p.att, pool:rpTotal(p), rej:rpRejCount(p), st:[RP_ST[p.st], p.st], overdue:false});
+        else if (p.st) rows.push({period:"Initial Replacement Plan", due:"11/01/2027", st:["warn", p.st], overdue:false, pool:rpTotal(p)});
+      }
+    }
+    return rows;
+  }
+  var UF_COLS = {
+    inv:["Submission period", "Due date", "Submitted date", "Submitted by", "Total lines", "Percent known", "Lead", "GRR", "Unknown", "Non-lead", "Status", "Overdue"],
+    cnc:["Submission period", "Due date", "Submitted date", "Submitted by", "Delivery method", "Status", "Overdue"],
+    rp: ["Submission period", "Due date", "Submitted date", "Submitted by", "Attempts", "Replacement pool", "Rejected sections", "Status"]
+  };
+  var UF_NUM = {"Total lines":1, "Lead":1, "GRR":1, "Unknown":1, "Non-lead":1, "Attempts":1, "Replacement pool":1, "Rejected sections":1};
+  function ufDash(v, f){ return v === null || v === undefined ? '<span class="t-none">—</span>' : (f ? f(v) : esc(String(v))); }
+  function ufCells(r, tab){
+    var c = [esc(r.period), ufDash(r.due), ufDash(r.date), ufDash(r.by)];
+    if (tab === "inv") c = c.concat([ufDash(r.total, fmt), ufDash(r.known ? r.known.replace(" Known", "") : null), ufDash(r.lead, fmt), ufDash(r.grr, fmt), ufDash(r.unk, fmt), ufDash(r.nonlead, fmt)]);
+    if (tab === "cnc") c = c.concat([ufDash(r.method)]);
+    if (tab === "rp")  c = c.concat([ufDash(r.att), ufDash(r.pool, fmt), ufDash(r.rej)]);
+    c.push(spill(r.st[0], r.st[1]));
+    if (tab !== "rp") c.push(r.overdue ? '<span class="uf-od">Yes</span>' : 'No');
+    return c;
+  }
+
+  function ufTableHtml(u){
+    var all = ufRows(u, ufTab), q = ufQ.trim().toLowerCase();
+    var rows = q ? all.filter(function(r){ return (r.period + " " + (r.by || "") + " " + r.st[1]).toLowerCase().indexOf(q) > -1; }) : all;
+    var cols = UF_COLS[ufTab];
+    var noun = {inv:"inventory submissions", cnc:"customer notice certifications", rp:"replacement plans"}[ufTab];
+    var body;
+    if (!rows.length){
+      var msg = q ? ["No matches", "Nothing matches that search. Try a period name or a submitter."]
+        : ufTab === "rp"
+          ? ["No replacement plan yet", u.nl === "100%" ? "This system reports no lead, GRR or unknown lines, so a plan isn’t expected." : "A plan appears here once the system files one, or once its baseline inventory shows it is required."]
+          : ["Nothing here yet", "When this system files " + (ufTab === "inv" ? "an inventory" : "a customer notice certification") + ", it appears here."];
+      body = '<tr class="state-row"><td colspan="' + cols.length + '"><div class="uf-empty">' + TBL_ICO_SVG("doc") + '<b>' + msg[0] + '</b><span>' + msg[1] + '</span></div></td></tr>';
+    } else {
+      body = rows.map(function(r){
+        var open = r.open ? ' class="uf-row" tabindex="0" data-uf-open="' + r.open.join(":") + '"' : '';
+        return '<tr' + open + '>' + ufCells(r, ufTab).map(function(v, i){
+          return '<td' + (UF_NUM[cols[i]] ? ' class="num"' : '') + '>' + (i === 0 && r.open ? '<span class="t-link">' + v + '</span>' : v) + '</td>';
+        }).join("") + '</tr>';
+      }).join("");
+    }
+    return '<div class="uf-tbl-tools"><label class="search uf-search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.4" stroke="currentColor" stroke-width="1.5"/><path d="m10.4 10.4 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
+      + '<input type="search" id="ufSearch" placeholder="Search periods or submitters…" aria-label="Search this system’s ' + noun + '" value="' + esc(ufQ) + '"></label>'
+      + '<span class="uf-count">Showing <b>' + rows.length + '</b> of ' + all.length + ' ' + noun + '</span>'
+      + '<button class="btn-pill btn-sm" type="button" id="ufExport">Export</button></div>'
+      + '<div class="tbl-wrap"><table class="tbl uf-tbl"><thead><tr>' + cols.map(function(c){ return '<th' + (UF_NUM[c] ? ' class="num"' : '') + '>' + esc(c) + '</th>'; }).join("") + '</tr></thead><tbody>' + body + '</tbody></table></div>'
+      + '<div class="uf-tbl-foot"><span>' + (rows.length ? '1–' + rows.length + ' of ' + rows.length : '0 of 0') + '</span>'
+      + '<label class="per-page"><span>Rows</span><select aria-label="Rows per page"><option>20</option><option>50</option><option>100</option></select></label></div>';
+  }
+  function TBL_ICO_SVG(k){ return '<svg width="22" height="22" viewBox="0 0 16 16" fill="none" aria-hidden="true">' + TBL_ICO[k] + '</svg>'; }
+
+  function ufMatHtml(u){
+    var m = ufMaterials(u);
+    var tip = '<span class="info uf-tipwrap"><button class="info-btn" type="button" aria-label="About live data">?</button><span class="tip uf-tip"><b>Live data from 120Utility</b>'
+      + 'These counts come straight from the system’s 120Utility inventory and change as it updates records. They can differ from the counts in its last accepted submission.</span></span>';
+    var head = '<div class="uf-card-h"><h3>Material classification</h3><span class="spill info uf-live">Live from 120Utility</span>' + tip + '</div>';
+    if (!m) return '<section class="uf-card uf-mat">' + head + '<div class="uf-empty uf-empty--card">' + TBL_ICO_SVG("doc") + '<b>No live data yet</b><span>This system hasn’t connected an inventory in 120Utility.</span></div></section>';
+    var total = m.lead + m.grr + m.nonlead + m.unk;
+    var segs = [
+      {label:"Lead", v:m.lead, c:C().sevCrit}, {label:"GRR", v:m.grr, c:C().sevCaution},
+      {label:"Non-lead", v:m.nonlead, c:C().dvBlue}, {label:"Unknown", v:m.unk, c:C().dvNavy}
+    ];
+    return '<section class="uf-card uf-mat">' + head
+      + '<div class="uf-card-b"><div class="donut-row uf-donut-row"><div class="donut">' + donut(segs, 112)
+      + '<div class="donut-label"><b class="num">' + fmt(total) + '</b><span>service lines</span></div></div>'
+      + '<div class="keys" style="flex:1;min-width:170px">' + keyList(segs, total) + '</div></div>'
+      + '<p class="caption">Updated ' + esc(longDate(m.on)) + '</p></div></section>';
+  }
+  function ufContactsHtml(u){
+    var list = ufContacts(u);
+    var head = '<div class="uf-card-h"><h3>Contacts</h3>' + (list.length ? '<span class="uf-meta">' + list.length + '</span>' : '')
+      + (ufAdding ? '' : '<button class="btn-text uf-act" type="button" id="ufAddContact">+ Add contact</button>') + '</div>';
+    var body;
+    if (ufAdding){
+      var f = function(id, lbl, type, ph){
+        return '<label class="uf-field' + (ufErr[id] ? ' has-err' : '') + '"><span>' + lbl + '</span><input type="' + type + '" id="uf-' + id + '" placeholder="' + ph + '">'
+          + (ufErr[id] ? '<em>' + ufErr[id] + '</em>' : '') + '</label>';
+      };
+      body = '<div class="uf-card-b"><div class="uf-form">' + f("name", "Name", "text", "Full name") + f("role", "Role", "text", "e.g. Operator in responsible charge")
+        + f("email", "Email", "email", "name@utility.org") + f("phone", "Phone", "tel", "(555) 555-0100") + '</div>'
+        + '<div class="uf-form-acts"><button class="btn-pill btn-sm" type="button" id="ufCancelContact">Cancel</button><button class="btn-solid btn-sm" type="button" id="ufSaveContact">Save contact</button></div></div>';
+    } else if (!list.length){
+      body = '<div class="uf-empty uf-empty--card"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.6" stroke="currentColor" stroke-width="1.3"/><circle cx="5.8" cy="7" r="1.4" stroke="currentColor" stroke-width="1.2"/><path d="M3.8 11c.4-1.2 1.2-1.8 2-1.8s1.6.6 2 1.8M9.5 6.5h3M9.5 8.8h2.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>'
+        + '<b>No contact on file</b><span>Add the person your team should reach about this system’s submissions.</span></div>';
+    } else {
+      body = '<div class="uf-card-b uf-contacts">' + list.map(function(c){
+        return '<div class="uf-contact"><span class="rp-av">' + esc(rpInitials(c.name)) + '</span><div><b>' + esc(c.name) + '</b><span>' + esc(c.role || "Contact") + '</span></div>'
+          + '<div class="uf-contact-r">' + (c.email ? '<a href="#" class="rp-link" data-uf-mail>' + esc(c.email) + '</a>' : '') + (c.phone ? '<span>' + esc(c.phone) + '</span>' : '') + '</div></div>';
+      }).join("") + '</div>';
+    }
+    return '<section class="uf-card uf-con">' + head + body + '</section>';
+  }
+  function ufInfoHtml(u){
+    var terr = '<select class="uf-sel" id="ufTerr" aria-label="Territory">' + UF_TERR.map(function(t){
+      var v = t === "Unassigned" ? "" : t;
+      return '<option value="' + esc(v) + '"' + ((u.terr || "") === v ? ' selected' : '') + '>' + esc(t) + '</option>';
+    }).join("") + '</select>';
+    var dl = function(rows){ return '<dl class="uf-dl">' + rows.map(function(r){ return '<div><dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") + '</dl>'; };
+    return '<section class="uf-card uf-info"><div class="uf-card-h"><h3>Utility information</h3></div>'
+      + '<div class="uf-two"><div><div class="rp-ov">Utility</div>' + dl([
+          ["PWS ID", '<span class="num">' + esc(u.id) + '</span>'],
+          ["Counties served", u.cty ? esc(u.cty) : '<span class="t-none">None listed</span>'],
+          ["State / primacy code", "GA"],
+          ["Territory", terr],
+          ["Address", esc(u.a1) + '<br>' + esc(u.a2)]
+        ]) + '</div>'
+      + '<div><div class="rp-ov">SDWIS</div>' + dl([
+          ["PWS type", esc(SYS_TYPE[u.type] || u.type)],
+          ["Owner", esc(UF_OWN[u.own] || u.own) + ' <span class="t-none">(' + esc(u.own) + ')</span>'],
+          ["Population", '<span class="num">' + fmt(u.pop) + '</span>'],
+          ["Service line connections", '<span class="num">' + fmt(u.conn) + '</span>'],
+          ["PTD opt-in", u.ptd ? esc(u.ptd) : "No"]
+        ]) + '</div></div></section>';
+  }
+  function ufBodyHtml(u){
+    var counts = {inv:ufRows(u, "inv").length, cnc:ufRows(u, "cnc").length, rp:ufRows(u, "rp").length};
+    var tab = function(k, lbl){ return '<button class="tab" role="tab" type="button" data-uf-tab="' + k + '" aria-selected="' + (ufTab === k) + '">' + lbl + ' <span class="uf-tc">' + counts[k] + '</span></button>'; };
+    return '<div class="uf">'
+      + '<div class="uf-grid">' + ufInfoHtml(u) + ufMatHtml(u) + ufContactsHtml(u) + '</div>'
+      + '<h3 class="uf-sec">Submissions</h3>'
+      + '<div class="tabs uf-tabs" role="tablist" aria-label="Submission type">' + tab("inv", "Inventory") + tab("cnc", "Customer Notice Certifications") + tab("rp", "Replacement Plan") + '</div>'
+      + '<section class="uf-card uf-table" id="ufTable">' + ufTableHtml(u) + '</section>'
+      + '</div>';
+  }
+
+  function ufGoSubs(u){
+    if (ufTab === "rp") goToFiltered("submissions", null, "rpRows", [["PWS", u.name]]);
+    else if (ufTab === "cnc") goToFiltered("submissions", null, "cncRows", [["PWS", u.name]]);
+    else goToFiltered("submissions", null, ufBase(u.id) > -1 ? "baseRows" : "subRows", [["PWS", u.name]]);
+  }
+  function utilDrawer(ix, keep){
+    ufIx = ix; ufMode = "drawer"; $("ufPageBody").innerHTML = ""; var u = utilities[ix];
+    if (!keep){ ufTab = "inv"; ufQ = ""; ufAdding = false; ufErr = {}; }
+    var scroll = keep && !drawer.hidden ? $("dwBody").scrollTop : 0;
+    openDrawer({
+      xl:true, noBack:true,
+      title:u.name, badge:spill("neutral", u.type),
+      sub:u.id + " · " + u.a1 + ", " + u.a2,
+      body:ufBodyHtml(u),
+      actions:[
+        {label:"Export record", id:"ufExpRec", onClick:function(){
+          runBusy(this, "Preparing…", 1100, function(){ showToast("Export ready", u.name + "’s record has been queued for download."); });
+        }},
+        {label:"View in Submissions", primary:true, id:"ufGoSubs", onClick:function(){ closeDrawer(); ufGoSubs(u); }}
+      ]
+    });
+    /* step through records without going back to the list */
+    $("dwFoot").insertAdjacentHTML("afterbegin",
+      '<button class="btn-text uf-step" type="button" id="ufPrev"' + (ix === 0 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.6 3.4 5 8l4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</button>'
+      + '<button class="btn-text uf-step" type="button" id="ufNext"' + (ix === utilities.length - 1 ? ' disabled' : '') + '>Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.4 3.4 11 8l-4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
+    $("dwFoot").classList.add("uf-foot");
+    var oldEx = $("ufExpand"); if (oldEx) oldEx.remove();
+    $("dwClose").insertAdjacentHTML("beforebegin",
+      '<button class="btn-pill btn-sm uf-expand" type="button" id="ufExpand" title="Open this record as a full page">'
+      + '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Open full page</button>');
+    $("ufExpand").addEventListener("click", function(){ ufOpenPage(ufIx); });
+    $("ufPrev").addEventListener("click", function(){ if (ufIx > 0) utilDrawer(ufIx - 1); });
+    $("ufNext").addEventListener("click", function(){ if (ufIx < utilities.length - 1) utilDrawer(ufIx + 1); });
+    $("dwBody").scrollTop = scroll;
+  }
+  function ufRedrawTable(){
+    var u = utilities[ufIx];
+    $("ufTable").innerHTML = ufTableHtml(u);
+    var s = $("ufSearch"); if (s && ufQ){ s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
+  }
+  function ufRedrawContacts(){
+    var el = ufRoot().querySelector(".uf-con"); if (!el) return;
+    el.outerHTML = ufContactsHtml(utilities[ufIx]);
+    if (ufAdding && $("uf-name")) $("uf-name").focus();
+  }
+
+  /* the record renders in the flyout or as a full page; one set of handlers serves both */
+  var ufMode = "drawer";
+  function ufRoot(){ return ufMode === "page" ? $("ufPageBody") : $("dwBody"); }
+  function ufClick(e){
+    if (!e.currentTarget.querySelector(".uf")) return;
+    var t = e.target.closest("[data-uf-tab]");
+    if (t){
+      ufTab = t.getAttribute("data-uf-tab"); ufQ = "";
+      Array.prototype.forEach.call(ufRoot().querySelectorAll("[data-uf-tab]"), function(b){ b.setAttribute("aria-selected", String(b === t)); });
+      ufRedrawTable(); return;
+    }
+    var row = e.target.closest("[data-uf-open]");
+    if (row){
+      var o = row.getAttribute("data-uf-open").split(":"), n = Number(o[1]);
+      if (ufMode === "drawer") closeDrawer();
+      window.setTimeout(function(){
+        if (o[0] === "base") openBase(n);
+        else if (o[0] === "rp") rpOpen(n);
+        else openSub(o[0], n);
+      }, 0);
+      return;
+    }
+    if (e.target.closest("#ufExport")){ showToast("Export started", utilities[ufIx].name + " · " + {inv:"Inventory", cnc:"Customer notice certifications", rp:"Replacement plan"}[ufTab]); return; }
+    if (e.target.closest("#ufAddContact")){ ufAdding = true; ufErr = {}; ufRedrawContacts(); return; }
+    if (e.target.closest("#ufCancelContact")){ ufAdding = false; ufErr = {}; ufRedrawContacts(); return; }
+    if (e.target.closest("#ufSaveContact")){
+      var v = function(k){ return ($("uf-" + k).value || "").trim(); };
+      var c = {name:v("name"), role:v("role"), email:v("email"), phone:v("phone")};
+      ufErr = {};
+      if (!c.name) ufErr.name = "Add a name.";
+      if (c.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email)) ufErr.email = "That email doesn’t look complete.";
+      if (!c.email && !c.phone) ufErr.email = "Add an email or a phone number.";
+      if (Object.keys(ufErr).length){
+        ufRedrawContacts();
+        ["name", "role", "email", "phone"].forEach(function(k){ $("uf-" + k).value = c[k]; });
+        return;
+      }
+      ufContacts(utilities[ufIx]).push(c); ufAdding = false;
+      ufRedrawContacts(); showToast("Contact added", c.name + " is now listed for " + utilities[ufIx].name + ".");
+      return;
+    }
+    if (e.target.closest("[data-uf-mail]")){ e.preventDefault(); showToast("Opens your email app", "The prototype can’t send email."); }
+  }
+  function ufKey(e){
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-uf-open]")){ e.preventDefault(); e.target.click(); }
+  }
+  function ufInput(e){
+    if (e.target.id === "ufSearch"){ ufQ = e.target.value; ufRedrawTable(); }
+  }
+  function ufChange(e){
+    if (e.target.id !== "ufTerr") return;
+    var u = utilities[ufIx]; u.terr = e.target.value || null;
+    var tb = $("utilRows"), heads = Array.prototype.map.call(tb.closest("table").querySelectorAll("thead th"), function(th){ return th.textContent.trim(); });
+    var ci = heads.indexOf("Territory"), tr = tb.querySelector('tr[data-i="' + ufIx + '"]');
+    if (ci > -1 && tr && tr.children[ci]) tr.children[ci].innerHTML = u.terr ? esc(u.terr) : '<span class="t-none">—</span>';
+    showToast("Territory updated", u.name + " · " + (u.terr || "Unassigned"));
+  }
+  [$("dwBody"), $("ufPageBody")].forEach(function(el){
+    el.addEventListener("click", ufClick); el.addEventListener("keydown", ufKey);
+    el.addEventListener("input", ufInput); el.addEventListener("change", ufChange);
+  });
+
+  /* full page: same record, more room for working through submissions */
+  function ufOpenPage(ix){
+    var u = utilities[ix]; ufIx = ix; ufMode = "page";
+    if (!drawer.hidden){ closeDrawer(); }
+    $("dwBody").innerHTML = "";
+    $("ufCrumbNow").textContent = u.name;
+    $("ufPageTitle").textContent = u.name;
+    $("ufPageSub").textContent = u.id + " · " + u.a1 + ", " + u.a2;
+    $("ufPageBody").innerHTML = ufBodyHtml(u);
+    showView("util-page", "utilities");
+  }
+  $("ufPageExport").addEventListener("click", function(){
+    var u = utilities[ufIx];
+    runBusy(this, "Preparing…", 1100, function(){ showToast("Export ready", u.name + "’s record has been queued for download."); });
+  });
+  $("ufPageSubs").addEventListener("click", function(){ ufGoSubs(utilities[ufIx]); });
+
+  /* ---- resizable edge: drag 560-1280px, never closer than 280px to the left ---- */
+  (function(){
+    var handle = $("rdResize"), label = handle.querySelector(".rd-width");
+    var DEF = 1020, MIN = 560;
+    function max(){ return Math.max(MIN, Math.min(1280, window.innerWidth - 280)); }
+    function clamp(w){ return Math.round(Math.max(MIN, Math.min(max(), w))); }
+    function setW(w, save){
+      w = clamp(w); drawer.style.width = w + "px";
+      handle.setAttribute("aria-valuenow", w); label.textContent = w + "px";
+      if (save){ try { localStorage.setItem("st.ufWidth", String(w)); } catch(err){} }
+      return w;
+    }
+    window._ufApplyWidth = function(on){
+      if (!on){ drawer.style.width = ""; return; }
+      var saved = DEF;
+      try { saved = parseInt(localStorage.getItem("st.ufWidth"), 10) || DEF; } catch(err){}
+      if (window.innerWidth <= 760) drawer.style.width = ""; else setW(saved, false);
+    };
+    handle.addEventListener("pointerdown", function(e){
+      if (e.button !== 0) return;
+      e.preventDefault(); handle.setPointerCapture(e.pointerId);
+      drawer.classList.add("is-resizing"); document.body.classList.add("rd-resizing");
+      handle.style.setProperty("--ay", (e.clientY - drawer.getBoundingClientRect().top) + "px");
+      var startX = e.clientX, startW = drawer.getBoundingClientRect().width;
+      function move(ev){
+        handle.style.setProperty("--ay", (ev.clientY - drawer.getBoundingClientRect().top) + "px");
+        var w = setW(startW + (startX - ev.clientX), false);
+        handle.classList.toggle("at-limit", w === MIN || w === max());
+      }
+      function up(ev){
+        handle.releasePointerCapture(ev.pointerId);
+        handle.removeEventListener("pointermove", move); handle.removeEventListener("pointerup", up); handle.removeEventListener("pointercancel", up);
+        drawer.classList.remove("is-resizing"); document.body.classList.remove("rd-resizing"); handle.classList.remove("at-limit");
+        setW(drawer.getBoundingClientRect().width, true);
+      }
+      handle.addEventListener("pointermove", move); handle.addEventListener("pointerup", up); handle.addEventListener("pointercancel", up);
+    });
+    handle.addEventListener("dblclick", function(){ setW(DEF, true); });
+    handle.addEventListener("keydown", function(e){
+      var cur = drawer.getBoundingClientRect().width;
+      if (e.key === "ArrowLeft"){ e.preventDefault(); setW(cur + 32, true); }
+      else if (e.key === "ArrowRight"){ e.preventDefault(); setW(cur - 32, true); }
+      else if (e.key === "Home"){ e.preventDefault(); setW(MIN, true); }
+      else if (e.key === "End"){ e.preventDefault(); setW(max(), true); }
+    });
+    window.addEventListener("resize", function(){ if (drawer.classList.contains("drawer--xl")) window._ufApplyWidth(true); });
+  })();
 
   /* ================= REPLACEMENT PLANS (LCRI §141.84(c), §141.90(e)(3)(i)) =================
      Every system whose baseline inventory has lead, GRR or unknown lines files a
