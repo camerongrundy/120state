@@ -9883,7 +9883,7 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       $("lgbSave").hidden = B.step !== 3;
       $("lgbBack2").hidden = B.step !== 2 || B.editIx != null;
       $("lgbNext").hidden = B.step === 3;
-      $("lgbNext").innerHTML = B.step === 1 ? "Continue &rsaquo;" : "Confirm Results";
+      $("lgbNext").innerHTML = B.step === 1 ? "Continue &rsaquo;" : "Next &rsaquo;";
       if (B.step !== 2){ closePanel(true); closeProps(); $("lgxCoach").hidden = true; }
       syncShell();
       if (B.step === 3) renderSave();
