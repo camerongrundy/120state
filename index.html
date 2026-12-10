@@ -2744,7 +2744,7 @@ button.lgx-chip:hover{border-color:var(--brand);color:var(--brand);background:va
 .rq-grid .c2{grid-column:span 2} .rq-grid .c3{grid-column:span 3} .rq-grid .c4{grid-column:span 4} .rq-grid .c6{grid-column:1/-1}
 .rq-grid .fld > span{display:flex;align-items:center;gap:6px}
 .rq-grid .fld > span i{font-style:normal;font-weight:400;color:var(--text-3)}
-.rq-grid .fld input,.rq-grid .fld select{border-radius:var(--field-r);min-height:40px}
+.rq-grid .fld input,.rq-grid .fld select{border-radius:var(--r);min-height:40px}
 .rq-grid .fld .hint{font-size:12px;line-height:1.5;color:var(--text-3)}
 .rq-grid .fld.err input,.rq-grid .fld.err select{border-color:var(--crit);background:var(--crit-tint)}
 .rq-err{display:flex;gap:6px;align-items:flex-start;font-size:12px;line-height:1.5;color:var(--crit)}
@@ -3056,6 +3056,413 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
 #tplReqFoot .as-pager{margin:0;width:100%}
 .lgx-fc-more{margin:8px 0 0 -8px}
 .lgb-save .as-pager{margin-top:16px;font-family:Inter,system-ui,sans-serif}
+
+/* =====================================================================
+   FOCUSED WORKFLOW (fw-)  — generic Calypso shell, modelled on the
+   Inventory data-quality flow: white step rail, big step title, info edge
+   card, tabbed decision table with inline decisions + Undo, sticky footer
+   with progress, and a final Review step with stat tiles.
+   Compliance-review content uses cr- classes on top.
+   ===================================================================== */
+.fw{position:fixed;inset:0;z-index:82;background:var(--bg);display:grid;grid-template-columns:248px minmax(0,1fr);
+  font-family:Inter,system-ui,sans-serif;color:var(--text);font-size:14px;line-height:1.4}
+.fw[hidden]{display:none}
+.fw .num{font-variant-numeric:tabular-nums}
+/* rail */
+.fw-rail{background:var(--surface);border-right:1px solid var(--border-2);display:flex;flex-direction:column;padding:28px 14px 16px;min-height:0;overflow:auto}
+.fw-logo{display:block;width:140px;aspect-ratio:160/34;margin:0 6px 26px;background:var(--logo-navy) left center/contain no-repeat}
+.fw-back{display:inline-flex;align-items:center;gap:8px;color:var(--brand);padding:8px;border-radius:8px;font-size:14px;font-weight:500;text-align:left;width:max-content}
+.fw-back:hover{background:var(--brand-tint)}
+.fw-ctx{margin:16px 0 4px;padding:12px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface-2);display:flex;flex-direction:column;gap:3px}
+.fw-ctx b{font-size:14px;font-weight:600;line-height:1.35}
+.fw-ctx span{font-size:12px;color:var(--text-2);line-height:1.45}
+.fw-ov{margin:22px 8px 10px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.fw-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.fw-step{display:flex;align-items:center;gap:11px;width:100%;color:var(--text-2);padding:10px;border-radius:8px;text-align:left}
+.fw-step:hover{background:var(--surface-2);color:var(--text)}
+.fw-step[aria-current="step"]{background:var(--brand-tint);color:var(--brand)}
+.fw-step-n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;border:1.5px solid var(--btn-line);color:var(--text-2);background:var(--surface)}
+.fw-step[aria-current="step"] .fw-step-n{border-color:var(--brand);background:var(--brand);color:#fff}
+.fw-step.is-done .fw-step-n{border-color:var(--ok);background:var(--ok);color:#fff}
+.fw-step-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fw-step-t b{font-size:14px;font-weight:500;line-height:1.3}
+.fw-step[aria-current="step"] .fw-step-t b{font-weight:600}
+.fw-step-t span{font-size:12px;color:var(--text-3)}
+.fw-step[aria-current="step"] .fw-step-t span{color:var(--text-2)}
+.fw-step[disabled]{cursor:default;opacity:.7}
+.fw-rail-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--border)}
+.fw-rail-foot small{display:block;font-size:12px;color:var(--text-3);padding:0 8px;line-height:1.45}
+/* main */
+.fw-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.fw-scroll{flex:1;overflow:auto;padding:32px 32px 40px}
+.fw-inner{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.fw-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.fw-head-ov{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px}
+.fw-head h1{margin:0;font-size:32px;line-height:1.2;letter-spacing:-.02em;font-weight:600}
+.fw-head h1:focus{outline:none}
+.fw-head p{margin:8px 0 0;color:var(--text-2);font-size:14px;max-width:760px}
+.fw-head-acts{display:flex;gap:10px;flex:none;margin-top:18px}
+.fw-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow)}
+/* context strip (the record under review + live counts) */
+.fw-trk{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 14px 12px 18px}
+.fw-trk-l{display:flex;flex-direction:column;gap:2px;margin-right:auto;min-width:0}
+.fw-trk-l b{font-size:14px;font-weight:600}
+.fw-trk-l span{font-size:12px;color:var(--text-2)}
+.fw-trk-list{display:flex;gap:8px;flex-wrap:wrap}
+.fw-cnt{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--border-2);font-size:13px;font-weight:500;color:var(--text-2);background:var(--surface)}
+.fw-cnt b{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.fw-cnt i{width:8px;height:8px;border-radius:50%;flex:none}
+/* edge info card */
+.fw-edge{display:flex;gap:14px;align-items:flex-start;padding:16px 18px}
+.fw-edge-ico{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--brand-tint);color:var(--brand)}
+.fw-edge.is-warn .fw-edge-ico{background:var(--warn-tint);color:var(--warn)}
+.fw-edge.is-crit .fw-edge-ico{background:var(--crit-tint);color:var(--crit)}
+.fw-edge-txt{font-size:14px;color:var(--text);line-height:1.55}
+.fw-edge-txt b{font-weight:600}
+/* tabs */
+.fw-tabs{display:flex;gap:4px;padding:10px 16px 0;border-bottom:1px solid var(--border)}
+.fw-tab{font-size:14px;font-weight:500;color:var(--text-2);padding:10px 12px 12px;box-shadow:inset 0 -2px 0 transparent}
+.fw-tab span{margin-left:4px;color:var(--text-3);font-weight:500}
+.fw-tab:hover{color:var(--text)}
+.fw-tab[aria-selected="true"]{color:var(--brand);font-weight:600;box-shadow:inset 0 -2px 0 var(--brand)}
+.fw-tab[aria-selected="true"] span{color:var(--brand)}
+/* toolbar / bulk */
+.fw-tb{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap;min-height:58px}
+.fw-tb > span{font-size:13px;color:var(--text-2);margin-right:auto}
+.fw-tb.is-sel{background:var(--brand-tint);border-bottom-color:#D5DCF0}
+.fw-tb.is-sel > span b{color:var(--text);font-size:14px}
+/* buttons (pill family) */
+.fw .b,.fw-pop .b{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 18px;border-radius:999px;border:1px solid transparent;font-size:14px;font-weight:500;white-space:nowrap;transition:background .12s,border-color .12s}
+.fw .b-sm,.fw-pop .b-sm{height:32px;padding:0 13px;font-size:13px}
+.fw .b-p{background:var(--brand);color:#fff;border-color:var(--brand)}
+.fw .b-p:hover{background:var(--btn-primary-hover);border-color:var(--btn-primary-hover)}
+.fw .b-s{background:var(--surface);color:var(--text);border-color:var(--btn-line)}
+.fw .b-s:hover{border-color:var(--btn-line-hover);background:var(--surface-2)}
+.fw .b-t{background:none;color:var(--brand)}
+.fw .b-t:hover{background:var(--brand-tint)}
+.fw .b-d{background:var(--surface);color:var(--crit);border-color:var(--crit)}
+.fw .b-d:hover{background:var(--crit-tint)}
+.fw .b.is-dis{background:var(--btn-disabled-face);color:var(--btn-disabled-ink);border-color:var(--btn-disabled-line);cursor:not-allowed}
+.fw .b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fw-link{color:var(--brand);font-weight:600;font-size:13px;padding:6px 8px;border-radius:8px}
+.fw-link:hover{background:var(--brand-tint)}
+.fw-link.danger{color:var(--crit)} .fw-link.danger:hover{background:var(--crit-tint)}
+/* decision table */
+.fw-tblw{overflow-x:auto}
+.fw-tbl{width:100%;min-width:980px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.fw-tbl th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);padding:12px 14px;border-bottom:1px solid var(--border);background:var(--surface-2);white-space:nowrap}
+.fw-tbl td{padding:16px 14px;border-bottom:1px solid var(--border);vertical-align:middle;color:var(--text)}
+.fw-tbl tbody tr.fw-row:hover td{background:#FBFCFE}
+.fw-tbl tbody tr.is-sel td{background:#F4F6FC}
+.fw-tbl tbody tr.is-done td{background:var(--surface-2)}
+.fw-tbl .c-cb{width:52px;padding:0;position:relative}
+.fw-cb{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer}
+.fw-cb input{width:16px;height:16px;accent-color:var(--brand);cursor:pointer;margin:0}
+.fw-cb:hover{background:var(--brand-tint)}
+.fw-tbl .c-act{width:300px;text-align:right}
+.fw-act{display:flex;align-items:center;justify-content:flex-end;gap:4px;white-space:nowrap}
+.fw-decided{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.fw-decided small{font-size:12px;color:var(--text-3);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fw-dec{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600}
+.fw-dec.crit{color:var(--crit)} .fw-dec.warn{color:var(--warn)} .fw-dec.ok{color:var(--ok)} .fw-dec.muted{color:var(--text-2)}
+.fw-undo{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--brand);padding:6px 8px;border-radius:8px}
+.fw-undo:hover{background:var(--brand-tint)}
+.fw-tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--surface-3);color:var(--text-2)}
+.fw-tag i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.fw-tag.is-brand{background:var(--brand-tint);color:var(--brand)}
+.fw-tag.ok{background:var(--ok-tint);color:var(--ok)}
+.fw-tag.warn{background:var(--warn-tint);color:var(--warn)}
+.fw-tag.crit{background:var(--crit-tint);color:var(--crit)}
+/* inline editor row */
+.fw-edit td{background:var(--surface-2)!important}
+.fw-editor{display:flex;flex-direction:column;gap:10px;max-width:760px;margin-left:auto}
+.fw-editor label{font-size:13px;font-weight:500}
+.fw-editor label i{font-style:normal;font-weight:400;color:var(--text-3)}
+.fw-editor textarea{min-height:72px;border:1px solid var(--border-2);border-radius:var(--r);padding:10px 12px;font:inherit;font-size:14px;resize:vertical;background:var(--surface)}
+.fw-editor textarea:focus{outline:none;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.fw-editor.err textarea{border-color:var(--crit);background:var(--crit-tint)}
+.fw-editor .err-msg{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--crit);font-weight:500}
+.fw-editor-help{font-size:13px;color:var(--text-2);line-height:1.5}
+.fw-editor-acts{display:flex;justify-content:flex-end;gap:8px}
+/* footer */
+.fw-foot{flex:none;display:flex;align-items:center;gap:14px;padding:14px 32px;background:var(--surface);border-top:1px solid var(--border);box-shadow:0 -4px 14px rgba(33,37,43,.04)}
+.fw-prog{display:flex;flex-direction:column;gap:4px;min-width:0;margin-right:auto}
+.fw-prog span{font-size:13px;color:var(--text-2)}
+.fw-prog span b{color:var(--text)}
+.fw-prog small{font-size:12px;color:var(--text-3)}
+.fw-bar{height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden;width:260px}
+.fw-bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+/* review step */
+.fw-stats{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px;padding:20px 22px}
+.fw-stat{border:1px solid var(--border);border-radius:var(--r-in);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.fw-stat span{font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:6px}
+.fw-stat span i{width:8px;height:8px;border-radius:50%}
+.fw-stat b{font-size:22px;font-weight:600}
+.fw-stat.is-zero b{color:var(--text-3);font-weight:500}
+.fw-stat.is-left{background:var(--warn-tint);border-color:var(--warn-line,#F2DFB6)}
+.fw-rv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.fw-rv > div{padding:20px 22px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.fw-rv > div + div{border-left:1px solid var(--border)}
+.fw-rv h3{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.fw-rv-list{list-style:none;margin:0;padding:0}
+.fw-rv-list li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);font-size:13px;min-width:0}
+.fw-rv-list li:last-child{border-bottom:0}
+.fw-rv-dot{flex:none;width:8px;height:8px;border-radius:50%}
+.fw-rv-from{color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.fw-rv-st{flex:none;font-weight:600;white-space:nowrap}
+.fw-empty{font-size:13px;color:var(--text-3);padding:18px;border:1px dashed var(--border-2);border-radius:var(--r-in);text-align:center}
+.fw-sec-h{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--border)}
+.fw-sec-h h2{margin:0!important;font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px}
+.fw-sec-h span{font-size:13px;color:var(--text-2)}
+.fw-impact{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.fw-impact li{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.5;color:var(--text-2)}
+.fw-impact li:last-child{border-bottom:0}
+.fw-impact li b{color:var(--text);font-weight:600}
+.fw-impact svg{flex:none;margin-top:2px;color:var(--text-3)}
+/* done */
+.fw-done{padding:44px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.fw-done-ico{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ok-tint);color:var(--ok)}
+.fw-done h2{margin:0;font-size:24px;font-weight:600}
+.fw-done p{margin:0;color:var(--text-2);max-width:560px}
+.fw-done .acts{display:flex;gap:10px;margin-top:8px}
+.fw-panel-busy{display:flex;align-items:center;gap:12px;padding:28px 22px;font-size:14px;color:var(--text-2)}
+@media (max-width:920px){
+  .fw{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .fw-rail{border-right:0;border-bottom:1px solid var(--border-2);flex-direction:row;align-items:center;gap:8px;padding:10px 12px;overflow-x:auto}
+  .fw-logo,.fw-ov,.fw-rail-foot,.fw-ctx{display:none}
+  .fw-steps{flex-direction:row}
+  .fw-step{padding:8px 10px;white-space:nowrap}
+  .fw-step-t span{display:none}
+  .fw-scroll{padding:20px 16px 28px}
+  .fw-head{flex-direction:column}
+  .fw-head h1{font-size:24px}
+  .fw-foot{padding:12px 16px;flex-wrap:wrap}
+  .fw-bar{width:100%}
+  .fw-rv{grid-template-columns:1fr}
+  .fw-rv > div + div{border-left:0;border-top:1px solid var(--border)}
+  .fw-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.fw *{transition:none!important}}
+
+/* ---------- compliance-review content (cr-) ---------- */
+.cr-req{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cr-req b{font-size:14px;font-weight:600;line-height:1.35}
+.cr-req small{font-size:12px;color:var(--text-3)}
+.cr-req .rq-cols{min-width:0;margin-top:2px}
+.cr-more{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:500;color:var(--brand);padding:2px 0}
+.cr-more:hover{text-decoration:underline;text-underline-offset:3px}
+.cr-more svg{transition:transform .15s}
+.cr-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.cr-stat{display:flex;flex-direction:column;gap:3px}
+.cr-stat b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.cr-stat b.crit{color:var(--crit)} .cr-stat b.warn{color:var(--warn)}
+.cr-stat small{font-size:12px;color:var(--text-3)}
+.cr-samp{display:flex;flex-direction:column;gap:3px;font-variant-numeric:tabular-nums}
+.cr-samp b{font-size:14px;font-weight:500}
+.cr-samp small{font-size:12px;color:var(--text-3)}
+.cr-samp small.warn{color:var(--warn);font-weight:500}
+/* row details */
+.cr-det td{background:var(--surface-2)!important;padding:18px 22px 22px!important}
+.cr-det-in{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px}
+.cr-facts{margin:0;display:grid;grid-template-columns:1fr auto;gap:7px 12px;font-size:13px;align-content:start}
+.cr-facts dt{color:var(--text-2)}
+.cr-facts dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.cr-facts dd.bad{color:var(--crit)} .cr-facts dd.warnv{color:var(--warn)}
+.cr-det h4{margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.cr-grid-w{overflow-x:auto;padding-bottom:4px}
+.cr-grid{display:grid;grid-template-columns:92px repeat(var(--days),16px);gap:3px;align-items:center;width:max-content}
+.cr-grid .lbl{font-size:11px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.cr-grid .dn{font-size:10px;color:var(--text-3);text-align:center;font-variant-numeric:tabular-nums}
+.cr-c{width:16px;height:16px;border-radius:3px;background:#D9E6DF;display:block}
+.cr-c.out{background:var(--crit)}
+.cr-c.out.alert{background:var(--dv-amber)}
+.cr-c.miss{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--btn-disabled-line);background-image:repeating-linear-gradient(135deg,transparent 0 3px,#E3E6EB 3px 4px)}
+.cr-c.occ{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--crit)}
+.cr-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin-top:10px}
+.cr-legend span{display:inline-flex;align-items:center;gap:6px}
+.cr-legend .cr-c{width:12px;height:12px}
+.cr-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.cr-list{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:var(--r-in);background:var(--surface)}
+.cr-list li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--border);font-size:13px}
+.cr-list li:last-child{border-bottom:0}
+.cr-list li .v{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.cr-list li .v.crit{color:var(--crit)} .cr-list li .v.warn{color:var(--warn)}
+.cr-list li.more{color:var(--text-3);font-size:12px}
+.cr-list .sub{display:block;font-size:12px;color:var(--text-3);margin-top:2px}
+.cr-hist{list-style:none;margin:0;padding:0;font-size:12px;color:var(--text-2)}
+.cr-hist li{padding:4px 0;line-height:1.45}
+.cr-hist b{color:var(--text);font-weight:600}
+/* preserved records: no severity colour */
+.cr-was{font-size:12px;color:var(--text-3)}
+.fw-tbl tr.is-quiet .cr-stat b{color:var(--text-2)}
+/* surface water summary */
+.cr-sum-h{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:20px 22px}
+.cr-sum-h div{display:flex;flex-direction:column;gap:3px}
+.cr-sum-h small{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.cr-sum-h b{font-size:15px;font-weight:600}
+.cr-blk-h{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.cr-blk-h h3{margin:0;font-size:16px;font-weight:600}
+.cr-blk-h span{font-size:13px;color:var(--text-2);margin-left:auto}
+.cr-stbl{width:100%;min-width:1180px;border-collapse:collapse;font-size:13px}
+.cr-stbl th{text-align:right;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap;line-height:1.3;vertical-align:bottom}
+.cr-stbl th:first-child,.cr-stbl td:first-child{text-align:left;padding-left:20px}
+.cr-stbl td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cr-stbl tr:last-child td{border-bottom:0}
+.cr-stbl td:first-child{white-space:normal;min-width:240px}
+.cr-stbl td.o{text-align:left}
+.cr-stbl td .crit{color:var(--crit);font-weight:600} .cr-stbl td .warn{color:var(--warn);font-weight:600}
+.cr-stbl .dash{color:var(--text-3)}
+@media (max-width:920px){.cr-det-in{grid-template-columns:1fr}.cr-sum-h{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fw h1,.fw h2,.fw h3,.fw h4{margin-bottom:0}
+/* reviewed state + report link in the rail context card */
+.fw-ctx .cr-revd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.fw-ctx .cr-revd small{font-size:12px;color:var(--text-3)}
+.fw-ctx .cr-det{align-self:flex-start;margin-top:6px;padding:0;font-size:13px}
+/* no-requirement empty state */
+.cr-none{padding:28px 24px;text-align:left}
+.cr-none h2{font-size:16px;font-weight:600;margin:0 0 6px}
+.cr-none p{font-size:14px;color:var(--text-2);margin:0;max-width:60ch}
+.cr-none-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+/* sortable headers on submissions */
+#view-mor-subs th.cr-sort{cursor:pointer;user-select:none;white-space:nowrap}
+#view-mor-subs th.cr-sort span{vertical-align:middle}
+#view-mor-subs th.cr-sort .cr-caret{width:10px;height:10px;margin-left:4px;vertical-align:middle;color:var(--text-3);opacity:.55;transition:transform .15s}
+#view-mor-subs th.cr-sort:hover .cr-caret{opacity:1}
+#view-mor-subs th.cr-sort.is-sorted{color:var(--brand)}
+#view-mor-subs th.cr-sort.is-sorted .cr-caret{color:var(--brand);opacity:1}
+#view-mor-subs th.cr-sort.is-asc .cr-caret{transform:rotate(180deg)}
+#view-mor-subs th.cr-sort:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* surface water summary: clearer sections, room above the scrollbar */
+.cr-sum-sec{display:flex;flex-direction:column;gap:28px;margin-top:8px}
+.cr-sum-ov{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin:4px 0 -12px}
+.cr-blk{overflow:hidden}
+.cr-blk .cr-blk-h{display:flex;align-items:center;gap:16px;padding:20px 22px;border-bottom:1px solid var(--border)}
+.cr-blk-t{display:flex;flex-direction:column;gap:4px;margin-right:auto}
+.cr-blk-t h3{margin:0;font-size:18px;font-weight:600;line-height:1.3}
+.cr-blk-t span{font-size:13px;color:var(--text-2)}
+.cr-blk-p{display:flex;gap:6px;flex-wrap:wrap}
+.cr-blk-w{padding:4px 0 24px}
+.cr-blk .cr-stbl th{background:var(--surface-2);padding:12px 14px;border-bottom:1px solid var(--border)}
+.cr-blk .cr-stbl td{padding:14px}
+.cr-blk .cr-stbl th:first-child,.cr-blk .cr-stbl td:first-child{padding-left:22px}
+.cr-blk .cr-stbl th:last-child,.cr-blk .cr-stbl td:last-child{padding-right:22px}
+.cr-blk .cr-stbl tr:last-child td{border-bottom:1px solid var(--border)}
+.cr-blk-w::-webkit-scrollbar{height:10px}
+.cr-blk-w::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:99px;border:2px solid var(--surface)}
+/* review & save: bulk groups */
+.cr-rv-meta{margin-left:auto;font-size:13px;color:var(--text-2)}
+.fw-rv-from .cr-rv-note{display:block;font-size:12px;color:var(--text-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr-rv-grp{flex-direction:column;align-items:stretch!important}
+.cr-rv-grp-h{display:flex;align-items:center;gap:10px;min-width:0}
+.cr-rv-grp-h .fw-rv-from{font-weight:600}
+.cr-rv-bulk{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:999px;background:var(--brand-tint);color:var(--brand);font-size:11px;font-weight:600;vertical-align:1px}
+.cr-rv-grp-h .fw-link{flex:none;padding:4px 8px}
+.cr-rv-sub{list-style:none;margin:8px 0 0 18px;padding:0 0 0 12px;border-left:2px solid var(--border)}
+.cr-rv-sub li{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13px}
+.cr-rv-o{flex:none;font-size:12px;font-weight:600}
+.cr-rv-o.crit{color:var(--crit)} .cr-rv-o.warn{color:var(--warn)}
+.cr-rv-more{margin-top:8px}
+/* submissions table: review button */
+#view-mor-subs .cr-cell{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.cr-revbtn{flex:none;height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--btn-line);background:var(--surface);color:var(--text);font:500 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.cr-revbtn:hover{border-color:var(--btn-line-hover);background:var(--surface-2)}
+.cr-revbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cr-blk .cr-blk-h span{margin-left:0}
+.cr-blk .cr-stbl td:first-child{min-width:300px}
+.cr-rv-grp-h{align-items:flex-start}
+.cr-rv-grp-h .fw-rv-dot{margin-top:6px}
+.fw-rv-list li:has(.cr-rv-note) > .fw-rv-dot{align-self:flex-start;margin-top:6px}
+/* decided rows stay in place, greyed, with Undo */
+.fw-tbl tbody tr.is-done td{background:var(--surface-2)}
+.fw-tbl tbody tr.is-done td:not(.c-act) > *{opacity:.5}
+.fw-tbl tbody tr.is-done .fw-dec.ok{color:var(--text-2)}
+.fw-tbl tbody tr.is-done .fw-dec{color:var(--text-2)}
+.fw-tb > span b{color:var(--text);font-weight:600}
+/* bulk verify modal (matches the Inventory data-quality confirm) */
+.cr-modal-bg{position:fixed;inset:0;z-index:95;background:rgba(17,24,39,.55);display:grid;place-items:center;padding:20px}
+.cr-modal-bg[hidden]{display:none}
+.cr-modal{width:min(560px,100%);background:var(--surface);border-radius:14px;box-shadow:0 24px 60px rgba(16,24,40,.28);display:flex;flex-direction:column;max-height:calc(100vh - 40px);overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--text)}
+.cr-modal-h{padding:22px 24px 6px}
+.cr-modal-h h2{margin:0;font-size:20px;font-weight:600;line-height:1.35}
+.cr-modal-b{padding:8px 24px 18px;display:flex;flex-direction:column;gap:14px;overflow:auto;font-size:14px;color:var(--text-2);line-height:1.5}
+.cr-modal-list{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:10px}
+.cr-modal-list li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text)}
+.cr-modal-list li:last-child{border-bottom:0}
+.cr-modal-list li > span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr-ml-r{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.cr-ml-r small{font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.cr-ml-r b{font-weight:600}
+.cr-modal-list li.more{color:var(--text-3);justify-content:center}
+.cr-modal-f{display:flex;flex-direction:column;gap:6px}
+.cr-modal-f label{font-size:13px;font-weight:500;color:var(--text)}
+.cr-modal-f label i{font-style:normal;font-weight:400;color:var(--text-3)}
+.cr-modal-f textarea{min-height:72px;border:1px solid var(--border-2);border-radius:var(--r);padding:10px 12px;font:inherit;font-size:14px;resize:vertical;color:var(--text)}
+.cr-modal-f textarea:focus{outline:none;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cr-ack{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);cursor:pointer;font-size:14px;color:var(--text)}
+.cr-ack input{width:17px;height:17px;margin:1px 0 0;accent-color:var(--brand);flex:none}
+.cr-modal-ft{display:flex;justify-content:flex-end;gap:10px;padding:14px 24px;background:var(--surface-2);border-top:1px solid var(--border)}
+.cr-modal .b{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:999px;border:1px solid transparent;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.cr-modal .b-p{background:var(--brand);color:#fff;border-color:var(--brand)}
+.cr-modal .b-p:hover{background:var(--btn-primary-hover)}
+.cr-modal .b-s{background:var(--surface);color:var(--text);border-color:var(--btn-line)}
+.cr-modal .b-s:hover{border-color:var(--btn-line-hover);background:var(--surface-2)}
+.cr-modal .b.is-dis{background:var(--btn-disabled-face);color:var(--btn-disabled-ink);border-color:var(--btn-disabled-line);cursor:not-allowed}
+.cr-modal .b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cr-snack{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(10px);z-index:96;background:var(--inverse-face,#21252B);color:#fff;border-radius:12px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:14px;font:14px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(16,24,40,.3);opacity:0;pointer-events:none;transition:opacity .18s,transform .22s}
+.cr-snack.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.cr-snack button{border:0;background:none;color:var(--rail-mark,#8FA8F0);font:inherit;font-weight:600;padding:6px 10px;border-radius:8px;cursor:pointer}
+.cr-snack button:hover{background:rgba(255,255,255,.08)}
+/* flyout: compliance call-out with its action in context */
+.cr-dw-call{display:flex;align-items:center;gap:16px;padding:14px 16px;margin-bottom:14px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface)}
+.cr-dw-call.is-crit{box-shadow:inset 3px 0 0 var(--crit)}
+.cr-dw-call-t{display:flex;flex-direction:column;gap:2px;margin-right:auto;min-width:0}
+.cr-dw-call-t b{font-size:14px;font-weight:600;color:var(--text)}
+.cr-dw-call-t span{font-size:13px;color:var(--text-2)}
+.cr-dw-btn{flex:none;margin:0!important}
+/* water system contact: under the record card in the flow, and in the flyout call-out */
+.cr-con{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cr-con.in-fw{flex:0 0 auto;width:calc(100% + 32px);box-sizing:border-box;margin:2px -14px -12px -18px;padding:14px 14px 14px 18px;border-top:1px solid var(--border)}
+.cr-con-av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--brand-tint);color:var(--brand);font-size:13px;font-weight:600}
+.cr-con-who{display:flex;flex-direction:column;gap:1px;min-width:0}
+.cr-con-who small{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-bottom:2px}
+.cr-con-who b{font-size:14px;font-weight:600;color:var(--text)}
+.cr-con-who span{font-size:12px;color:var(--text-2)}
+.cr-con-ways{display:flex;gap:18px;flex-wrap:wrap;margin-left:24px}
+.cr-con-ways a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--brand);text-decoration:none;padding:4px 0;font-variant-numeric:tabular-nums}
+.cr-con-ways a:hover{text-decoration:underline;text-underline-offset:3px}
+.cr-con-ways svg{color:var(--text-3)}
+.cr-con-acts{margin-left:auto;display:flex;gap:8px}
+.cr-con-go{display:inline-flex;align-items:center;gap:7px}
+/* flyout layout: stacked call-out */
+.cr-dw-call.is-warn{box-shadow:inset 3px 0 0 var(--dv-amber)}
+.cr-dw-call.is-stack{flex-direction:column;align-items:stretch;gap:14px}
+.cr-con.in-dw{padding:12px;border:1px solid var(--border);border-radius:var(--r-in);background:var(--surface-2);gap:12px}
+.cr-con.in-dw .cr-con-ways{margin-left:0;flex-basis:100%;order:3;flex-direction:column;gap:2px;padding-left:48px}
+.cr-con.in-dw .cr-con-acts{order:4;flex-basis:100%;margin-left:0;padding-left:48px}
+.cr-con.in-dw .cr-con-go{margin:0!important}
+.cr-dw-sub{display:flex;justify-content:flex-start}
+@media (max-width:920px){.cr-con-ways{margin-left:0;flex-basis:100%}.cr-con-acts{margin-left:0}}
+/* pager: 20 rows a page */
+.fw-pager{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 16px;border-top:1px solid var(--border);background:var(--surface)}
+.cr-blk .fw-pager{padding:14px 22px;margin-top:-24px}
+.fw-pg-read{font-size:13px;color:var(--text-2);margin-right:auto;font-variant-numeric:tabular-nums}
+.fw-pg-read b{color:var(--text);font-weight:600}
+.fw-pg-ctl{display:flex;align-items:center;gap:10px}
+.fw-pg-ctl .b{gap:4px}
+.fw-pg-ctl .b[disabled]{background:var(--btn-disabled-face);color:var(--btn-disabled-ink);border-color:var(--btn-disabled-line);cursor:not-allowed}
+.fw-pg-f{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.fw-pg-f input{width:48px;height:32px;border:1px solid var(--border-2);border-radius:var(--r-in);text-align:center;font:inherit;font-size:13px;color:var(--text)}
+.fw-pg-f input:focus{outline:none;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.fw-pgtop{display:block;height:0;scroll-margin-top:16px}
+.cr-rv-sub + .fw-pager{border-top:0;padding:10px 0 0 30px}
+#crRevList > .fw-pager{padding:12px 0 0;border-top:1px solid var(--border);margin-top:4px}
+/* review lines link back to their spot */
+.cr-rv-link{border:0;background:none;padding:0;font:inherit;color:var(--brand);font-weight:inherit;text-align:left;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}
+.cr-rv-link:hover{text-decoration:underline;text-underline-offset:3px}
+.cr-rv-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.fw-tbl tbody tr.is-flash td{animation:crFlash 1.6s ease-out}
+@keyframes crFlash{0%,35%{background:var(--brand-tint)}100%{background:inherit}}
+@media (prefers-reduced-motion:reduce){.fw-tbl tbody tr.is-flash td{animation:none;background:var(--brand-tint)}}
 </style>
 </head>
 <body>
@@ -3802,7 +4209,7 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
 
     <div class="banner">
       <span class="banner-ico"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.3" y="3.3" width="11.4" height="10.4" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M2.3 6.6h11.4M5.5 2.2v2.2M10.5 2.2v2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
-      <p><b>4 recent submissions</b> <span>&middot; from Dalton, Rome, Griffin and Statesboro</span></p>
+      <p><b>6 submissions waiting for review</b> <span>&middot; newest from Macon, Vidalia and Tifton</span></p>
       <button class="btn-pill" type="button" id="btnReviewNow">Review now <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9m0 0-3.4-3.4M12 8l-3.4 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
 
@@ -6502,11 +6909,11 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
   var morSubs = [
     ["Dalton Utilities","WTP-01 Main","—","Water Quality Monthly","August 2026","crit","Not yet submitted"],
     ["Rome Water Department","WTP-03 Main","Sep 2, 2026","Disinfection Byproduct","August 2026","ok","Reviewed"],
-    ["Griffin Water Works","Booster Station","Sep 1, 2026","Turbidity Measurement","August 2026","warn","Submitted with gaps"],
+    ["Griffin Water Works","Booster Station","Sep 3, 2026","Turbidity Measurement","August 2026","warn","Submitted with gaps"],
     ["Statesboro Public Works","WTP-01 Main","Sep 1, 2026","Chlorine Residual Monitoring","August 2026","ok","Reviewed"],
     ["City of Waycross","WTP-02 Main","—","Water Quality Monthly","August 2026","crit","Not yet submitted"],
     ["Moultrie Water Department","WTP-02 Main","—","Total Coliform Monitoring","August 2026","crit","Not yet submitted"],
-    ["Camden County WSA","—","Sep 3, 2026","Chemical Residual Testing","August 2026","ok","Reviewed"],
+    ["Camden County WSA","—","Sep 2, 2026","Chemical Residual Testing","August 2026","ok","Reviewed"],
     ["Thomasville Utilities","WTP-01 Main","Sep 2, 2026","Lead &amp; Copper Compliance","August 2026","ok","Reviewed"],
     ["Bainbridge Utilities","Booster Station","Sep 4, 2026","Turbidity Measurement","August 2026","warn","Submitted with gaps"],
     ["Valdosta Utilities","WTP-03 Main","Sep 1, 2026","Fluoride Level Assessment","August 2026","ok","Reviewed"],
@@ -6514,7 +6921,8 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
     ["Tifton Utilities","WTP-01 Main","Sep 5, 2026","Nitrate Concentration Evaluation","August 2026","info","Submitted"],
     ["Cordele Utilities","WTP-03 Main","—","Microbial Contaminants Survey","August 2026","crit","Not yet submitted"],
     ["Perry Water Department","Booster Station","Sep 2, 2026","Heavy Metals Testing","August 2026","ok","Reviewed"],
-    ["Vidalia Water","WTP-12 Main","Sep 6, 2026","Secondary Contaminant Testing","August 2026","info","Submitted"]
+    ["Vidalia Water","WTP-12 Main","Sep 6, 2026","Secondary Contaminant Testing","August 2026","info","Submitted"],
+    ["Macon Water Authority","WTP-02 Riverside","Sep 7, 2026","Water Quality Monthly","August 2026","info","Submitted"]
   ];
   /* The sample holds one page of rows. Rather than empty the table for every period
      but August, the selector restates the sample in the chosen period and shifts the
@@ -6527,9 +6935,28 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
     if (d === "\u2014") return d;
     return d.replace(/^[A-Za-z]{3}/, NEXT_MONTH[period] || "Sep");
   }
+  /* Sorted by most recent submission by default, so the reports still waiting on a
+     review come first; Submitted and Status headers re-sort. */
+  var subSort = {key:"submitted", dir:-1};
+  var STATUS_RANK = {"Submitted":0, "Submitted with gaps":1, "In review":2, "Reviewed":3, "Not yet submitted":4};
+  function subTime(ix){ var r = morSubs[ix]; return r[2] === "\u2014" ? null : new Date(shiftDate(r[2], rowPeriod(ix))).getTime(); }
+  function subOrder(){
+    var idx = morSubs.map(function(_, i){ return i; });
+    idx.sort(function(a, b){
+      if (subSort.key === "status"){
+        var d = (STATUS_RANK[morSubs[a][6]] || 0) - (STATUS_RANK[morSubs[b][6]] || 0);
+        if (d) return d * subSort.dir;
+      }
+      var ta = subTime(a), tb = subTime(b);
+      if (ta === null && tb === null) return a - b;
+      if (ta === null) return 1; if (tb === null) return -1;
+      return subSort.key === "submitted" ? (ta - tb) * subSort.dir : tb - ta;
+    });
+    return idx;
+  }
   function renderMorSubs(){
     var all = subPeriod === "All periods";
-    $("morSubRows").innerHTML = morSubs.map(function(r, ix){
+    $("morSubRows").innerHTML = subOrder().map(function(ix){ var r = morSubs[ix];
       var period = all ? MONTHS_SEQ[ix % MONTHS_SEQ.length] : subPeriod;
       return TR(ix) + CHK
         + '<td class="t-wrap"><span class="t-main">'+esc(r[0])+'</span></td>'
@@ -6538,6 +6965,7 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
         + '<td class="t-wrap">'+r[3]+'</td>'
         + cell(esc(period))
         + '<td><span class="spill '+r[5]+'">'+esc(r[6])+'</span></td>'
+        + (window.__crCell ? window.__crCell(ix, r) : "")
         + "</tr>";
     }).join("");
   }
@@ -6580,7 +7008,7 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       + '</div></div>';
   }
 
-  function morSubDrawer(ix){
+  function morSubDrawer(ix, force){
     var r = morSubs[ix];
     var period = rowPeriod(ix);
     var submitted = r[2] !== "\u2014";
@@ -6597,6 +7025,7 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
           ["Status", spill(r[5], r[6])],
           ["Submitted", submitted ? esc(when) : null]
         ]))
+        + (submitted && window.__crSection ? window.__crSection(ix) : "")
         + (submitted
             ? dwSec("Submitted Results",
                 '<div class="file-card">'
@@ -6614,7 +7043,7 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       /* A received submission is fully readable in the flyout - the file, the parsed
          results and the trail are all here - so there is nothing left for a footer to
          offer. Only the chasing action on an outstanding one survives. */
-      actions: submitted ? [] : [{label:"Send a reminder", primary:true, id:"msRemind",
+      actions: submitted ? (window.__crActions ? window.__crActions(ix) : []) : [{label:"Send a reminder", primary:true, id:"msRemind",
         onClick:function(){
           runBusy(this, "Sending\u2026", 1000, function(){
             showToast("Reminder sent", r[0] + " has been notified that " + period + " is outstanding.");
@@ -6635,7 +7064,8 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       });
     }
   }
-  wireRows("morSubRows", morSubDrawer);
+  wireRows("morSubRows", function(ix){ morSubDrawer(ix); });
+  window.__subDetails = function(ix){ morSubDrawer(ix, true); };
   wireSearch("q-morsub", "morSubRows");
 
   /* ---------------- MOR report templates ---------------- */
@@ -7834,8 +8264,11 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
 
   /* the MOR banner: four recent submissions */
   if ($("btnReviewNow")) $("btnReviewNow").addEventListener("click", function(){
-    goToFiltered("mor-subs", "mor", "morSubRows", [["Status", ["Reviewed", "Pending review"]]]);
-    showToast("Showing recent submissions", "Filtered to reports waiting on or just past review.");
+    /* no filter: the full submissions list, newest first */
+    subSort = {key:"submitted", dir:-1};
+    showView("mor-subs", "mor");
+    renderMorSubs(); if (window.__subSortUI) window.__subSortUI();
+    window.scrollTo(0, 0);
   });
 
   /* a new template starts as a draft and opens in edit mode */
@@ -11036,7 +11469,930 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
     var _paintStep = paintStep;
     paintStep = function(){ _paintStep(); if (B.step === 2) window.setTimeout(showCoach, 450); };
 
-    window.__morReq = {openBuilder:openBuilder, REQS:REQS, B:function(){ return B; }, openField:openField};
+    window.__morReq = {openBuilder:openBuilder, REQS:REQS, B:function(){ return B; }, openField:openField,
+      ELS:ELS, TPL_BIND:TPL_BIND, rq:rq, lim:lim, rule:rule, sampling:sampling, CHECK:CHECK, alertPill:alertPill,
+      chipList:chipList, confirmBox:confirmBox, ICO:ICO, PAGE_SIZE:PAGE_SIZE, miniPager:miniPager, clampPage:clampPage, tabOf:tabOf, shortTab:shortTab};
+  })();
+
+  /* =====================================================================
+     MOR COMPLIANCE REVIEW — one focused workflow per submission
+     PRD stories 6–11: compliance calculations per received report, a review
+     status on each, Resolved/Dismissed that clear badges but keep the record,
+     per-4-hour and consecutive checks, and the surface water Summary.
+     Shell = the focused-workflow (fw-) pattern from the Inventory DQ flow.
+     ===================================================================== */
+  (function(){
+    var M = window.__morReq; if (!M) return;
+    var REQS = M.REQS, ELS = M.ELS, I = M.ICO;
+    var ME = "Cam Grundy", TODAY = "Dec 10, 2026";
+    var SLOTS = ["0–4","4–8","8–12","12–16","16–20","20–24"];
+    var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var RETAIN = {"Open":1, "Confirmed Violation":1, "Confirmed Alert":1};
+    var SV = {
+      chev:'<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      back:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.6 3.4 5 8l4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      next:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.4 8h9.2M8.8 4.2 12.6 8l-3.8 3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      check:'<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      checkL:'<svg width="26" height="26" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      undo:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.2 3.6 2.6 6.2l2.6 2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.8 6.2h6.4a3.6 3.6 0 0 1 0 7.2H6.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+      info:'<svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="5" r=".9" fill="currentColor"/></svg>',
+      warn:'<svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2 14.4 13.4H1.6L8 2.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.4v3.2M8 11.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+      dl:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8m0 0L4.8 7.3M8 10.5l3.2-3.2M3 13.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      dot:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="2.4" fill="currentColor"/></svg>',
+      err:'<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8v3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11" r=".9" fill="currentColor"/></svg>'
+    };
+
+    /* ---------------- which requirements each submission is checked against ---------------- */
+    function R(i){ return REQS[i]; }
+    var SETS = {
+      "Water Quality Monthly":       [[0,["cfe-grid"]],[1,["cfe-grid"]],[2,["ife-0","ife-1","ife-2","ife-3"]],[4,["poe-grid"]],[5,["poe-0"]],[6,["phys-5"]],[11,["phys-3"]],[12,["phys-7"]],[13,["phys-8"]]],
+      "Turbidity Measurement":       [[0,["cfe-grid"]],[1,["cfe-grid"]],[2,["ife-0","ife-1","ife-2","ife-3"]],[3,["phys-1"]]],
+      "Chlorine Residual Monitoring":[[4,["poe-grid"]],[5,["poe-0"]]],
+      "Fluoride Level Assessment":   [[7,["phys-12"]]],
+      "pH Level Analysis":           [[6,["phys-5"]]]
+    };
+    /* the flagship: an unreviewed surface water plant on the statewide template */
+    var FLAG = -1;
+    morSubs.forEach(function(r, i){ if (r[0] === "Tifton Utilities"){ r[3] = "Water Quality Monthly"; FLAG = i; } });
+    /* high-volume case: a regional authority reporting 20 filter trains on one template */
+    var BIG = -1;
+    morSubs.forEach(function(r, i){ if (r[0] === "Macon Water Authority") BIG = i; });
+    var BIG_SITES = ["Riverside Filter 1","Riverside Filter 2","Riverside Filter 3","Riverside Filter 4","Riverside Filter 5","Riverside Filter 6",
+      "Javors Filter 1","Javors Filter 2","Javors Filter 3","Javors Filter 4","Javors Filter 5","Javors Filter 6",
+      "Amerson Filter 1","Amerson Filter 2","Amerson Filter 3","Amerson Filter 4","Tobesofkee Filter 1","Tobesofkee Filter 2","Tobesofkee Filter 3","Tobesofkee Filter 4"];
+    function plant(r){
+      if (/^WTP/.test(r[1])) return {type:"Surface water treatment plant", water:"Surface water", sw:true, dis:"Free chlorine"};
+      if (/Booster/.test(r[1])) return {type:"Distribution booster station", water:"Distribution system", sw:false, dis:"Free chlorine"};
+      return {type:"Groundwater system", water:"Groundwater", sw:false, dis:"Free chlorine"};
+    }
+    function periodOf(ix){ return (typeof rowPeriod === "function") ? rowPeriod(ix) : morSubs[ix][4]; }
+    function daysIn(period){ var p = period.split(" "), m = MONTHS.indexOf(p[0]); return new Date(+p[1], m + 1, 0).getDate(); }
+    function mon3(period){ return period.slice(0, 3); }
+    /* the water system's compliance contact for a submission */
+    var FIRST = ["Marcus","Denise","Tyrone","Angela","Curtis","Latoya","Brandon","Sheila","Wesley","Monica","Darnell","Tamika","Russell","Kendra"];
+    var LAST = ["Holloway","Pruitt","Whitaker","McCray","Tolbert","Ashford","Gainey","Rowland","Bivins","Stokes","Lumpkin","Harrell","Daughtry","Coker"];
+    var ROLE = ["Water plant superintendent","Chief operator","Compliance manager","Utilities director"];
+    function contactOf(ix){
+      var r = morSubs[ix], fn = FIRST[(ix * 5 + 3) % FIRST.length], ln = LAST[(ix * 7 + 1) % LAST.length];
+      var dom = r[0].toLowerCase().replace(/(utilities|water|department|works|public|county|wsa|the|of)/g, "").replace(/[^a-z]+/g, "").slice(0, 16) || "utility";
+      var area = ["229","706","912","478"][ix % 4];
+      return {name:fn + " " + ln, first:fn, role:ROLE[ix % ROLE.length], email:fn.charAt(0).toLowerCase() + ln.toLowerCase() + "@" + dom + "water.org",
+              phone:"(" + area + ") 555-" + String(1200 + ix * 137).slice(-4)};
+    }
+    function openViol(w){ return w.calcs.filter(function(c){ return c.outcome === "Violation" && RETAIN[c.status]; }).length; }
+    function initials(n){ return n.split(" ").map(function(x){ return x.charAt(0); }).join("").slice(0, 2); }
+    function contactHtml(ix, w, where){
+      var k = contactOf(ix), v = openViol(w), r = morSubs[ix];
+      return '<div class="cr-con' + (where ? " " + where : "") + '"><span class="cr-con-av" aria-hidden="true">' + initials(k.name) + '</span>'
+        + '<div class="cr-con-who"><small>Water system contact</small><b>' + esc(k.name) + '</b><span>' + esc(k.role) + ' · ' + esc(r[0]) + '</span></div>'
+        + '<div class="cr-con-ways"><a href="mailto:' + k.email + '" data-crmail="' + ix + '">' + SVG_MAIL + esc(k.email) + '</a><a href="tel:' + k.phone.replace(/[^0-9]/g, "") + '" data-crcall="' + ix + '">' + SVG_PHONE + esc(k.phone) + '</a></div>'
+        + '<div class="cr-con-acts">' + (v
+            ? '<button type="button" class="' + (where === "in-dw" ? "btn-solid" : "b b-p b-sm") + ' cr-con-go" data-crmail="' + ix + '">' + SVG_MAIL + 'Email ' + esc(k.first) + ' about ' + plural(v, "violation", "violations") + '</button>'
+            : '<button type="button" class="' + (where === "in-dw" ? "btn-pill" : "b b-s b-sm") + ' cr-con-go" data-crmail="' + ix + '">Email ' + esc(k.first) + '</button>') + '</div></div>';
+    }
+    var SVG_MAIL = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="m2.6 4.6 5.4 4 5.4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var SVG_PHONE = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.2 2.5 6.6 5.4 5.3 6.6a8 8 0 0 0 4.1 4.1l1.2-1.3 2.9 1.4-.5 2.2c-.1.4-.5.7-.9.7A10.6 10.6 0 0 1 2.3 3.2c0-.4.3-.8.7-.9l2.2-.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+    document.addEventListener("click", function(e){
+      var m = e.target.closest("[data-crmail]"), c = e.target.closest("[data-crcall]");
+      if (!m && !c) return;
+      e.preventDefault();
+      var ix = +(m || c).getAttribute("data-" + (m ? "crmail" : "crcall")), k = contactOf(ix), v = openViol(wf(ix));
+      if (m) showToast("Email drafted to " + k.name, v ? "Opens your email with the " + plural(v, "open violation", "open violations") + ", their limits and the report period filled in." : "Opens your email addressed to " + k.email + ".");
+      else showToast("Calling " + k.name, k.phone + " · In the product this dials through your phone app.");
+    });
+    function pwsid(ix){ return "GA" + String(1270000 + ix * 3137).slice(0, 7); }
+
+    /* ---------------- a month of results for one submission ---------------- */
+    function rng(seed){ var s = seed % 2147483647; if (s <= 0) s += 2147483646; return function(){ s = s * 16807 % 2147483647; return (s - 1) / 2147483646; }; }
+    function genData(ix, days){
+      var Rn = rng(ix * 7919 + 17), a = ix % 5, D = {}, flag = ix === FLAG || ix === BIG;
+      function daily(lo, hi, dec){ var o = []; for (var d = 0; d < days; d++) o.push(+(lo + Rn() * (hi - lo)).toFixed(dec)); return o; }
+      function grid(lo, hi, dec){ var o = []; for (var d = 0; d < days; d++){ var row = []; for (var s = 0; s < 6; s++) row.push(+(lo + Rn() * (hi - lo)).toFixed(dec)); o.push(row); } return o; }
+      D["cfe-grid"] = grid(.038, .118, 3);
+      D["poe-grid"] = grid(.62, 1.18, 2);
+      ["ife-0","ife-1","ife-2","ife-3"].forEach(function(k){ D[k] = daily(.05, .16, 3); });
+      D["phys-1"] = daily(.045, .11, 3);
+      D["phys-3"] = daily(236, 276, 0);
+      D["phys-5"] = daily(7.0, 7.8, 1);
+      D["phys-7"] = daily(142, 228, 0);
+      D["phys-8"] = daily(.52, 1.9, 2);
+      D["phys-12"] = daily(.62, .78, 2);
+      /* the month's problems, varied per submission */
+      if (a === 0 || a === 2 || flag){ D["cfe-grid"][11][2] = 1.62; D["cfe-grid"][11][3] = .42; }
+      if (a === 0 || flag) [[3,1],[3,2],[7,4],[8,0],[8,1],[15,3],[15,4],[16,2],[20,5],[24,1]].forEach(function(p){ D["cfe-grid"][p[0]][p[1]] = +(.36 + Rn() * .08).toFixed(3); });
+      /* results are rounded to the limit's precision before comparing: 0.16 counts as 0.2, so the lows sit well under */
+      if (a !== 4){ D["poe-grid"][17][3] = .14; D["poe-grid"][17][4] = .12; D["poe-grid"][17][5] = .13; }
+      if (a === 1 || a === 3 || flag){ D["poe-grid"][21][5] = null; D["poe-grid"][days - 1][4] = .14; D["poe-grid"][days - 1][5] = .13; }
+      if (a !== 3) D["ife-1"][8] = 1.21;
+      if (a === 2) D["phys-5"][26] = 8.7;
+      if (a === 0 || a === 1) D["phys-7"][13] = 262;
+      if (a === 3) [2,5,9,12,17,19,23,28].forEach(function(d){ D["phys-12"][d] = .91; });
+      if (a === 2) D["phys-1"][4] = null;
+      D["poe-0"] = D["poe-grid"].map(function(row){ var v = row.filter(function(x){ return x != null; }); return v.length ? Math.min.apply(null, v) : null; });
+      return D;
+    }
+
+    /* ---------------- the compliance calculation (Table 3) ---------------- */
+    function dp(s){ s = String(s); var i = s.indexOf("."); return i < 0 ? 0 : s.length - i - 1; }
+    function roundHalfUp(v, d){ var f = Math.pow(10, d); return Math.floor(v * f + 0.5 + 1e-9) / f; }
+    function fv(v, d){ return v == null ? "—" : (+v).toFixed(d); }
+    function compute(r, els, D, days, period){
+      var d = Math.max(dp(r.lo || ""), dp(r.hi || "")), lo = r.lo === "" ? null : +r.lo, hi = r.hi === "" ? null : +r.hi;
+      var nd = 0; els.forEach(function(e){ (ELS[e].kind === "4h" ? [].concat.apply([], D[e]) : D[e]).forEach(function(v){ if (v != null) nd = Math.max(nd, dp(v)); }); });
+      var series = [], missed = [];
+      els.forEach(function(e){
+        var is4 = ELS[e].kind === "4h";
+        for (var day = 1; day <= days; day++){
+          (is4 ? D[e][day - 1] : [D[e][day - 1]]).forEach(function(v, s){
+            var slot = is4 ? s : null;
+            if (v == null){ missed.push({el:e, day:day, slot:slot}); return; }
+            var rv = roundHalfUp(v, d), out = (lo != null && rv < lo) || (hi != null && rv > hi);
+            series.push({el:e, day:day, slot:slot, v:v, out:out});
+          });
+        }
+      });
+      var per = r.freq === "4h" ? days * 6 : r.freq === "day" ? days : r.freq === "week" ? Math.ceil(days / 7) : r.freq === "2wk" ? Math.ceil(days / 14) : 1;
+      var required = r.count * per * els.length, submitted = series.length;
+      if (r.freq === "month") missed = submitted ? [] : missed;
+      var vals = series.map(function(x){ return x.v; });
+      var max = vals.length ? Math.max.apply(null, vals) : null, min = vals.length ? Math.min.apply(null, vals) : null;
+      var avg = vals.length ? vals.reduce(function(a, b){ return a + b; }, 0) / vals.length : null;
+      var outside = series.filter(function(x){ return x.out; });
+      var pct = submitted ? Math.round((submitted - outside.length) / submitted * 1000) / 10 : 0;
+      /* consecutive: one ordered series, empty periods skipped, not across months */
+      var ordered = series.slice().sort(function(a, b){ return a.day - b.day || (a.slot || 0) - (b.slot || 0); });
+      var occ = [], run = [], longest = 0;
+      function close(){
+        if (run.length){
+          longest = Math.max(longest, run.length);
+          if (r.check === "consec" && run.length >= (+r.consec || 2)){
+            occ.push({items:run.slice(), cont: run[0] === ordered[0] || run[run.length - 1] === ordered[ordered.length - 1]});
+          }
+        }
+        run = [];
+      }
+      ordered.forEach(function(x){ if (x.out) run.push(x); else close(); }); close();
+      var fail = false;
+      switch (r.check){
+        case "min": fail = min != null && roundHalfUp(min, d) < lo; break;
+        case "max": fail = max != null && roundHalfUp(max, d) > hi; break;
+        case "every": fail = outside.length > 0; break;
+        case "pct": fail = pct < +r.pct; break;
+        case "consec": fail = occ.length > 0; break;
+      }
+      var sampFail = missed.length > 0 || submitted === 0;
+      return {d:d, nd:nd, series:series, ordered:ordered, missed:missed, required:required, submitted:submitted,
+              max:max, min:min, avg:avg, outside:outside, pct:pct, occ:occ, longest:longest,
+              checkFail:fail, sampFail:sampFail, outcome:(fail || sampFail) ? r.alert : null, days:days, period:period};
+    }
+
+    /* ---------------- per-submission workflow state ---------------- */
+    var WF = {};
+    function wf(ix){
+      if (WF[ix]) return WF[ix];
+      var r = morSubs[ix], period = periodOf(ix), days = daysIn(period), D = genData(ix, days);
+      var set = SETS[r[3]] || [], calcs = [];
+      if (r[2] !== "—") set.forEach(function(p, k){
+        var req = R(p[0]); if (!req) return;
+        var s = compute(req, p[1], D, days, period);
+        calcs.push({id:"c" + ix + "-" + k, r:req, els:p[1], s:s, outcome:s.outcome,
+                    status:s.outcome ? "Open" : "Not applicable", history:[], reviewer:"", at:"", comment:""});
+      });
+      if (ix === BIG){
+        /* every failing violation repeats across the authority's filter trains, values varied per train */
+        var Rb = rng(ix * 131 + 7), out = [];
+        calcs.forEach(function(c){
+          if (c.outcome !== "Violation"){ out.push(c); return; }
+          BIG_SITES.forEach(function(site, j){
+            var r2 = Object.create(c.r); r2.name = c.r.name + " · " + site;
+            var s2 = {}; for (var k2 in c.s) s2[k2] = c.s[k2];
+            var jit = 1 + (Rb() - .3) * .4;
+            if (typeof s2.max === "number") s2.max = +(s2.max * jit).toFixed(3);
+            if (typeof s2.pct === "number") s2.pct = Math.max(80, Math.min(94.9, s2.pct - Rb() * 6));
+            out.push({id:c.id + "-" + j, r:r2, els:c.els, s:s2, outcome:"Violation", status:"Open", history:[], reviewer:"", at:"", comment:""});
+          });
+        });
+        calcs = out;
+      }
+      /* earlier reviews: kept as records */
+      function prior(c, status, who, at, comment){ c.status = status; c.reviewer = who; c.at = at; c.comment = comment; c.history.push({status:status, by:who, at:at, comment:comment}); }
+      if (r[6] === "Reviewed"){
+        var na = 0;
+        calcs.forEach(function(c){
+          if (c.outcome === "Violation") prior(c, "Resolved", "Dana Whitfield", mon3(nextMonth(period)) + " 6, 2026", "Operator restored the chlorine feed within the hour; public notice issued.");
+          else if (c.outcome === "Alert"){ na++; prior(c, na % 2 ? "Resolved" : "Dismissed", "Dana Whitfield", mon3(nextMonth(period)) + " 6, 2026",
+            na % 2 ? "Operator resampled the next morning; result within the limit." : "Transcription error in the report; corrected value is within the limit."); }
+        });
+      }
+      if (ix === FLAG) calcs.forEach(function(c){
+        if (c.r === R(12) && c.outcome) prior(c, "Resolved", "Dana Whitfield", "Sep 7, 2026", "Resampled Aug 16 after a softener fault; 238 mg/L. Fault repaired.");
+      });
+      WF[ix] = {calcs:calcs, draft:{}, plant:plant(r), period:period, days:days};
+      return WF[ix];
+    }
+    function nextMonth(period){ var p = period.split(" "), m = MONTHS.indexOf(p[0]); return MONTHS[(m + 1) % 12]; }
+    function st(c){ return F && F.draft[c.id] ? F.draft[c.id].status : c.status; }
+    function stSaved(w, c){ return w.draft[c.id] ? w.draft[c.id].status : c.status; }
+
+    /* ---------------- formatting ---------------- */
+    function plural(n, a, b){ return n + " " + (n === 1 ? a : b); }
+    function when(c, x){
+      var day = mon3(c.s.period) + " " + x.day;
+      return x.slot == null ? day : day + " · " + SLOTS[x.slot];
+    }
+    function evaluated(c){
+      var r = c.r, s = c.s, u = r.unit ? " " + r.unit : "", lim = M.lim(r), v, sub, bad = s.checkFail;
+      switch (r.check){
+        case "max": v = "Max " + fv(s.max, s.nd) + u; sub = "Limit " + lim; break;
+        case "min": v = "Min " + fv(s.min, s.nd) + u; sub = "Limit " + lim; break;
+        case "every": v = plural(s.outside.length, "result", "results") + " outside"; sub = "Range " + lim; break;
+        case "pct": v = s.pct.toFixed(1) + "% within"; sub = "Needs " + r.pct + "% at " + lim; break;
+        case "consec":
+          v = plural(s.occ.length, "occurrence", "occurrences") + (s.occ.length ? ", longest " + longestText(c) : "");
+          sub = r.consec + " in a row " + (r.lo ? "below " + r.lo : "above " + r.hi) + u + " fails"; break;
+      }
+      return {v:v, sub:sub, bad:bad};
+    }
+    function longestText(c){
+      var n = 0; c.s.occ.forEach(function(o){ n = Math.max(n, o.items.length); });
+      return plural(n, "result", "results") + (c.r.freq === "4h" ? " (" + n * 4 + " hrs)" : "");
+    }
+    function missedUnit(c){ return c.r.freq === "4h" ? ["period","periods"] : c.r.freq === "day" ? ["day","days"] : c.r.freq === "week" ? ["week","weeks"] : ["period","periods"]; }
+    function sampling(c){
+      var s = c.s, u = missedUnit(c);
+      return '<div class="cr-samp"><b>' + fmt(s.submitted) + ' of ' + fmt(s.required) + '</b>'
+        + (s.missed.length ? '<small class="warn">' + plural(s.missed.length, "missed " + u[0], "missed " + u[1]) + '</small>' : '<small>None missed</small>') + '</div>';
+    }
+    function outcomePill(c, quiet){
+      if (!c.outcome) return '<span class="fw-tag ok"><i></i>Passed</span>';
+      if (quiet) return '<span class="cr-was">Was ' + c.outcome.toLowerCase() + '</span>';
+      return '<span class="fw-tag ' + (c.outcome === "Violation" ? "crit" : "warn") + '"><i></i>' + c.outcome + '</span>';
+    }
+    var DEC = {"Confirmed Violation":["crit","Confirmed violation"], "Confirmed Alert":["warn","Confirmed alert"],
+               "Dismissed":["muted","Dismissed"], "Resolved":["ok","Resolved"], "Open":["muted","Reopened"]};
+
+    /* =====================================================================
+       THE WORKFLOW
+       ===================================================================== */
+    var root = document.createElement("div");
+    root.className = "fw"; root.id = "crFlow"; root.hidden = true;
+    root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", "Compliance review");
+    document.body.appendChild(root);
+    var F = null;
+
+    function steps(){
+      var s = [{key:"viol", name:"Violations"}, {key:"alert", name:"Alerts"}, {key:"pass", name:"Passing"}];
+      if (F.w.plant.sw) s.push({key:"sum", name:"Surface Water Summary"});
+      s.push({key:"rev", name: F.reviewed && !draftN() ? "Review summary" : "Review & Save"});
+      return s;
+    }
+    function inStep(key){
+      return F.w.calcs.filter(function(c){ return key === "viol" ? c.outcome === "Violation" : key === "alert" ? c.outcome === "Alert" : key === "pass" ? !c.outcome : false; });
+    }
+    function toReview(key){ return inStep(key).filter(function(c){ return c.status === "Open" && !F.draft[c.id]; }); }
+    function inList(key){ return inStep(key).filter(function(c){ return c.status === "Open" || !!F.draft[c.id]; }); }
+    function decided(key){ return inStep(key).filter(function(c){ return !!F.draft[c.id]; }); }
+    function previous(key){ return inStep(key).filter(function(c){ return c.status !== "Open" && !F.draft[c.id]; }); }
+    function draftN(){ return Object.keys(F.draft).length; }
+
+    function open(ix, stepKey){
+      if (typeof closeDrawer === "function" && !$("drawer").hidden) closeDrawer();
+      var w = wf(ix);
+      F = {ix:ix, w:w, draft:w.draft, step:0, tab:{}, open:{}, sel:{}, edit:null, phase:"review", reviewed: morSubs[ix][6] === "Reviewed"};
+      if (!w.calcs.length){ root.hidden = false; document.body.style.overflow = "hidden"; F.phase = "none"; render(); return; }
+      var ss = steps(), start = 0;
+      if (F.reviewed){ for (var j = 0; j < ss.length; j++){ if ((ss[j].key === "viol" || ss[j].key === "alert") && inStep(ss[j].key).length){ start = j; break; } } }
+      else for (var i = 0; i < ss.length; i++){ if (ss[i].key !== "rev" && toReview(ss[i].key).length){ start = i; break; } if (i === ss.length - 1) start = i; }
+      if (stepKey) ss.forEach(function(s, i){ if (s.key === stepKey) start = i; });
+      root.hidden = false; document.body.style.overflow = "hidden";
+      go(start);
+    }
+    function close(){
+      root.hidden = true; document.body.style.overflow = "";
+      var n = draftN(), r = morSubs[F.ix];
+      renderMorSubs();
+      if (n) showToast("Review kept as a draft", plural(n, "decision isn't", "decisions aren't") + " saved to the submission yet. Pick up where you left off from the submission.");
+      F = null;
+    }
+    function go(i){
+      F.step = Math.max(0, Math.min(i, steps().length - 1)); F.edit = null; F.sel = {}; F.phase = F.phase === "done" ? "done" : "review";
+      render();
+      var sc = root.querySelector(".fw-scroll"); if (sc) sc.scrollTop = 0;
+      var h = root.querySelector("h1"); if (h){ h.setAttribute("tabindex", "-1"); h.focus({preventScroll:true}); }
+    }
+
+    function lastReview(){
+      var best = null;
+      F.w.calcs.forEach(function(c){ if (c.outcome && c.status !== "Open" && c.reviewer && (!best || new Date(c.at) > new Date(best.at))) best = c; });
+      return best;
+    }
+    function ctxHtml(){
+      var r = morSubs[F.ix], lr = F.reviewed ? lastReview() : null;
+      return '<div class="fw-ctx"><b>' + esc(r[0]) + '</b><span>' + esc(r[1] === "—" ? (F.w.plant ? F.w.plant.type : "") : r[1] + (F.w.plant ? " · " + F.w.plant.type : "")) + '</span><span>' + r[3] + ' · ' + esc(F.w.period) + '</span>'
+        + (F.reviewed ? '<span class="cr-revd"><span class="fw-tag ok">' + SV.check + 'Reviewed</span>' + (lr ? '<small>' + esc(lr.reviewer) + ' · ' + esc(lr.at) + '</small>' : "") + '</span>' : "")
+        + '<button type="button" class="fw-link cr-det" data-details>Report details</button></div>';
+    }
+    /* ---------------- rail ---------------- */
+    function railHtml(){
+      var r = morSubs[F.ix];
+      var items = steps().map(function(s, i){
+        var sub, done = false;
+        if (s.key === "rev" && F.phase === "done"){ sub = "Saved"; done = true; }
+        else if (s.key === "rev"){ var n = draftN(); sub = n ? plural(n, "decision", "decisions") + " to save" : "Nothing to save yet"; }
+        else if (s.key === "sum"){ sub = "Read-only summary"; }
+        else if (s.key === "pass"){ var p = inStep("pass").length; sub = p ? plural(p, "requirement", "requirements") + " passed" : "None passed"; done = p > 0; }
+        else { var t = toReview(s.key).length, all = inStep(s.key).length; sub = !all ? "Nothing to review" : t ? t + " to review" : "All decided"; done = all > 0 && !t; }
+        var cur = i === F.step;
+        return '<li><button type="button" class="fw-step' + (done ? " is-done" : "") + '" data-go="' + i + '"' + (cur ? ' aria-current="step"' : "") + (F.phase === "done" ? " disabled" : "") + '>'
+          + '<span class="fw-step-n">' + (done ? SV.check : i + 1) + '</span><span class="fw-step-t"><b>' + s.name + '</b><span>' + sub + '</span></span></button></li>';
+      }).join("");
+      return '<span class="fw-logo" role="img" aria-label="120Water"></span>'
+        + '<button type="button" class="fw-back" data-a="close">' + SV.back + 'Back to submissions</button>'
+        + ctxHtml()
+        + '<div class="fw-ov">Compliance review</div><ol class="fw-steps">' + items + '</ol>'
+        + '<div class="fw-rail-foot"><small>Calculated when the report was received. Nothing changes on the submission until you save.</small></div>';
+    }
+
+    /* ---------------- context strip: the record + live counts ---------------- */
+    function counts(){
+      var c = {v:0, a:0, res:0, dis:0, pass:0};
+      F.w.calcs.forEach(function(x){
+        var s = st(x);
+        if (!x.outcome) c.pass++;
+        else if (s === "Resolved") c.res++;
+        else if (s === "Dismissed") c.dis++;
+        else if (x.outcome === "Violation") c.v++;
+        else c.a++;
+      });
+      return c;
+    }
+    function trkHtml(){
+      var r = morSubs[F.ix], c = counts(), when = r[2] === "—" ? "" : " · Received " + esc(shiftDate(r[2], F.w.period));
+      function cnt(dot, n, a, b){ return '<span class="fw-cnt"><i style="background:' + dot + '"></i><b>' + n + '</b> ' + (n === 1 ? a : b) + '</span>'; }
+      return '<div class="fw-card fw-trk"><span class="fw-trk-l"><b>' + esc(r[0]) + (r[1] === "—" ? "" : " · " + esc(r[1])) + '</b>'
+        + '<span>' + r[3] + ' · ' + esc(F.w.period) + when + ' · PWSID ' + pwsid(F.ix) + '</span></span>'
+        + '<div class="fw-trk-list">'
+        + cnt("var(--crit)", c.v, "violation", "violations") + cnt("var(--dv-amber)", c.a, "alert", "alerts")
+        + cnt("var(--ok)", c.res, "resolved", "resolved") + (c.dis ? cnt("var(--btn-line)", c.dis, "dismissed", "dismissed") : "")
+        + cnt("#9DC7B4", c.pass, "passing", "passing") + '</div>'
+        + contactHtml(F.ix, F.w, "in-fw") + '</div>';
+    }
+
+    /* ---------------- paging: 20 rows a page everywhere in the flow ---------------- */
+    var PG = 20;
+    function pgOf(pk, total){ F.page = F.page || {}; var n = Math.max(1, Math.ceil(total / PG)); var p = Math.min(Math.max(1, F.page[pk] || 1), n); F.page[pk] = p; return {p:p, n:n}; }
+    function pgSlice(pk, arr){ var q = pgOf(pk, arr.length); return arr.slice((q.p - 1) * PG, q.p * PG); }
+    function pager(pk, total, noun){
+      if (total <= PG) return "";
+      var q = pgOf(pk, total), from = (q.p - 1) * PG + 1, to = Math.min(total, q.p * PG);
+      return '<div class="fw-pager"><span class="fw-pg-read">Showing <b>' + from + '–' + to + '</b> of <b>' + total + '</b> ' + (noun || "") + '</span>'
+        + '<div class="fw-pg-ctl"><button type="button" class="b b-s b-sm" data-pg="' + pk + '" data-to="' + (q.p - 1) + '"' + (q.p === 1 ? ' disabled aria-disabled="true"' : "") + '>' + SV.back + 'Previous</button>'
+        + '<label class="fw-pg-f">Page <input type="text" inputmode="numeric" value="' + q.p + '" data-pgin="' + pk + '" data-max="' + q.n + '" aria-label="Page number"> of ' + q.n + '</label>'
+        + '<button type="button" class="b b-s b-sm" data-pg="' + pk + '" data-to="' + (q.p + 1) + '"' + (q.p === q.n ? ' disabled aria-disabled="true"' : "") + '>Next<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.4 3.4 11 8l-4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>';
+    }
+    function goPage(pk, to, scrollEl){
+      F.page[pk] = to; F.edit = null; render();
+      var el = root.querySelector('[data-pgtop="' + pk + '"]'); if (el) el.scrollIntoView({block:"start"});
+    }
+
+    /* ---------------- details under a row: where it failed ---------------- */
+    function details(c){
+      var s = c.s, r = c.r, u = r.unit ? " " + r.unit : "", dd = s.nd, alertCls = c.outcome === "Alert" ? " alert" : "";
+      var occSet = {}; s.occ.forEach(function(o){ o.items.forEach(function(x){ occSet[x.el + ":" + x.day + ":" + x.slot] = 1; }); });
+      var outSet = {}; s.series.forEach(function(x){ if (x.out) outSet[x.el + ":" + x.day + ":" + x.slot] = x.v; });
+      var missSet = {}; s.missed.forEach(function(x){ missSet[x.el + ":" + x.day + ":" + x.slot] = 1; });
+      var valSet = {}; s.series.forEach(function(x){ valSet[x.el + ":" + x.day + ":" + x.slot] = x.v; });
+      /* rows: six periods for a 4-hour field, one row per daily field */
+      var rows = [];
+      c.els.forEach(function(e){
+        if (ELS[e].kind === "4h") SLOTS.forEach(function(sl, k){ rows.push({lbl:sl, el:e, slot:k}); });
+        else rows.push({lbl:c.els.length > 1 ? ELS[e].label : "Daily", el:e, slot:null});
+      });
+      var g = '<div class="cr-grid" style="--days:' + s.days + '"><span></span>';
+      for (var d = 1; d <= s.days; d++) g += '<span class="dn">' + d + '</span>';
+      rows.forEach(function(rw){
+        g += '<span class="lbl" title="' + esc(rw.lbl) + '">' + esc(rw.lbl) + '</span>';
+        for (var dd2 = 1; dd2 <= s.days; dd2++){
+          var k = rw.el + ":" + dd2 + ":" + rw.slot, cls = "cr-c", tip;
+          var at = mon3(s.period) + " " + dd2 + (rw.slot == null ? "" : ", " + SLOTS[rw.slot]) + (c.els.length > 1 ? " · " + ELS[rw.el].label : "");
+          if (missSet[k]){ cls += " miss"; tip = at + ": no result (missed)"; }
+          else if (k in outSet){ cls += " out" + alertCls + (occSet[k] ? " occ" : ""); tip = at + ": " + outSet[k] + u + " — outside " + M.lim(r); }
+          else tip = at + ": " + (valSet[k] != null ? valSet[k] + u : "—");
+          g += '<span class="' + cls + '" title="' + esc(tip) + '"></span>';
+        }
+      });
+      g += '</div>';
+      var mu = missedUnit(c);
+      var facts = [
+        ["Maximum", fv(s.max, dd) + u, r.check === "max" && s.checkFail],
+        ["Minimum", fv(s.min, dd) + u, r.check === "min" && s.checkFail],
+        ["Average", fv(s.avg, dd + 1) + u],
+        ["Within limits", s.pct.toFixed(1) + "%", r.check === "pct" && s.checkFail],
+        ["Results outside limits", fmt(s.outside.length), s.outside.length > 0 && (r.check === "every")],
+        ["Results required", fmt(s.required)],
+        ["Results submitted", fmt(s.submitted)],
+        ["Missed sampling " + mu[1], fmt(s.missed.length), s.missed.length > 0, true],
+        ["Occurrences outside limits", r.check === "consec" ? fmt(s.occ.length) : "—", r.check === "consec" && s.occ.length > 0],
+        ["Longest occurrence", r.check === "consec" ? (s.longest ? plural(s.longest, "result", "results") + (r.freq === "4h" ? " · " + s.longest * 4 + " hrs" : "") : "0") : "—"]
+      ];
+      var fh = '<dl class="cr-facts">' + facts.map(function(f){ return '<dt>' + f[0] + '</dt><dd class="' + (f[2] ? (f[3] ? "warnv" : c.outcome === "Alert" ? "warnv" : "bad") : "") + '">' + f[1] + '</dd>'; }).join("") + '</dl>';
+      function list(title, arr, fn, cap){
+        if (!arr.length) return "";
+        cap = cap || 5;
+        return '<div><h4>' + title + ' (' + arr.length + ')</h4><ul class="cr-list">' + arr.slice(0, cap).map(fn).join("")
+          + (arr.length > cap ? '<li class="more">and ' + (arr.length - cap) + ' more — hover the grid for each one</li>' : "") + '</ul></div>';
+      }
+      var openLink = '<button class="fw-link" type="button" data-src="1" style="margin-left:auto;padding:2px 6px">Open in report</button>';
+      var lists = list("Outside the limit", s.outside, function(x){
+          return '<li><span>' + when(c, x) + (c.els.length > 1 ? '<span class="sub">' + esc(ELS[x.el].label) + '</span>' : "") + '</span><span class="v ' + (c.outcome === "Alert" ? "warn" : "crit") + '">' + x.v + u + '</span></li>';
+        })
+        + list("Missed " + mu[1], s.missed, function(x){ return '<li><span>' + when(c, x) + (c.els.length > 1 ? '<span class="sub">' + esc(ELS[x.el].label) + '</span>' : "") + '</span><span class="v" style="color:var(--text-3);font-weight:500">No result</span></li>'; })
+        + list("Occurrences", s.occ, function(o){
+            var f = o.items[0], n = o.items.length;
+            return '<li><span>Starts ' + when(c, f) + '<span class="sub">' + plural(n, "result", "results") + (r.freq === "4h" ? " · " + n * 4 + " hours" : "") + ' · ' + o.items.map(function(x){ return x.v; }).join(", ") + u
+              + (o.cont ? ' · may continue into the ' + (o.items[0] === s.ordered[0] ? "previous" : "next") + ' month' : "") + '</span></span></li>';
+          });
+      var hist = c.history.length || F.draft[c.id] ? '<div style="margin-top:16px"><h4>Status history</h4><ul class="cr-hist">'
+        + (F.draft[c.id] ? '<li><b>' + DEC[F.draft[c.id].status][1] + '</b> · not saved yet' + (F.draft[c.id].comment ? ' · “' + esc(F.draft[c.id].comment) + '”' : "") + '</li>' : "")
+        + c.history.slice().reverse().map(function(h){ return '<li><b>' + esc(h.status) + '</b> · ' + esc(h.by) + ', ' + esc(h.at) + (h.comment ? ' · “' + esc(h.comment) + '”' : "") + '</li>'; }).join("")
+        + '<li><b>' + (c.outcome ? "Proposed " + c.outcome.toLowerCase() : "Passed") + '</b> · calculated when the report was received</li></ul></div>' : "";
+      return '<div class="cr-det-in"><div>' + fh + hist + '</div><div><h4>Every result this month' + (r.freq === "4h" ? " · by 4-hour period" : "") + '</h4><div class="cr-grid-w">' + g + '</div>'
+        + '<div class="cr-legend"><span><i class="cr-c"></i>Within the limit</span><span><i class="cr-c out' + alertCls + '"></i>Outside the limit</span>'
+        + (r.check === "consec" ? '<span><i class="cr-c out' + alertCls + ' occ"></i>Part of an occurrence</span>' : "")
+        + '<span><i class="cr-c miss"></i>No result</span></div>'
+        + (lists ? '<div class="cr-lists">' + lists + '</div>' : "") + '</div></div>';
+    }
+
+    /* ---------------- rows ---------------- */
+    function reqCell(c){
+      return '<div class="cr-req"><b>' + esc(c.r.name) + '</b><small>' + esc(M.CHECK[c.r.check]) + ' · ' + esc(M.sampling(c.r)) + '</small>'
+        + '<div class="rq-cols">' + M.chipList(c.els) + '</div>'
+        + '<button type="button" class="cr-more" data-det="' + c.id + '" aria-expanded="' + !!F.open[c.id] + '">' + (F.open[c.id] ? "Hide details" : "Show where it failed") + SV.chev + '</button></div>';
+    }
+    function evalCell(c, quiet){
+      var e = evaluated(c);
+      return '<div class="cr-stat"><b class="' + (e.bad && !quiet ? (c.outcome === "Alert" ? "warn" : "crit") : "") + '">' + esc(e.v) + '</b><small>' + esc(e.sub) + '</small></div>';
+    }
+    function rowHtml(c, mode){
+      var dr = F.draft[c.id], s = st(c), quiet = !RETAIN[s];
+      var act;
+      if (mode === "todo"){
+        act = '<div class="fw-act"><button type="button" class="fw-link" data-ed="dismiss" data-id="' + c.id + '">Dismiss</button>'
+          + '<button type="button" class="b b-s b-sm" data-resolve="' + c.id + '">Resolve</button></div>';
+      } else if (mode === "done"){
+        var d = DEC[dr.status];
+        act = '<div class="fw-decided"><span class="fw-dec ' + d[0] + '">' + (dr.status === "Open" ? "" : SV.check) + d[1] + '</span>'
+          + (dr.comment ? '<small title="' + esc(dr.comment) + '">“' + esc(dr.comment) + '”</small>' : "")
+          + '<button type="button" class="fw-undo" data-undo="' + c.id + '">' + SV.undo + 'Undo</button></div>';
+      } else {
+        var tone = s === "Confirmed Violation" ? "crit" : s === "Confirmed Alert" ? "warn" : "";
+        act = '<div class="fw-decided"><span class="fw-tag ' + tone + '">' + (tone ? "<i></i>" : "") + esc(s) + '</span><small>' + esc(c.reviewer) + ', ' + esc(c.at) + '</small>'
+          + (quiet ? '<button type="button" class="fw-link" data-reopen="' + c.id + '">Reopen</button>'
+                   : '<button type="button" class="fw-link" data-ed="resolve" data-id="' + c.id + '">Resolve</button>') + '</div>';
+      }
+      var cls = "fw-row" + (mode === "done" ? " is-done" : "") + (quiet && mode !== "todo" ? " is-quiet" : "") + (F.sel[c.id] ? " is-sel" : "");
+      var h = '<tr class="' + cls + '" data-row="' + c.id + '">'
+        + (mode === "todo" ? '<td class="c-cb"><label class="fw-cb"><input type="checkbox" data-sel="' + c.id + '"' + (F.sel[c.id] ? " checked" : "") + ' aria-label="Select ' + esc(c.r.name) + '"></label></td>' : '<td class="c-cb"></td>')
+        + '<td>' + reqCell(c) + '</td><td>' + evalCell(c, quiet && mode !== "todo") + '</td><td>' + sampling(c) + '</td>'
+        + '<td>' + outcomePill(c, quiet && mode !== "todo") + '</td><td class="c-act">' + act + '</td></tr>';
+      if (F.edit && F.edit.id === c.id) h += editorRow(F.edit, 6);
+      if (F.open[c.id]) h += '<tr class="cr-det"><td colspan="6">' + details(c) + '</td></tr>';
+      return h;
+    }
+    function editorRow(ed, span){
+      var dis = ed.action === "dismiss", n = ed.ids ? ed.ids.length : 1;
+      var what = ed.ids ? plural(n, "calculation", "calculations") : "this " + (F.w.calcs.filter(function(c){ return c.id === ed.id; })[0].outcome || "").toLowerCase();
+      return '<tr class="fw-edit"><td colspan="' + span + '"><div class="fw-editor' + (ed.err ? " err" : "") + '">'
+        + '<label for="crCmt">' + (dis ? "Why are you dismissing " + what + "? <i>Required</i>" : "Resolution note <i>Optional</i>") + '</label>'
+        + '<textarea id="crCmt" placeholder="' + (dis ? "e.g. Transcription error in the report; the corrected value is within the limit." : "e.g. Operator resampled; result within the limit.") + '">' + esc(ed.text || "") + '</textarea>'
+        + (ed.err ? '<span class="err-msg">' + SV.err + 'Add a reason so the dismissal can be audited later.</span>' : "")
+        + '<p class="fw-editor-help">' + (dis ? "Dismissing clears the warning badges on the submission, facility and utility. The calculation and your reason stay on record and in exports."
+                                         : "Resolving removes the warning badges everywhere this shows. The calculation, its values and this note stay on record under Previously reviewed and in exports.") + '</p>'
+        + '<div class="fw-editor-acts"><button type="button" class="b b-t b-sm" data-edcancel>Cancel</button>'
+        + '<button type="button" class="b ' + (dis ? "b-s" : "b-p") + ' b-sm" data-edsave>' + (dis ? "Dismiss " : "Mark ") + (ed.ids ? n : "") + (dis ? "" : " resolved").trim() + '</button></div>'
+        + '</div></td></tr>';
+    }
+
+    /* ---------------- issue step (violations / alerts) ---------------- */
+    function issueStep(key){
+      var ss = steps(), s = ss[F.step], isV = key === "viol", word = isV ? "violation" : "alert";
+      var T = {todo:inList(key), prev:previous(key)}, left = toReview(key), dn = decided(key);
+      var tab = F.tab[key] === "prev" ? "prev" : T.todo.length ? "todo" : "prev";
+      F.tab[key] = tab;
+      var all = inStep(key).length;
+      var h = head(s.name, (isV ? "Calculations that failed a requirement set as a violation. " : "Calculations that failed a requirement set as an alert. ")
+        + (F.reviewed && !T.todo.length ? "These were decided in the saved review. Reopen one to change it." : "Resolve or dismiss each one."));
+      h += trkHtml();
+      if (!all){
+        h += '<div class="fw-card"><div class="fw-done" style="padding:40px"><div class="fw-done-ico">' + SV.checkL + '</div><h2>No ' + word + 's this month</h2>'
+          + '<p>Every requirement set as ' + (isV ? "a violation" : "an alert") + ' passed for this report.</p></div></div>';
+        return h;
+      }
+      var cnt = {todo: left.length, prev: T.prev.length};
+      h += '<div class="fw-card"><div class="fw-tabs" role="tablist">'
+        + [["todo","To review"],["prev","Previously reviewed"]].map(function(t){
+            return '<button type="button" class="fw-tab" role="tab" data-tab="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] + '<span>' + cnt[t[0]] + '</span></button>';
+          }).join("") + '</div>';
+      var selIds = Object.keys(F.sel).filter(function(k){ return F.sel[k] && !F.draft[k]; });
+      if (tab === "todo" && left.length){
+        h += selIds.length
+          ? '<div class="fw-tb is-sel"><span><b>' + selIds.length + ' selected</b> · act on them together</span>'
+            + '<button type="button" class="fw-link" data-a="clearsel">Clear</button>'
+            + '<button type="button" class="fw-link" data-bulk="dismiss">Dismiss ' + selIds.length + '</button>'
+            + '<button type="button" class="b b-s b-sm" data-bulk="resolve">Resolve ' + selIds.length + '</button></div>'
+          : '<div class="fw-tb"><span>' + (dn.length ? '<b>' + dn.length + ' of ' + T.todo.length + '</b> decided. ' : "") + 'Decide one at a time, or tick several to act on them together.</span>'
+            + (left.length > 1 ? '<button type="button" class="fw-link" data-bulk="dismissall">Dismiss all (' + left.length + ')</button>'
+              + '<button type="button" class="b b-s b-sm" data-bulk="resolveall">Resolve all (' + left.length + ')</button>' : "") + '</div>';
+      } else if (tab === "todo"){
+        h += '<div class="fw-tb"><span><b>All ' + T.todo.length + ' decided.</b> Nothing is saved until you click <b>Save review</b> on the last step. Undo any decision below.</span></div>';
+      } else if (tab === "prev"){
+        h += '<div class="fw-tb"><span>Decided in an earlier review. Resolved and dismissed ones are kept as records without their warning badges.</span></div>';
+      }
+      var pk = key + ":" + tab, rows = pgSlice(pk, T[tab]);
+      h += '<span class="fw-pgtop" data-pgtop="' + pk + '"></span>';
+      h += rows.length ? '<div class="fw-tblw"><table class="fw-tbl"><colgroup><col style="width:52px"><col><col style="width:220px"><col style="width:150px"><col style="width:130px"><col style="width:300px"></colgroup>'
+          + '<thead><tr><th></th><th>Requirement</th><th>Evaluated</th><th>Sampling</th><th>Proposed</th><th style="text-align:right">Decision</th></tr></thead><tbody>'
+          + rows.map(function(c){ return rowHtml(c, tab === "todo" ? (F.draft[c.id] ? "done" : "todo") : "prev"); }).join("") + '</tbody></table></div>' + pager(pk, T[tab].length, word + "s")
+        : '<div style="padding:22px"><p class="fw-empty">' + (tab === "todo" ? "Nothing left to review here. Continue to the next step." : "Nothing was reviewed before this review.") + '</p></div>';
+      h += '</div>';
+      return h;
+    }
+    function passStep(){
+      var rows = inStep("pass"), s = steps()[F.step];
+      var h = head(s.name, "Requirements this report met. There's nothing to decide here; open any one to check the numbers.") + trkHtml();
+      h += '<div class="fw-card">' + (rows.length ? '<div class="fw-tb"><span>' + plural(rows.length, "requirement", "requirements") + ' passed, with every required result submitted.</span></div>'
+          + '<div class="fw-tblw"><table class="fw-tbl"><colgroup><col style="width:52px"><col><col style="width:220px"><col style="width:150px"><col style="width:130px"><col style="width:120px"></colgroup>'
+          + '<thead><tr><th></th><th>Requirement</th><th>Evaluated</th><th>Sampling</th><th>Outcome</th><th></th></tr></thead><tbody>'
+          + rows.map(function(c){
+              return '<tr class="fw-row" data-row="' + c.id + '"><td class="c-cb"></td><td>' + reqCell(c) + '</td><td>' + evalCell(c, true) + '</td><td>' + sampling(c) + '</td><td>' + outcomePill(c) + '</td><td></td></tr>'
+                + (F.open[c.id] ? '<tr class="cr-det"><td colspan="6">' + details(c) + '</td></tr>' : "");
+            }).join("") + '</tbody></table></div>'
+        : '<div style="padding:22px"><p class="fw-empty">No requirement passed outright this month.</p></div>') + '</div>';
+      return h;
+    }
+    function sumStep(){
+      var r = morSubs[F.ix], s = steps()[F.step], w = F.w;
+      var h = head(s.name, "The month's compliance results grouped by area, exactly as calculated. Read-only; decisions are made in the earlier steps.", true) + "";
+      h += '<div class="fw-card"><div class="cr-sum-h">'
+        + [["Water system", r[0]], ["PWSID", pwsid(F.ix)], ["Facility", r[1] + " · " + w.plant.type], ["Period", w.period], ["Disinfectant", w.plant.dis]].map(function(x){
+            return '<div><small>' + x[0] + '</small><b>' + esc(x[1]) + '</b></div>'; }).join("") + '</div></div>';
+      var types = ["Turbidity", "Disinfectant residual", "Physical & chemical", "UV disinfection"];
+      h += '<div class="cr-sum-sec"><div class="cr-sum-ov">Results by area</div>';
+      types.forEach(function(t){
+        var rows = w.calcs.filter(function(c){ return c.r.summary === t; });
+        if (!rows.length) return;
+        var nv = 0, na = 0, np = 0;
+        rows.forEach(function(c){ var stt = st(c); if (!c.outcome) np++; else if (RETAIN[stt]) { if (c.outcome === "Violation") nv++; else na++; } });
+        var pills = (nv ? spill("crit", plural(nv, "violation", "violations")) : "") + (na ? spill("warn", plural(na, "alert", "alerts")) : "") + (!nv && !na ? spill("ok", "No open issues") : "");
+        var spk = "sum:" + t, all = rows; rows = pgSlice(spk, all);
+        h += '<section class="fw-card cr-blk" data-pgtop="' + spk + '"><div class="cr-blk-h"><div class="cr-blk-t"><h3>' + esc(t) + '</h3><span>' + plural(all.length, "requirement", "requirements") + ' · ' + np + ' passing</span></div><div class="cr-blk-p">' + pills + '</div></div>'
+          + '<div class="fw-tblw cr-blk-w"><table class="cr-stbl"><thead><tr>'
+          + ["Requirement","Results required","Submitted","Missed","Outside limits","Maximum","Minimum","Average","Within limits","Occurrences · longest","Unit","Outcome","Review status",""].map(function(x){ return '<th>' + x + '</th>'; }).join("")
+          + '</tr></thead><tbody>' + rows.map(function(c){
+            var x = c.s, stt = st(c), q = !RETAIN[stt];
+            var oc = c.outcome ? (q ? '<span>' + c.outcome + '</span>' : '<span class="' + (c.outcome === "Violation" ? "crit" : "warn") + '">' + c.outcome + '</span>') : '<span class="dash">None</span>';
+            return '<tr><td><b style="font-weight:600">' + esc(c.r.name) + '</b></td><td>' + fmt(x.required) + '</td><td>' + fmt(x.submitted) + '</td><td>' + (x.missed.length ? fmt(x.missed.length) : '<span class="dash">0</span>') + '</td>'
+              + '<td>' + fmt(x.outside.length) + '</td><td>' + fv(x.max, x.nd) + '</td><td>' + fv(x.min, x.nd) + '</td><td>' + fv(x.avg, x.nd + 1) + '</td><td>' + x.pct.toFixed(1) + '%</td>'
+              + '<td>' + (c.r.check === "consec" ? x.occ.length + " · " + (x.longest || 0) : '<span class="dash">—</span>') + '</td><td>' + esc(c.r.unit) + '</td>'
+              + '<td class="o">' + oc + '</td><td class="o">' + (c.outcome ? esc(stt === "Open" ? "Open" : stt) : '<span class="dash">Not applicable</span>') + '</td>'
+              + '<td><button type="button" class="fw-link" data-view="' + c.id + '">View</button></td></tr>';
+          }).join("") + '</tbody></table></div>' + pager(spk, all.length, "requirements") + '</section>';
+      });
+      h += '</div>';
+      return h;
+    }
+    function revStep(){
+      var s = steps()[F.step], c = counts(), ids = Object.keys(F.draft), open = 0;
+      F.w.calcs.forEach(function(x){ if (st(x) === "Open") open++; });
+      var cv = F.w.calcs.filter(function(x){ return st(x) === "Confirmed Violation"; }).length, ca = F.w.calcs.filter(function(x){ return st(x) === "Confirmed Alert"; }).length;
+      var h = head(s.name, "Check every decision before it's saved to the submission.");
+      if (F.phase === "done") return doneHtml();
+      function tile(lbl, n, dot, left){ return '<div class="fw-stat' + (n ? "" : " is-zero") + (left && n ? " is-left" : "") + '"><span>' + (dot ? '<i style="background:' + dot + '"></i>' : "") + lbl + '</span><b class="num">' + n + '</b></div>'; }
+      h += '<div class="fw-card"><div class="fw-stats" style="--n:3">' + tile("Resolved", c.res, "var(--ok)") + tile("Dismissed", c.dis, "var(--btn-line)") + tile("Still open", open, null, true) + '</div></div>';
+      var retainV = F.w.calcs.filter(function(x){ return x.outcome === "Violation" && RETAIN[st(x)]; }).length;
+      var retainA = F.w.calcs.filter(function(x){ return x.outcome === "Alert" && RETAIN[st(x)]; }).length;
+      /* group bulk actions so 30 resolves read as one decision, not 30 rows */
+      var groups = [], seen = {};
+      ids.forEach(function(k){
+        var d = F.draft[k];
+        if (d.batch){ if (!seen[d.batch]){ seen[d.batch] = {batch:d.batch, status:d.status, comment:d.comment, ids:[]}; groups.push(seen[d.batch]); } seen[d.batch].ids.push(k); }
+        else groups.push({status:d.status, comment:d.comment, ids:[k]});
+      });
+      var bulkG = groups.filter(function(g){ return g.batch; }), bulkN = bulkG.reduce(function(n, g){ return n + g.ids.length; }, 0);
+      function dotOf(stt){ return stt === "Resolved" ? "var(--ok)" : stt === "Open" ? "var(--brand)" : "var(--btn-line)"; }
+      function lbl(stt){ return stt === "Open" ? "Reopened" : stt; }
+      F.revOpen = F.revOpen || {};
+      var shown = pgSlice("rev", groups);
+      function goLink(x){ return '<button type="button" class="cr-rv-link" data-view="' + x.id + '" title="Open ' + esc(x.r.name) + ' in its step">' + esc(x.r.name) + '</button>'; }
+      var list = shown.map(function(g){
+        if (!g.batch){
+          var x = byId(g.ids[0]);
+          return '<li><span class="fw-rv-dot" style="background:' + dotOf(g.status) + '"></span><span class="fw-rv-from">' + goLink(x)
+            + (g.comment ? '<small class="cr-rv-note">“' + esc(g.comment) + '”</small>' : "") + '</span><span class="fw-rv-st">' + (x.status === "Open" ? "" : esc(x.status) + " → ") + lbl(g.status) + '</span></li>';
+        }
+        var op = !!F.revOpen[g.batch], v = 0, al = 0;
+        g.ids.forEach(function(k){ if (byId(k).outcome === "Violation") v++; else al++; });
+        return '<li class="cr-rv-grp' + (op ? " is-open" : "") + '"><div class="cr-rv-grp-h"><span class="fw-rv-dot" style="background:' + dotOf(g.status) + '"></span>'
+          + '<span class="fw-rv-from"><span class="cr-rv-bulk">Bulk</span>' + lbl(g.status) + ' ' + g.ids.length + ' together'
+          + '<small class="cr-rv-note">' + [v ? plural(v, "violation", "violations") : "", al ? plural(al, "alert", "alerts") : ""].filter(Boolean).join(" · ") + (g.comment ? ' · “' + esc(g.comment) + '”' : "") + '</small></span>'
+          + '<button type="button" class="fw-link" data-grp="' + g.batch + '" aria-expanded="' + op + '">' + (op ? "Hide" : "Show") + ' ' + g.ids.length + '</button>'
+          + '<button type="button" class="fw-link" data-undobatch="' + g.batch + '">Undo</button></div>'
+          + (op ? '<ul class="cr-rv-sub" data-pgtop="rev:' + g.batch + '">' + pgSlice("rev:" + g.batch, g.ids).map(function(k){ var x = byId(k); return '<li><span class="fw-rv-from">' + goLink(x) + '</span><span class="cr-rv-o ' + (x.outcome === "Violation" ? "crit" : "warn") + '">' + x.outcome + '</span></li>'; }).join("") + '</ul>' + pager("rev:" + g.batch, g.ids.length, "calculations") : "")
+          + '</li>';
+      }).join("");
+      h += '<div class="fw-card"><div class="fw-sec-h"><h2>Changes in this review</h2><span class="fw-tag is-brand">' + ids.length + '</span>'
+        + (bulkG.length ? '<span class="cr-rv-meta">' + plural(ids.length, "decision", "decisions") + ' · ' + bulkN + ' made in ' + plural(bulkG.length, "bulk action", "bulk actions") + '</span>' : "")
+        + '</div><div class="fw-rv"><div id="crRevList" data-pgtop="rev"><h3>Decisions</h3>'
+        + (ids.length ? '<ul class="fw-rv-list">' + list + '</ul>'
+            + pager("rev", groups.length, "decisions")
+          : '<p class="fw-empty">No decisions yet. Go back a step to resolve or dismiss.</p>')
+        + '</div><div><h3>What happens when you save</h3><ul class="fw-impact">'
+        + '<li>' + SV.dot + '<span>' + (retainV || retainA
+            ? 'The submission keeps its warning badge: <b>' + [retainV ? plural(retainV, "violation", "violations") : "", retainA ? plural(retainA, "alert", "alerts") : ""].filter(Boolean).join(" and ") + '</b> still open.'
+            : 'The submission\'s warning badge <b>clears</b> and it\'s marked <b>Reviewed</b>.') + ' Facility and utility badges follow it.</span></li>'
+        + '<li>' + SV.dot + '<span>Resolved and dismissed calculations <b>keep their values, status history and comments</b>. They stay under Previously reviewed and in exports.</span></li>'
+        + '<li>' + SV.dot + '<span>Each change is recorded in the submission\'s activity history as <b>' + ME + ', ' + TODAY + '</b>. Stored calculation values never change.</span></li>'
+        + (open ? '<li>' + SV.dot + '<span><b>' + plural(open, "calculation stays", "calculations stay") + ' Open.</b> You can save now and finish later.</span></li>' : "")
+        + '</ul></div></div></div>';
+      return h;
+    }
+    function doneHtml(){
+      var r = morSubs[F.ix], c = counts(), full = !(c.v || c.a);
+      return '<div class="fw-card"><div class="fw-done"><div class="fw-done-ico">' + SV.checkL + '</div><h2>' + (full ? "Submission reviewed" : "Review saved") + '</h2>'
+        + '<p>' + plural(F.savedN, "decision was", "decisions were") + ' saved for ' + esc(r[0]) + (r[1] === "—" ? "" : " · " + esc(r[1])) + ', ' + esc(F.w.period) + '. '
+        + (c.v || c.a ? "The submission keeps its badge while " + [c.v ? plural(c.v, "violation", "violations") : "", c.a ? plural(c.a, "alert", "alerts") : ""].filter(Boolean).join(" and ") + " remain open." : "Nothing is left open, so its warning badge has cleared and the submission is marked Reviewed.") + '</p>'
+        + '<div class="acts"><button type="button" class="b b-s" data-a="export">' + SV.dl + 'Export results</button><button type="button" class="b b-p" data-a="close">Back to submissions</button></div></div></div>';
+    }
+    function head(title, sub, noExport){
+      var s = steps();
+      return '<div class="fw-head"><div><div class="fw-head-ov">' + esc(morSubs[F.ix][0]) + (F.reviewed ? ' · Reviewed' : '') + ' · Step ' + (F.step + 1) + ' of ' + s.length + '</div><h1>' + esc(title) + '</h1><p>' + esc(sub) + '</p></div>'
+        + '<div class="fw-head-acts"><button type="button" class="b b-s" data-a="export">' + SV.dl + 'Export</button></div></div>';
+    }
+
+    /* ---------------- footer ---------------- */
+    function footHtml(){
+      if (F.phase === "done") return "";
+      var ss = steps(), s = ss[F.step], last = F.step === ss.length - 1, n = draftN();
+      var left;
+      if (s.key === "viol" || s.key === "alert"){
+        var all = inStep(s.key).filter(function(c){ return c.status === "Open" || F.draft[c.id]; }).length, dn = decided(s.key).length;
+        left = '<div class="fw-prog"><span><b>' + dn + '</b> of ' + all + ' decided in this step · <b>' + n + '</b> in this review</span>'
+          + '<div class="fw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + all + '" aria-valuenow="' + dn + '"><i style="width:' + (all ? dn / all * 100 : 100) + '%"></i></div></div>';
+      } else left = '<div class="fw-prog"><span><b>' + n + '</b> ' + (n === 1 ? "decision" : "decisions") + ' in this review</span><small>Nothing changes on the submission until you click Save review.</small></div>';
+      var next = last ? '<button type="button" class="b b-p' + (n ? "" : " is-dis") + '" data-a="save"' + (n ? "" : ' aria-disabled="true" title="' + (F.reviewed ? "Nothing has changed since this review was saved" : "Make at least one decision first") + '"') + '>Save review</button>'
+                      : '<button type="button" class="b b-p" data-a="next">Continue to ' + esc(ss[F.step + 1].name) + SV.next + '</button>';
+      return '<footer class="fw-foot">' + left + (F.step ? '<button type="button" class="b b-t" data-a="prev">Back</button>' : "")
+        + '<button type="button" class="b b-s" data-a="close">Save &amp; exit</button>' + next + '</footer>';
+    }
+
+    function render(){
+      if (F.phase === "none"){
+        var r0 = morSubs[F.ix];
+        root.innerHTML = '<aside class="fw-rail" aria-label="Review steps"><span class="fw-logo" role="img" aria-label="120Water"></span>'
+          + '<button type="button" class="fw-back" data-a="close">' + SV.back + 'Back to submissions</button>' + ctxHtml()
+          + '</aside>'
+          + '<div class="fw-main"><div class="fw-scroll"><div class="fw-inner"><div class="fw-head"><div><div class="fw-head-ov">' + esc(r0[0]) + '</div><h1>Compliance review</h1><p>' + esc(r0[3]) + ' · ' + esc(F.w.period) + '</p></div></div>'
+          + '<div class="fw-card cr-none"><h2>No compliance requirements on this template</h2><p>Nothing was calculated for this report, so there\'s nothing to review. Add requirements to the <b>' + esc(r0[3]) + '</b> template and future reports will be checked against them.</p>'
+          + '<div class="cr-none-acts"><button type="button" class="b b-s" data-a="close">Back to submissions</button><button type="button" class="b b-p" data-details>View report details</button></div></div>'
+          + '</div></div></div>';
+        return;
+      }
+      var s = steps()[F.step], body;
+      body = s.key === "viol" || s.key === "alert" ? issueStep(s.key) : s.key === "pass" ? passStep() : s.key === "sum" ? sumStep() : revStep();
+      var sc = root.querySelector(".fw-scroll"), top = sc ? sc.scrollTop : 0;
+      root.innerHTML = '<aside class="fw-rail" aria-label="Review steps">' + railHtml() + '</aside>'
+        + '<div class="fw-main"><div class="fw-scroll"><div class="fw-inner">' + body + '</div></div>' + footHtml() + '</div>';
+      var ns = root.querySelector(".fw-scroll"); if (ns) ns.scrollTop = top;
+      var ta = $("crCmt"); if (ta){ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+    }
+
+    /* ---------------- decisions ---------------- */
+    function setDraft(id, status, comment, batch){
+      var c = F.w.calcs.filter(function(x){ return x.id === id; })[0];
+      if (c.status === status){ delete F.draft[id]; return; }
+      F.draft[id] = {status:status, comment:comment || "", batch:batch || null};
+    }
+    var batchN = 0;
+    function newBatch(ids){ return ids.length > 1 ? "b" + (++batchN) : null; }
+    function confirmStatus(c){ return c.outcome === "Violation" ? "Confirmed Violation" : "Confirmed Alert"; }
+    function byId(id){ return F.w.calcs.filter(function(x){ return x.id === id; })[0]; }
+    root.addEventListener("click", function(e){
+      var t = e.target.closest("button, input"); if (!t || !F) return;
+      var a = t.getAttribute("data-a");
+      if (a === "close"){ close(); return; }
+      if (a === "next"){ go(F.step + 1); return; }
+      if (a === "prev"){ go(F.step - 1); return; }
+      if (a === "export"){ var n = F.w.calcs.length; showToast("Export ready", plural(n, "calculation", "calculations") + " with their review status, as CSV. Logged to the export history."); return; }
+      if (a === "clearsel"){ F.sel = {}; render(); return; }
+      if (a === "save"){ if (t.classList.contains("is-dis")) return; save(t); return; }
+      if (t.hasAttribute("data-go")){ go(+t.getAttribute("data-go")); return; }
+      if (t.hasAttribute("data-tab")){ F.tab[steps()[F.step].key] = t.getAttribute("data-tab"); F.sel = {}; F.edit = null; render(); return; }
+      if (t.hasAttribute("data-det")){ var k = t.getAttribute("data-det"); F.open[k] = !F.open[k]; render(); return; }
+      if (t.hasAttribute("data-src")){ showToast("Opens the report", "In the product this jumps to that value in the submitted report."); return; }
+      if (t.hasAttribute("data-view")){
+        var c = byId(t.getAttribute("data-view")), key = c.outcome === "Violation" ? "viol" : c.outcome === "Alert" ? "alert" : "pass";
+        var ss = steps(); F.open[c.id] = true;
+        if (c.outcome){
+          var tb = (F.draft[c.id] || c.status === "Open") ? "todo" : "prev"; F.tab[key] = tb;
+          var lst = tb === "todo" ? inList(key) : previous(key), at = lst.indexOf(c);
+          F.page = F.page || {}; if (at > -1) F.page[key + ":" + tb] = Math.floor(at / PG) + 1;
+        }
+        ss.forEach(function(x, i){ if (x.key === key) go(i); });
+        window.setTimeout(function(){ var row = root.querySelector('[data-row="' + c.id + '"]'); if (row){ row.scrollIntoView({block:"center"}); row.classList.add("is-flash"); window.setTimeout(function(){ row.classList.remove("is-flash"); }, 1600); } }, 30);
+        return;
+      }
+      if (t.hasAttribute("data-pg")){ if (t.disabled) return; goPage(t.getAttribute("data-pg"), +t.getAttribute("data-to")); return; }
+      if (t.hasAttribute("data-sel")){ F.sel[t.getAttribute("data-sel")] = t.checked; render(); return; }
+      if (t.hasAttribute("data-resolve")){ setDraft(t.getAttribute("data-resolve"), "Resolved"); F.edit = null; render(); return; }
+      if (t.hasAttribute("data-details")){ if (window.__subDetails) window.__subDetails(F.ix); return; }
+      if (t.hasAttribute("data-undo")){ delete F.draft[t.getAttribute("data-undo")]; render(); return; }
+      if (t.hasAttribute("data-undobatch")){ var ub = t.getAttribute("data-undobatch"); Object.keys(F.draft).forEach(function(k){ if (F.draft[k].batch === ub) delete F.draft[k]; }); render(); return; }
+      if (t.hasAttribute("data-grp")){ var g = t.getAttribute("data-grp"); F.revOpen = F.revOpen || {}; F.revOpen[g] = !F.revOpen[g]; render(); return; }
+      if (t.hasAttribute("data-reopen")){ setDraft(t.getAttribute("data-reopen"), "Open"); render(); return; }
+      if (t.hasAttribute("data-ed")){ F.edit = {id:t.getAttribute("data-id"), action:t.getAttribute("data-ed"), text:""}; render(); return; }
+      if (t.hasAttribute("data-edcancel")){ F.edit = null; render(); return; }
+      if (t.hasAttribute("data-edsave")){
+        var txt = ($("crCmt").value || "").trim(), ed = F.edit;
+        if (ed.action === "dismiss" && !txt){ ed.err = true; ed.text = ""; render(); return; }
+        var status = ed.action === "dismiss" ? "Dismissed" : "Resolved";
+        var eids = ed.ids || [ed.id], eb = newBatch(eids);
+        eids.forEach(function(id){ setDraft(id, status, txt, eb); });
+        F.edit = null; F.sel = {}; render();
+        return;
+      }
+      if (t.hasAttribute("data-bulk")){
+        var bk = t.getAttribute("data-bulk"), key2 = steps()[F.step].key;
+        var bids = /all$/.test(bk) ? toReview(key2).map(function(c){ return c.id; }) : Object.keys(F.sel).filter(function(k){ return F.sel[k] && !F.draft[k]; });
+        if (bids.length) bulkConfirm(/^dismiss/.test(bk) ? "dismiss" : "resolve", bids, t);
+        return;
+      }
+    });
+    root.addEventListener("input", function(e){ if (e.target.id === "crCmt" && F.edit){ F.edit.text = e.target.value; if (F.edit.err && e.target.value.trim()){ F.edit.err = false; e.target.closest(".fw-editor").classList.remove("err"); var m = e.target.parentNode.querySelector(".err-msg"); if (m) m.remove(); } } });
+    function commitPg(inp){
+      var pk = inp.getAttribute("data-pgin"), mx = +inp.getAttribute("data-max"), v = parseInt(inp.value, 10);
+      if (isNaN(v)){ inp.value = F.page[pk]; return; }
+      v = Math.min(mx, Math.max(1, v)); if (v !== F.page[pk]) goPage(pk, v); else inp.value = v;
+    }
+    root.addEventListener("focusout", function(e){ if (e.target.hasAttribute && e.target.hasAttribute("data-pgin")) commitPg(e.target); });
+    root.addEventListener("keydown", function(e){
+      if (e.key === "Enter" && e.target.hasAttribute && e.target.hasAttribute("data-pgin")){ e.preventDefault(); commitPg(e.target); return; }
+      if (e.key === "Escape" && F && F.edit){ e.stopPropagation(); F.edit = null; render(); }
+    });
+
+    /* ---------------- bulk: verify before deciding many at once ---------------- */
+    var md = document.createElement("div"); md.className = "cr-modal-bg"; md.hidden = true; document.body.appendChild(md);
+    var snack = document.createElement("div"); snack.className = "cr-snack"; snack.setAttribute("role", "status"); document.body.appendChild(snack);
+    function showSnack(msg, undoFn){
+      snack.innerHTML = '<span>' + esc(msg) + '</span>' + (undoFn ? '<button type="button">Undo</button>' : '');
+      var tst = document.getElementById("toast"); if (tst) tst.hidden = true;
+      snack.classList.add("show");
+      var b = snack.querySelector("button"); if (b) b.onclick = function(){ snack.classList.remove("show"); undoFn(); };
+      clearTimeout(showSnack.t); showSnack.t = setTimeout(function(){ snack.classList.remove("show"); }, 6000);
+    }
+    function bulkConfirm(action, ids, trigger){
+      var dis = action === "dismiss", n = ids.length, calcs = ids.map(byId);
+      var v = calcs.filter(function(c){ return c.outcome === "Violation"; }).length, a = n - v;
+      var noun = [v ? plural(v, "violation", "violations") : "", a ? plural(a, "alert", "alerts") : ""].filter(Boolean).join(" and ");
+      var list = '<ul class="cr-modal-list">' + calcs.slice(0, 4).map(function(c){
+          return '<li><span>' + esc(c.r.name) + '</span><span class="cr-ml-r">' + evalShort(c) + '<b>' + (dis ? "Dismissed" : "Resolved") + '</b></span></li>'; }).join("")
+        + (n > 4 ? '<li class="more">and ' + (n - 4) + ' more</li>' : "") + '</ul>';
+      md.innerHTML = '<div class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="crMT"><div class="cr-modal-h"><h2 id="crMT">' + (dis ? "Dismiss " : "Resolve ") + noun + '?</h2></div>'
+        + '<div class="cr-modal-b">' + list
+        + (dis ? '<div class="cr-modal-f"><label for="crBulkWhy">Why are you dismissing ' + (n === 1 ? "it" : "these") + '? <i>Required</i></label><textarea id="crBulkWhy" placeholder="e.g. Transcription error in the report; corrected values are within the limit."></textarea></div>' : "")
+        + '<span>' + (dis ? "Dismissing clears their warning badges on the submission, facility and utility. The calculations and your reason stay on record and in exports."
+                          : "Resolving clears their warning badges on the submission, facility and utility. The calculations and their values stay on record and in exports.")
+        + ' Nothing is saved until you click Save review on the last step, and you can undo any of these before then.</span>'
+        + '<label class="cr-ack"><input type="checkbox" id="crAck"> <span>I’ve checked ' + (n === 1 ? "this calculation and it" : "these calculations and they") + ' should be ' + (dis ? "dismissed" : "resolved") + '</span></label></div>'
+        + '<div class="cr-modal-ft"><button type="button" class="b b-s" data-m="cancel">Cancel</button><button type="button" class="b b-p is-dis" data-m="ok" aria-disabled="true" title="Tick the box above first">' + (dis ? "Dismiss " : "Resolve ") + n + '</button></div></div>';
+      md.hidden = false; snack.classList.remove("show"); var tst0 = document.getElementById("toast"); if (tst0) tst0.hidden = true;
+      var ack = md.querySelector("#crAck"), why = md.querySelector("#crBulkWhy"), ok = md.querySelector('[data-m="ok"]');
+      function sync(){ var on = ack.checked && (!why || why.value.trim()); ok.classList.toggle("is-dis", !on); ok.setAttribute("aria-disabled", String(!on));
+        ok.title = on ? "" : !ack.checked ? "Tick the box above first" : "Add a reason first"; }
+      ack.onchange = sync; if (why){ why.oninput = sync; why.focus(); } else ack.focus();
+      function shut(){ md.hidden = true; md.innerHTML = ""; if (trigger && document.body.contains(trigger)) trigger.focus(); }
+      md.onkeydown = function(e){ if (e.key === "Escape"){ e.stopPropagation(); shut(); } };
+      md.onclick = function(e){
+        var b = e.target.closest("[data-m]");
+        if (e.target === md || (b && b.getAttribute("data-m") === "cancel")){ shut(); return; }
+        if (b && b.getAttribute("data-m") === "ok"){
+          if (ok.classList.contains("is-dis")){ (!ack.checked ? ack : why).focus(); return; }
+          var txt = why ? why.value.trim() : "", batch = newBatch(ids), status = dis ? "Dismissed" : "Resolved";
+          ids.forEach(function(id){ setDraft(id, status, txt, batch); });
+          md.hidden = true; md.innerHTML = ""; F.sel = {}; F.edit = null; render();
+          showSnack(plural(n, "calculation", "calculations") + " " + status.toLowerCase(), function(){ ids.forEach(function(id){ delete F.draft[id]; }); render(); });
+        }
+      };
+    }
+    function evalShort(c){ var x = c.s; return x && x.max != null ? '<small>' + (c.r.check === "consec" ? plural(x.occ.length, "occurrence", "occurrences") : "Max " + fv(x.max, x.nd)) + '</small>' : ""; }
+
+    /* ---------------- save: write the decisions, keep the record ---------------- */
+    function save(btn){
+      var ids = Object.keys(F.draft);
+      var box = $("crRevList");
+      if (box) box.innerHTML = '<div class="fw-panel-busy">' + SPIN + ' Saving ' + plural(ids.length, "decision", "decisions") + ' to the submission…</div>';
+      btn.classList.add("is-dis"); btn.textContent = "Saving…";
+      window.setTimeout(function(){
+        ids.forEach(function(id){
+          var c = byId(id), d = F.draft[id];
+          c.status = d.status; c.reviewer = ME; c.at = TODAY; c.comment = d.comment;
+          c.history.push({status:d.status === "Open" ? "Reopened" : d.status, by:ME, at:TODAY, comment:d.comment});
+          delete F.draft[id];
+        });
+        F.savedN = ids.length;
+        var r = morSubs[F.ix], open = F.w.calcs.filter(function(x){ return x.status === "Open"; }).length;
+        r[5] = open ? "info" : "ok"; r[6] = open ? "In review" : "Reviewed";
+        F.phase = "done"; render(); renderMorSubs();
+        showToast(open ? "Review saved" : "Submission reviewed", plural(ids.length, "decision", "decisions") + " recorded in the submission's activity history.");
+      }, 1100);
+    }
+
+    /* =====================================================================
+       ENTRY POINTS: submissions table badge + submission flyout
+       ===================================================================== */
+    function badge(ix){
+      var r = morSubs[ix]; if (r[2] === "—") return '<span class="t-none">—</span>';
+      var w = wf(ix); if (!w.calcs.length) return '<span class="t-none" title="No compliance requirements on this template">No requirements</span>';
+      var v = 0, a = 0, any = 0;
+      w.calcs.forEach(function(c){ if (!c.outcome) return; any++; var s = stSaved(w, c); if (!RETAIN[s]) return; if (c.outcome === "Violation") v++; else a++; });
+      /* only saved statuses drive badges; a draft review doesn't */
+      v = 0; a = 0; w.calcs.forEach(function(c){ if (c.outcome && RETAIN[c.status]){ if (c.outcome === "Violation") v++; else a++; } });
+      var h = (v ? spill("crit", plural(v, "violation", "violations")) + " " : "") + (a ? spill("warn", plural(a, "alert", "alerts")) : "");
+      if (!h) h = spill("ok", any ? "No open issues" : "Passing");
+      if (Object.keys(w.draft).length) h += ' <span class="t-sub" style="display:inline">· draft review</span>';
+      return '<span style="display:inline-flex;gap:6px;align-items:center;white-space:nowrap">' + h + '</span>';
+    }
+    function needs(ix){
+      var r = morSubs[ix]; if (r[2] === "—") return false;
+      var w = wf(ix); return w.calcs.some(function(c){ return c.outcome && RETAIN[c.status]; }) || Object.keys(w.draft).length > 0;
+    }
+    window.__crNeeds = needs;
+    window.__crCell = function(ix){ return '<td>' + badge(ix) + '</td>'; };
+    window.__crSection = function(ix){
+      var w = wf(ix);
+      if (!w.calcs.length) return dwSec("Compliance review", '<div class="cr-dw-call"><div class="cr-dw-call-t"><b>No compliance requirements on this template</b><span>Nothing was calculated for this report.</span></div>'
+        + '<button type="button" class="btn-solid cr-dw-btn" data-cropen="' + ix + '">Open compliance review</button></div>');
+      var c = {v:0, a:0, res:0, dis:0, pass:0};
+      w.calcs.forEach(function(x){ if (!x.outcome) c.pass++; else if (x.status === "Resolved") c.res++; else if (x.status === "Dismissed") c.dis++; else if (x.outcome === "Violation") c.v++; else c.a++; });
+      var dn = Object.keys(w.draft).length, rev = morSubs[ix][6] === "Reviewed";
+      var what = [c.v ? plural(c.v, "violation", "violations") : "", c.a ? plural(c.a, "alert", "alerts") : ""].filter(Boolean).join(" and ");
+      var openLbl = dn ? "Continue review" : (c.v || c.a) ? "Review compliance" : rev ? "Review again" : "Open compliance review";
+      var lead = c.v || c.a
+        ? '<div class="cr-dw-call is-crit"><div class="cr-dw-call-t"><b>' + what + ' to review</b>'
+          + '<span>' + (dn ? "You have " + plural(dn, "unsaved decision", "unsaved decisions") + " in a draft review." : "Resolve or dismiss each one to clear the submission's warning badge.") + '</span></div>'
+          + '<button type="button" class="btn-solid cr-dw-btn" data-cropen="' + ix + '">' + openLbl + '</button></div>'
+        : '<div class="cr-dw-call"><div class="cr-dw-call-t"><b>' + (c.res || c.dis ? "Nothing left open" : "Every requirement passed") + '</b><span>' + (rev ? "Reviewed. Open it again to double-check or change a decision." : plural(w.calcs.length, "requirement", "requirements") + " checked for this report.") + '</span></div>'
+          + '<button type="button" class="btn-solid cr-dw-btn" data-cropen="' + ix + '">' + openLbl + '</button></div>';
+      return dwSec("Compliance review", lead + dwFacts([
+          ["Violations", c.v ? spill("crit", c.v + " open") : "0"],
+          ["Alerts", c.a ? spill("warn", c.a + " open") : "0"],
+          ["Resolved", String(c.res)], ["Dismissed", String(c.dis)], ["Passing", String(c.pass)]
+        ]));
+    };
+    document.addEventListener("click", function(e){
+      var b = e.target.closest("[data-cropen]"); if (!b) return;
+      e.preventDefault(); open(+b.getAttribute("data-cropen"));
+    });
+    /* the table's Review compliance button goes straight to the review; the row itself opens the flyout */
+    var subRows = document.getElementById("morSubRows");
+    if (subRows) subRows.addEventListener("click", function(e){
+      var b = e.target.closest("[data-crrev]"); if (!b) return;
+      e.stopPropagation(); e.preventDefault(); open(+b.getAttribute("data-crrev"));
+    }, true);
+    window.__crActions = function(ix){ return [];
+      var w = wf(ix); if (!w.calcs.length) return [];
+      var open = w.calcs.filter(function(x){ return x.status === "Open"; }).length, dn = Object.keys(w.draft).length;
+      return [{label: dn ? "Continue review" : open ? "Review compliance" : "Open compliance review", primary:true, id:"crOpen",
+               onClick:function(){ open_(ix); }}];
+    };
+    function open_(ix){ open(ix); }
+    window.__crOpen = open;
+    function sortUI(){
+      var hs = document.querySelectorAll("#view-mor-subs thead th");
+      hs.forEach(function(h){
+        var k = h.getAttribute("data-sk"); if (!k) return;
+        var on = subSort.key === k;
+        h.setAttribute("aria-sort", on ? (subSort.dir > 0 ? "ascending" : "descending") : "none");
+        h.classList.toggle("is-sorted", on); h.classList.toggle("is-asc", on && subSort.dir > 0);
+      });
+    }
+    window.__subSortUI = sortUI;
+    (function(){
+      var hs = document.querySelectorAll("#view-mor-subs thead th");
+      hs.forEach(function(h){
+        var t = h.textContent.trim(), k = t === "Submitted" ? "submitted" : t === "Status" ? "status" : null;
+        if (!k) return;
+        h.setAttribute("data-sk", k); h.classList.add("cr-sort"); h.tabIndex = 0;
+        h.innerHTML = '<span>' + esc(t) + '</span><svg class="cr-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4 5 6.5 7.5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        function act(){ if (subSort.key === k) subSort.dir = -subSort.dir; else { subSort.key = k; subSort.dir = k === "submitted" ? -1 : 1; } renderMorSubs(); sortUI(); }
+        h.addEventListener("click", act);
+        h.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); act(); } });
+      });
+      sortUI();
+    })();
+    /* add the Compliance column header once, then redraw with badges */
+    var th = document.querySelector("#view-mor-subs thead tr");
+    if (th && !th.querySelector(".th-comp")){ var x = document.createElement("th"); x.className = "sortable th-comp"; x.textContent = "Compliance"; th.appendChild(x); }
+    renderMorSubs();
   })();
 
 })();
