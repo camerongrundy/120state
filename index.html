@@ -9,7 +9,7 @@
   img{max-width:100%}
   [hidden]{display:none!important}
 </style>
-<title>Georgia EPD State Dashboard &middot; Calypso</title>
+<title>120 State: Schools and Childcare</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@400;700&display=swap">
@@ -2373,6 +2373,159 @@ a.rp-tc:hover{text-decoration:underline;background:none}
 .rp-thread-pg .pager button{padding:5px 12px;font-size:12px}
 .rp-thread-pg .pg-n{font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums}
 
+/* ==================== SCHOOLS AND CHILD CARE FACILITIES LIST (LCRI §141.92) ====================
+   Same tab and review layout as Baseline Inventory and Replacement Plans. Status is carried by a
+   left edge and a pill, never a tinted card. */
+#scGate:not(:empty){margin:-8px 0 22px}
+#scReject:not(:empty){margin:-8px 0 22px}
+#scReject .reject-note{margin-top:0}
+
+/* summary: stat tiles, composition bar, then the by-type table */
+.sc-sum .cols-4 .cell{padding:20px 22px 0;border-left:0}
+.sc-sum .rp-bar{margin:16px 22px 0}
+.sc-legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 22px 0;font-size:12px;line-height:1.5;color:var(--text-2)}
+.sc-legend span{display:inline-flex;align-items:center;gap:6px}
+.sc-legend i{width:8px;height:8px;border-radius:2px;flex:none}
+.sc-mini-wrap{padding:20px 22px 22px;border-top:1px solid var(--border);margin-top:20px}
+.sc-mini{width:100%;border-collapse:collapse;font-size:14px}
+.sc-mini th{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);text-align:left;padding:0 0 8px;border:0;background:none;white-space:nowrap}
+.sc-mini td{padding:11px 0;border-top:1px solid var(--border);white-space:nowrap;color:var(--text)}
+.sc-mini th.n,.sc-mini td.n{text-align:right;width:112px;font-variant-numeric:tabular-nums}
+.sc-mini td.n.muted{color:var(--text-3)}
+.sc-mini tr.tot td{font-weight:600}
+.sc-mini td .t-sub{display:block}
+
+/* one waiver request */
+.sc-wv{padding:20px 22px;position:relative}
+.sc-wv+.sc-wv{border-top:1px solid var(--border)}
+.sc-wv.is-requested::before,.sc-wv.is-denied::before,.sc-wv.is-granted::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:3px;background:var(--warn)}
+.sc-wv.is-denied::before{background:var(--crit)}
+.sc-wv.is-granted::before{background:var(--ok)}
+.sc-wv:first-child::before{top:-1px;border-top-left-radius:var(--r)}
+.sc-wv:last-child::before{bottom:-1px;border-bottom-left-radius:var(--r)}
+.sc-wv.is-denied .sc-wv-nm .spill,.sc-wvi.is-denied .spill{font-weight:700}
+.sc-wv.is-denied .sc-wv-d{color:var(--crit);font-weight:600}
+.sc-wv-h{display:flex;align-items:flex-start;gap:16px}
+.sc-wv-t{min-width:0;flex:1}
+.sc-wv-nm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sc-wv-nm b{font-size:15px;font-weight:600}
+.sc-wv-nm .spill{font-size:12px;padding:3px 10px}
+.sc-wv-meta{font-size:13px;line-height:1.5;color:var(--text-2);margin-top:4px}
+.sc-wv-acts{display:flex;align-items:center;gap:10px;flex:none}
+.sc-wv-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border);border-radius:var(--r);margin-top:16px}
+.sc-wv-g>div{padding:12px 14px;border-left:1px solid var(--border);min-width:0}
+.sc-wv-g>div:first-child{border-left:0}
+.sc-k{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px}
+.sc-v{font-size:14px;line-height:1.5;color:var(--text)}
+.sc-v small{display:block;font-size:12px;color:var(--text-3)}
+.sc-wv-c{margin-top:12px;font-size:13px;line-height:1.55;color:var(--text-2);padding-left:12px;border-left:2px solid var(--border-2)}
+.sc-wv-c b{color:var(--text);font-weight:600}
+.sc-wv-d{margin-top:12px;font-size:12px;line-height:1.5;color:var(--text-3)}
+.sc-empty{padding:20px 22px;font-size:14px;line-height:1.5;color:var(--text-2)}
+@media (max-width:760px){.sc-wv-h{flex-direction:column}.sc-wv-g{grid-template-columns:minmax(0,1fr)}.sc-wv-g>div{border-left:0;border-top:1px solid var(--border)}.sc-wv-g>div:first-child{border-top:0}}
+
+/* certified none */
+.sc-cert{display:flex;align-items:flex-start;gap:16px;padding:22px}
+.sc-cert-ico{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--brand-tint);color:var(--brand)}
+.sc-cert h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.sc-cert p{font-size:14px;line-height:1.55;color:var(--text-2);margin-top:4px;max-width:70ch}
+.sc-quote{margin-top:16px;padding:12px 14px;border-left:3px solid var(--brand);background:var(--surface-2);border-radius:0 var(--r) var(--r) 0;font-size:14px;line-height:1.55;color:var(--text);max-width:70ch}
+.sc-sig{margin-top:8px;font-size:12px;line-height:1.5;color:var(--text-3)}
+.sc-check{padding:18px 22px;border-top:1px solid var(--border)}
+.sc-check ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:var(--text)}
+.sc-check li+li{margin-top:6px}
+
+/* side column certification text */
+.sc-cert-q{font-size:13px;line-height:1.55;color:var(--text);padding-left:10px;border-left:2px solid var(--border-2)}
+
+/* table cells */
+.sc-flag{display:inline-flex;align-items:center;gap:6px;color:var(--warn);font-weight:600;font-size:13px}
+.sc-flag svg{flex:none}
+.sc-req-no{color:var(--text-2)}
+.sc-waived{color:var(--text-3)}
+.sc-tblnote{margin:0 0 14px}
+#view-sc-review .sec-head small{font-size:13px;font-weight:500;color:var(--text-3);margin-left:8px}
+
+/* facility flyout */
+.sc-dw-flag{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-left:3px solid var(--warn);border-radius:var(--r);padding:12px 14px;font-size:13px;line-height:1.5;color:var(--text);margin-bottom:4px}
+.sc-dw-flag svg{flex:none;margin-top:1px;color:var(--warn)}
+.sc-dw-flag.ok{border-left-color:var(--ok)} .sc-dw-flag.ok svg{color:var(--ok)}
+.sc-dw-flag span{color:var(--text-2)}
+
+/* decision modal: rejection comment */
+.sc-m-ta{display:block;width:100%;min-height:110px;resize:vertical;border:1px solid var(--border-2);border-radius:var(--r);background:var(--surface);padding:10px 12px;font:inherit;font-size:14px;line-height:1.5;color:var(--text)}
+.sc-m-ta:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--brand)}
+.sc-m-lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.sc-m-hint{font-size:12px;line-height:1.5;color:var(--text-3);margin-top:6px}
+.sc-m-err{display:none;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--crit);margin-top:6px}
+.sc-m.has-err .sc-m-ta{border-color:var(--crit)}
+.sc-m.has-err .sc-m-err{display:flex}
+.sc-skip{font-size:12px;line-height:1.5;color:var(--text-3);margin-top:10px}
+
+/* main cards keep their own height here; the side column can run longer */
+.rv:not([data-layout="top"]) #scMain > .domain{flex:none}
+
+
+/* clickable donuts on the tab */
+#scStatusKeys .key,#scFacKeys .key{cursor:pointer;border-radius:8px;margin:0 -8px;padding-left:8px;padding-right:8px;transition:opacity .15s ease,background .12s ease}
+#scStatusKeys .key:hover,#scFacKeys .key:hover{background:var(--surface-2)}
+#scStatusKeys .key:focus-visible,#scFacKeys .key:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+#scStatusKeys .key.is-on,#scFacKeys .key.is-on{background:var(--brand-tint)}
+#scStatusKeys .key.is-on .nm,#scFacKeys .key.is-on .nm{font-weight:600}
+.key.is-dim{opacity:.45}
+circle.sc-slice{cursor:pointer;transition:opacity .15s ease}
+circle.sc-slice.is-dim{opacity:.22}
+.sc-fshow{display:inline-flex;align-items:center;gap:6px;margin-left:14px;margin-right:auto;font-size:13px;color:var(--text-2)}
+.sc-fshow b{color:var(--text);font-weight:600}
+.sc-fshow .btn-text{min-height:28px;padding:4px 8px}
+
+/* waiver requests at scale */
+.sc-wvbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--border)}
+.sc-wvbar .seg .num{color:var(--text-3);font-weight:600;margin-left:2px}
+.sc-wvbar .seg button[aria-pressed="true"] .num{color:inherit}
+.sc-wvbar-acts{margin-left:auto;display:flex;gap:10px}
+.sc-wvr{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(0,1fr) 112px 196px;align-items:center;gap:12px;padding:11px 22px 11px 14px;font-size:14px;color:var(--text)}
+.sc-wvr small{display:block;font-size:12px;line-height:1.5;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-wvr .nm{min-width:0}
+.sc-wvr .nm .t-link{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.sc-wvr .acts{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.sc-wvr .acts .spill{font-size:12px;padding:3px 10px}
+.sc-wvr-h{padding-top:12px;padding-bottom:8px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.sc-wvr-h .r{text-align:right}
+.sc-wvi{border-top:1px solid var(--border);position:relative}
+.sc-wvi::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:3px;background:transparent}
+.sc-wvi.is-requested::before{background:var(--warn)}
+.sc-wvi.is-denied::before{background:var(--crit)}
+.sc-wvi.is-granted::before{background:var(--ok)}
+.sc-wvi.is-denied .sc-wv-d{color:var(--crit);font-weight:600}
+.sc-wvr-tog{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--text-2)}
+.sc-wvr-tog:hover{background:var(--surface-3)}
+.sc-wvr-tog svg{transition:transform .15s ease}
+.sc-wvi.open .sc-wvr-tog svg{transform:rotate(90deg)}
+.sc-wvx{padding:0 22px 18px 54px}
+.sc-wvx .sc-wv-g{margin-top:4px}
+.sc-wvmore{display:flex;align-items:center;gap:12px;padding:8px 22px 12px 14px;border-top:1px solid var(--border);font-size:12px;color:var(--text-3)}
+@media (max-width:900px){.sc-wvr{grid-template-columns:28px minmax(0,1fr) 180px}.sc-wvr>span:nth-child(3),.sc-wvr>span:nth-child(4){display:none}}
+
+#scBulk .bulk-txt b,#scBulk .bulk-txt span{white-space:nowrap}
+
+.sc-wvpg{display:flex;align-items:center;gap:12px;padding:10px 22px 12px;border-top:1px solid var(--border);font-size:12px;color:var(--text-2)}
+.sc-wvpg .pager{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sc-wvpg .pager button{padding:5px 12px;font-size:12px}
+.sc-wvpg .pg-n{font-variant-numeric:tabular-nums}
+/* side column: separate static cards */
+#scSide{gap:16px}
+.rv:not([data-layout="top"]) #scSide{position:static;max-height:none;overflow:visible}
+
+.sc-wvbar-t{font-size:14px;color:var(--text-2)}
+.sc-wvbar-t b{color:var(--text);font-weight:600}
+.sc-wvbar + .sc-wvcards .sc-wv:first-child::before{top:0;border-radius:0}
+.sc-wvcards:not(:last-child) .sc-wv:last-child::before{bottom:0;border-radius:0}
+
+/* waiver heading with Grant all on the same line */
+.rv .br-main > .sc-wvhead{display:flex;align-items:center;gap:16px;margin:44px 0 16px}
+.sc-wvhead .btn-solid{margin-left:auto;flex:none}
+
 /* ==================== UTILITY RECORD FLYOUT (wide, resizable) ==================== */
 .drawer.drawer--xl{width:min(1020px,max(560px,calc(100vw - 280px)),100vw);max-width:100vw}
 .drawer.drawer--xl .dw-body{background:var(--bg);padding:20px 24px 28px;gap:16px}
@@ -3954,13 +4107,14 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
    <section class="view" id="view-submissions" hidden>
     <header class="page-head">
       <h1>Submissions</h1>
-      <p class="sub">Inventory, customer notice and replacement plan submissions filed by Georgia water systems</p>
+      <p class="sub">Inventory, customer notice, replacement plan, and school and child care submissions filed by Georgia water systems</p>
       <!-- the category tabs live in the header, so on a photo banner they sit on it -->
       <div class="tabs" id="subTabs" role="tablist" aria-label="Submission category">
         <button class="tab" role="tab" id="stab-base" aria-controls="spanel-base" aria-selected="true" type="button">Baseline Inventory</button>
         <button class="tab" role="tab" id="stab-inv" aria-controls="spanel-inv" aria-selected="false" type="button">Initial Inventory</button>
         <button class="tab" role="tab" id="stab-cnc" aria-controls="spanel-cnc" aria-selected="false" type="button">Customer Notice Certifications</button>
       <button class="tab" role="tab" id="stab-rp" aria-controls="spanel-rp" aria-selected="false" type="button">Replacement Plans</button>
+      <button class="tab" role="tab" id="stab-sc" aria-controls="spanel-sc" aria-selected="false" type="button">Schools and Childcare</button>
       </div>
     </header>
 
@@ -4233,6 +4387,102 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
           </table>
         </div>
         <div class="tbl-foot" data-pager data-total="1312" data-per="25" data-noun="systems">
+          <label class="per-page"><span>Rows</span>
+            <select aria-label="Rows per page" data-perpage>
+              <option value="10">10</option><option value="25" selected>25</option>
+              <option value="50">50</option><option value="100">100</option>
+            </select></label>
+          <span class="range-txt" data-range aria-live="polite"></span>
+          <div class="pager">
+            <button type="button" data-prev><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.6 3.4 5 8l4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</button>
+            <span class="pg-jump"><span>Page</span>
+              <input type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Go to page" data-pgnum>
+              <span>of <b class="num" data-pgtotal>1</b></span></span>
+            <button type="button" data-next>Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.4 3.4 11 8l-4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCHOOLS AND CHILD CARE FACILITIES LIST (LCRI §141.92(a), §141.90(i)(1)) ====================
+         Same layout as the Replacement Plans tab. Every community water system is a required
+         submitter, so the second card shows what the filed lists hold rather than who has to file. -->
+    <section class="panel" id="spanel-sc" role="tabpanel" aria-labelledby="stab-sc" hidden>
+      <div class="banner">
+        <span class="banner-ico"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8 13.6 4v4c0 3.3-2.3 5.6-5.6 6.4C4.7 13.6 2.4 11.3 2.4 8V4L8 1.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+        <p><b>School and child care facility lists are due 11/01/2027</b> <span>&middot; every community water system submits its list, or certifies it serves none</span></p>
+        <button class="btn-pill" type="button" id="btnRegSc">§141.92 <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9m0 0-3.4-3.4M12 8l-3.4 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+
+      <div class="pair">
+        <section class="domain">
+          <div class="domain-head">
+            <h2>Submission Status</h2>
+            <span class="pill neutral num" style="margin-left:auto">1,427 required</span>
+          </div>
+          <div class="cell" style="border-left:0">
+            <div class="donut-row">
+              <div class="donut" id="scStatusDonut"></div>
+              <div class="keys" style="flex:1;min-width:190px" id="scStatusKeys" aria-label="Filter by submission status"></div>
+            </div>
+            <p class="caption">Every community water system is required. Click a status to filter the table below.</p>
+          </div>
+        </section>
+
+        <section class="domain">
+          <div class="domain-head">
+            <h2>Facilities Reported</h2>
+            <span class="pill neutral num" style="margin-left:auto">7,824 facilities</span>
+          </div>
+          <div class="cell" style="border-left:0">
+            <div class="donut-row">
+              <div class="donut" id="scFacDonut"></div>
+              <div class="keys" style="flex:1;min-width:190px" id="scFacKeys" aria-label="Filter by facility type"></div>
+            </div>
+            <p class="caption">From 518 submitted lists; 173 more certified none. Click a type to show lists that include it.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="period-bar">
+        <h2 class="sec-head" style="margin:0">Submissions</h2>
+        <span class="sc-fshow" id="scFShow" hidden aria-live="polite"></span>
+        <label class="field">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.3" y="3.3" width="11.4" height="10.4" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M2.3 6.6h11.4M5.5 2.2v2.2M10.5 2.2v2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <select id="scPeriod" aria-label="Submission period">
+            <option>Initial Facilities List &mdash; November 1, 2027</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="tbl-card">
+        <div class="tbl-toolbar">
+          <label class="search">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.4" stroke="currentColor" stroke-width="1.5"/><path d="m10.4 10.4 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input type="search" id="q-sc" placeholder="Search by PWS, PWSID, submitter or county&hellip;" aria-label="Search school and child care list submissions">
+          </label>
+          <div class="tbl-tools">
+            <button class="btn-pill" type="button"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 3.5h11l-4.2 5v4.2l-2.6 1.3V8.5l-4.2-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg> Filters</button>
+            <button class="btn-pill" type="button"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 13V3m0 0L2 5m2-2 2 2M12 3v10m0 0 2-2m-2 2-2-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Columns</button>
+            <button class="btn-pill" type="button"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 2.5h8a1 1 0 0 1 1 1v10l-5-2.8-5 2.8v-10a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg> Views</button>
+            <button class="btn-solid" type="button" id="scExport">Export <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl tbl--pin">
+            <thead><tr>
+              <th class="c-check"><label class="chk"><input type="checkbox" aria-label="Select all rows"></label></th>
+              <th class="sortable">PWS</th><th class="sortable">Required</th><th class="sortable">Submission Status</th>
+              <th class="sortable">List</th><th class="sortable">Submitted Date</th><th class="sortable">Submitted By</th>
+              <th class="sortable">Attempts</th><th class="sortable">Facilities</th><th class="sortable">Sampling Required</th>
+              <th class="sortable">Waivers Pending</th><th class="sortable">Flags</th>
+              <th class="sortable">Assigned To</th><th class="sortable">Counties Served</th><th class="sortable">Territory</th>
+              <th class="sortable" hidden>Has Elementary Schools</th><th class="sortable" hidden>Has Child Care Facilities</th><th class="sortable" hidden>Has Secondary Schools</th>
+            </tr></thead>
+            <tbody id="scRows"></tbody>
+          </table>
+        </div>
+        <div class="tbl-foot" data-pager data-total="1903" data-per="25" data-noun="systems">
           <label class="per-page"><span>Rows</span>
             <select aria-label="Rows per page" data-perpage>
               <option value="10">10</option><option value="25" selected>25</option>
@@ -4595,6 +4845,79 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
     <div class="br-layout">
       <aside class="br-side rp-side" aria-label="Plan details" id="rpSide"></aside>
       <div class="br-main" id="rpMain"></div>
+    </div>
+   </section>
+
+
+   <!-- ============ SCHOOLS AND CHILD CARE LIST REVIEW ============
+        Summary and waiver requests in the main column, submission and water system in the side
+        column, then the facility table across the full width. Filled by renderScReview(). -->
+   <section class="view rv" id="view-sc-review" hidden>
+    <nav class="crumbs" aria-label="Breadcrumb" id="scCrumbs"></nav>
+    <header class="page-head" style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px">
+      <div>
+        <div class="br-title"><h1 id="scTitle">Facilities List</h1><span id="scStatus"></span></div>
+        <p class="sub" id="scSub"></p>
+      </div>
+      <div class="br-acts" id="scActs"></div>
+    </header>
+    <div id="scReject"></div>
+    <div id="scGate"></div>
+    <div class="br-layout">
+      <div class="br-main" id="scMain"></div>
+      <aside class="br-side rp-side" aria-label="Submission details" id="scSide"></aside>
+    </div>
+
+    <div id="scFacSec">
+    <h2 class="sec-head" style="margin-top:44px">Facilities<small id="scFacCount"></small></h2>
+    <div class="sc-tblnote" id="scFacNote"></div>
+    <div class="tbl-card">
+      <div class="tbl-toolbar">
+        <label class="search">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.4" stroke="currentColor" stroke-width="1.5"/><path d="m10.4 10.4 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input type="search" id="q-scfac" placeholder="Search by facility name, ID or address&hellip;" aria-label="Search facilities">
+        </label>
+        <div class="tbl-tools">
+          <button class="btn-pill" type="button"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 3.5h11l-4.2 5v4.2l-2.6 1.3V8.5l-4.2-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg> Filters</button>
+          <button class="btn-pill" type="button"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 13V3m0 0L2 5m2-2 2 2M12 3v10m0 0 2-2m-2 2-2-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Columns</button>
+          <button class="btn-pill" type="button"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 2.5h8a1 1 0 0 1 1 1v10l-5-2.8-5 2.8v-10a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg> Views</button>
+          <button class="btn-solid" type="button" id="scFacExport">Export <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl tbl--pin">
+          <thead><tr>
+            <th class="c-check"><label class="chk"><input type="checkbox" aria-label="Select all facilities"></label></th>
+            <th class="sortable">Facility</th><th class="sortable">Facility Type</th><th class="sortable">Address</th>
+            <th class="sortable">Sampling Required</th><th class="sortable">Flag</th>
+            <th class="sortable">Service Line Category</th><th class="sortable">Waiver Request Status</th>
+            <th class="sortable">Planned Sampling Year</th><th class="sortable">Sampled Date</th>
+            <th class="sortable">Samples Collected</th><th class="sortable">Sampling Completed?</th>
+            <th class="sortable" hidden>Facility ID</th><th class="sortable" hidden>Year Built</th>
+            <th class="sortable" hidden>Plumbing Replaced</th><th class="sortable" hidden>Service Connection</th>
+            <th class="sortable" hidden>Service Line ID</th><th class="sortable" hidden>Sampling Waiver Basis</th>
+            <th class="sortable" hidden>Remediation Action</th><th class="sortable" hidden>Waiver Sampling Date</th>
+            <th class="sortable" hidden>Waiver Samples</th><th class="sortable" hidden>Waiver Comments</th>
+          </tr></thead>
+          <tbody id="scFacRows"></tbody>
+        </table>
+      </div>
+      <div class="tbl-foot" id="scFacFoot" data-pager data-total="14" data-per="100" data-noun="facilities">
+        <label class="per-page"><span>Rows</span>
+          <select aria-label="Rows per page" data-perpage>
+            <option value="10">10</option><option value="25">25</option>
+            <option value="50">50</option><option value="100" selected>100</option>
+          </select></label>
+        <span class="range-txt" data-range aria-live="polite"></span>
+        <div class="pager">
+          <button type="button" data-prev><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.6 3.4 5 8l4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</button>
+          <span class="pg-jump"><span>Page</span>
+            <input type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Go to page" data-pgnum>
+            <span>of <b class="num" data-pgtotal>1</b></span></span>
+          <button type="button" data-next>Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.4 3.4 11 8l-4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
     </div>
    </section>
 
@@ -5032,6 +5355,36 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
     </div>
   </div>
 
+
+  <!-- ==================== SCHOOLS AND CHILD CARE: DECISIONS ==================== -->
+  <div class="modal-scrim" id="scScrim" hidden>
+    <div class="modal confirm" role="alertdialog" aria-modal="true" aria-labelledby="scMTitle" aria-describedby="scMLead">
+      <div class="modal-head">
+        <span class="cf-ico" id="scMIco"></span>
+        <div>
+          <h3 id="scMTitle">Record decision</h3>
+          <p id="scMLead"></p>
+        </div>
+      </div>
+      <div class="modal-body" id="scMBody"></div>
+      <div class="modal-foot">
+        <div class="right">
+          <button class="btn-pill" type="button" id="scMCancel">Cancel</button>
+          <button class="btn-solid" type="button" id="scMGo">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bulkbar" id="scBulk" hidden role="region" aria-label="Actions for the selected rows">
+    <span class="badge num" id="scBulkN">0</span>
+    <span class="bulk-txt">
+      <b id="scBulkT">Active selection</b>
+      <span id="scBulkS"></span>
+    </span>
+    <span class="bulk-acts" id="scBulkActs"></span>
+  </div>
+
   <!-- ==================== BULK SELECTION ==================== -->
   <div class="bulkbar" id="bulkBar" hidden role="region" aria-label="Actions for the selected rows">
     <span class="badge num" id="bulkBadge">0</span>
@@ -5462,7 +5815,8 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
     {name:"Monthly Operating Report — Aug 2026", type:"MOR", due:"Sep 1, 2026", got:"412 / 438", pct:94.1, tone:"crit", alerts:"6 at risk · 7 attention", color:"var(--dv-blue-mid)"},
     {name:"Optional Inventory Update", type:"LCRI", due:"Dec 31, 2026", got:"344 / 1,903", pct:18.1, tone:"ok", alerts:"None", color:"var(--dv-navy)"},
     {name:"Initial Inventory", type:"LCRI", due:"Oct 17, 2024", got:"1,894 / 1,903", pct:99.5, tone:"ok", alerts:"2 attention", color:"var(--dv-navy)"},
-    {name:"Initial Replacement Plan", type:"LCRI", due:"Nov 1, 2027", got:"647 / 1,312", pct:49.3, tone:"ok", alerts:"41 rejected", color:"var(--dv-navy)"}
+    {name:"Initial Replacement Plan", type:"LCRI", due:"Nov 1, 2027", got:"647 / 1,312", pct:49.3, tone:"ok", alerts:"41 rejected", color:"var(--dv-navy)"},
+    {name:"Schools and Child Care Facilities List", type:"LCRI", due:"Nov 1, 2027", got:"691 / 1,427", pct:48.4, tone:"ok", alerts:"38 rejected", color:"var(--dv-navy)"}
   ];
   $("typeRows").innerHTML = types.map(function(t, ix){
     var pill = t.tone==="crit" ? '<span class="pill crit">At risk</span>'
@@ -8200,6 +8554,7 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
   wireRows("typeRows", function(ix){
     var t = types[ix];
     if (t.name === "Initial Replacement Plan"){ showView("submissions"); selectSubTab("stab-rp"); return; }
+    if (t.name === "Schools and Child Care Facilities List"){ showView("submissions"); selectSubTab("stab-sc"); return; }
     if (t.type === "MOR"){
       goToFiltered("mor-subs", "mor", "morSubRows", []);
       setSelect("morSubPeriod", "August 2026");
@@ -10123,6 +10478,935 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
     }
     if ($("rpAttSel")) $("rpAttSel").addEventListener("change", function(){ rpPdf(Number(this.value)); });
   }
+
+
+
+  /* ================= SCHOOLS AND CHILD CARE FACILITIES LIST (LCRI §141.92(a), §141.90(i)(1)) =================
+     PRD: Schools and Childcare Facilities List Review (120State 2027 LCRI Submissions).
+     Every community water system submits the list of schools and licensed child care facilities it
+     serves by 11/01/2027, or certifies it serves none. Every facility value is the utility's, captured
+     as a snapshot at submission. The state validates the roster and the Sampling Required calls, and
+     decides each §141.92(h) waiver request (Granted / Denied): that is the one field the state edits.
+     Flags are advisory and never block a decision. */
+  var SC_ME = "Cam Grundy", SC_TODAY = "12/15/2026";
+  var SC_ST = {"Submitted":"info", "Accepted":"ok", "Rejected":"crit", "Voided":"neutral", "Not submitted":"warn"};
+  var SC_WV = {Requested:"warn", Granted:"ok", Denied:"crit"};
+  var SC_SYS = {CWS:"Community (CWS)", NTNCWS:"Non-transient non-community (NTNCWS)", TNCWS:"Transient non-community (TNCWS)"};
+  var SC_BASIS = [
+    "Sampled under Georgia’s voluntary school and child care lead testing program",
+    "Sampled under a local program with equivalent requirements",
+    "Sampled, then remediated at every outlet over 5 µg/L"
+  ];
+  var SC_BASIS_SHORT = {};
+  SC_BASIS_SHORT[SC_BASIS[0]] = "State voluntary testing program";
+  SC_BASIS_SHORT[SC_BASIS[1]] = "Equivalent local program";
+  SC_BASIS_SHORT[SC_BASIS[2]] = "Sampled, then remediated";
+  var SC_REMED = ["Fixtures replaced at 3 outlets", "Point-of-use filters installed", "2 outlets removed from service", "None needed · all results below 5 µg/L"];
+  var ICO_SCHOOL = '<svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.8 6.2 8 3l6.2 3.2L8 9.4 1.8 6.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M4.4 7.6v3.2c1 .9 2.2 1.4 3.6 1.4s2.6-.5 3.6-1.4V7.6M14.2 6.2v3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+
+  /* ---- facility logic ----
+     §141.92(a)(1): a facility is excluded from sampling only when it was built, or had a full plumbing
+     replacement, after Jan 1, 2014 AND it is served by a line that isn't lead, GRR or lead status unknown. */
+  function scNewPlumb(f){ return f.built >= 2014 || (f.replumb && f.replumb >= 2014); }
+  function scExcluded(f){ return scNewPlumb(f) && f.cat === "Non-lead"; }
+  function scEligibleType(f){ return f.type !== "Secondary school"; }
+  function scFlag(f){ return scEligibleType(f) && f.req === "No" && !scExcluded(f); }
+  function scFlagWhy(f){
+    var w = [];
+    if (!scNewPlumb(f)) w.push("it was built in " + f.built + (f.replumb ? " and its plumbing was replaced in " + f.replumb : " with no full plumbing replacement since") + ", before Jan 1, 2014");
+    if (f.cat !== "Non-lead") w.push("its service line is " + f.cat.toLowerCase());
+    return w;
+  }
+  function scPlan(f){
+    if (!scEligibleType(f) || f.req !== "Yes") return null;
+    if (f.wv && f.wv.st === "Granted") return "waived";
+    return f.plan;
+  }
+
+  function scFac(o){
+    o.req = o.req || (o.type === "Secondary school" ? "On request" : (scExcluded(o) ? "No" : "Yes"));
+    return o;
+  }
+
+  /* Glenwood is hand-written: it is the record the walkthrough uses */
+  var SC_GLENWOOD = [
+    scFac({id:"GA-ELM-0412", name:"Glenwood Elementary School", type:"Elementary school", sub:"Public · grades K–5", addr:"201 W Main St", built:1962, replumb:null, cat:"Lead", conn:"SC-10044", sl:"GA3090001-SL1021", plan:2028}),
+    scFac({id:"GA-ELM-0413", name:"Wheeler County Primary", type:"Elementary school", sub:"Public · grades PK–2", addr:"88 Depot St", built:2016, replumb:null, cat:"Non-lead", conn:"SC-10102", sl:"GA3090001-SL1088"}),
+    scFac({id:"GA-ELM-0414", name:"Oak Ridge Elementary", type:"Elementary school", sub:"Public · grades 3–5", addr:"1450 Oak Ridge Rd", built:1979, replumb:2015, cat:"Lead status unknown", conn:"SC-10217", sl:"GA3090001-SL1140", req:"No"}),
+    scFac({id:"GA-PRV-2207", name:"Little River Christian Academy", type:"Elementary school", sub:"Private · grades K–5", addr:"612 Cypress Ln", built:1994, replumb:null, cat:"Non-lead", conn:"SC-10301", sl:"GA3090001-SL1203", plan:2029,
+      wv:{st:"Requested", basis:SC_BASIS[0], remed:SC_REMED[0], on:"03/12/2024", n:18, cmt:"All 18 outlets sampled in March 2024 under the state program. Three fixtures over 5 µg/L were replaced the following month and re-sampled below 1 µg/L."}}),
+    scFac({id:"DECAL-CCLC-18831", name:"Bright Beginnings Learning Center", type:"Child care facility", sub:"Licensed center · capacity 96", addr:"340 Magnolia St", built:1988, replumb:null, cat:"Galvanized requiring replacement", conn:"SC-10052", sl:"GA3090001-SL1033", plan:2028}),
+    scFac({id:"DECAL-CCLC-20114", name:"Little Acorns Child Development", type:"Child care facility", sub:"Licensed center · capacity 64", addr:"77 Hickory Ct", built:2019, replumb:null, cat:"Non-lead", conn:"SC-10388", sl:"GA3090001-SL1301"}),
+    scFac({id:"DECAL-FCCLH-4410", name:"Ms. Lottie’s Family Day Care", type:"Child care facility", sub:"Licensed family home · capacity 6", addr:"19 Laurel Way", built:1955, replumb:null, cat:"Lead", conn:"SC-10029", sl:"GA3090001-SL1009", plan:2029}),
+    scFac({id:"DECAL-CCLC-16702", name:"Kiddie Kampus Preschool", type:"Child care facility", sub:"Licensed center · capacity 48", addr:"905 Pine Hollow Dr", built:1972, replumb:null, cat:"Lead status unknown", conn:"SC-10133", sl:"GA3090001-SL1117", plan:2030,
+      wv:{st:"Requested", basis:SC_BASIS[2], remed:SC_REMED[1], on:"09/18/2025", n:12, cmt:"Two classroom sinks were over 5 µg/L. NSF/ANSI 53 filters were installed at both and are changed quarterly."}}),
+    scFac({id:"DECAL-CCLC-11380", name:"First Baptist Weekday Preschool", type:"Child care facility", sub:"Licensed center · capacity 40", addr:"150 Chestnut Ave", built:1968, replumb:2012, cat:"Non-lead", conn:"SC-10071", sl:"GA3090001-SL1052", plan:2030, sampled:"08/20/2026", ns:10}),
+    scFac({id:"DECAL-HS-0931", name:"Sunshine Head Start", type:"Child care facility", sub:"Licensed center · capacity 80", addr:"2210 River Bend Rd", built:2001, replumb:null, cat:"Non-lead", conn:"SC-10245", sl:"GA3090001-SL1188", plan:2030}),
+    scFac({id:"DECAL-FCCLH-5127", name:"Tiny Steps Home Child Care", type:"Child care facility", sub:"Licensed family home · capacity 6", addr:"431 Depot St", built:1990, replumb:null, cat:"Non-lead", conn:"SC-10110", sl:"GA3090001-SL1093", plan:2031}),
+    scFac({id:"GA-SEC-0207", name:"Wheeler County High School", type:"Secondary school", sub:"Public · grades 9–12", addr:"1 Bulldog Dr", built:1974, replumb:null, cat:"Lead status unknown", conn:"SC-10400", sl:"GA3090001-SL1322"}),
+    scFac({id:"GA-SEC-0208", name:"Wheeler County Middle School", type:"Secondary school", sub:"Public · grades 6–8", addr:"700 Mill Pond Rd", built:1998, replumb:null, cat:"Non-lead", conn:"SC-10401", sl:"GA3090001-SL1323"}),
+    scFac({id:"GA-PRV-2210", name:"Glenwood Academy", type:"Secondary school", sub:"Private · grades 6–12", addr:"55 Sycamore St", built:2008, replumb:null, cat:"Non-lead", conn:"SC-10355", sl:"GA3090001-SL1270", sampled:"10/02/2026", ns:14})
+  ];
+
+  /* the other lists are generated, deterministically from the PWSID */
+  var SC_PRE = ["Pinecrest", "Northside", "Westview", "Cherokee", "Riverside", "Hillcrest", "Mt. Zion", "Eastside", "Southside", "Trinity",
+                "Grace", "Sunrise", "Cedar Valley", "Peachtree", "Willow Creek", "Dogwood", "Lakeview", "Fairview", "Heritage", "Bethel",
+                "Shiloh", "Victory", "Harvest", "Little Lambs", "Tender Hearts", "Kidz Korner", "Rainbow", "Wee Care", "Growing Minds", "Brookwood", "Magnolia"];
+  var SC_SUF = {"Elementary school":["Elementary School", "Primary School", "Elementary"],
+                "Child care facility":["Learning Center", "Child Development Center", "Early Learning Academy", "Family Day Care", "Preschool", "Kids Academy"],
+                "Secondary school":["High School", "Middle School"]};
+  var SC_CATS = ["Non-lead", "Non-lead", "Lead status unknown", "Non-lead", "Lead", "Non-lead", "Galvanized requiring replacement", "Non-lead", "Lead status unknown"];
+  function scGen(sys, counts, opt){
+    opt = opt || {};
+    var seed = seedFrom(sys), types = [], out = [];
+    ["Elementary school", "Child care facility", "Secondary school"].forEach(function(t, ti){ for (var i = 0; i < counts[ti]; i++) types.push(t); });
+    types.forEach(function(t, i){
+      var k = (seed + i * 37) % 997;
+      var sufs = SC_SUF[t], suf = sufs[(k + i) % sufs.length];
+      var name = SC_PRE[(seed + i * 11) % SC_PRE.length] + " " + suf;
+      var home = suf === "Family Day Care";
+      var built = 1950 + (k % 74), replumb = built < 2014 && k % 6 === 0 ? 2014 + (k % 9) : null;
+      var f = scFac({
+        id: t === "Child care facility" ? (home ? "DECAL-FCCLH-" : "DECAL-CCLC-") + (10000 + k * 7) : (t === "Elementary school" ? "GA-ELM-" : "GA-SEC-") + String(1000 + k).slice(-4),
+        name:name, type:t,
+        sub: t === "Child care facility" ? (home ? "Licensed family home · capacity 6" : "Licensed center · capacity " + (30 + (k % 9) * 10))
+           : t === "Elementary school" ? "Public · grades K–5" : (suf === "High School" ? "Public · grades 9–12" : "Public · grades 6–8"),
+        addr: (100 + (k * 3) % 1800) + " " + SL_STREETS[(k + i) % SL_STREETS.length],
+        built:built, replumb:replumb, cat:SC_CATS[(k + i) % SC_CATS.length],
+        conn:"SC-" + (20000 + k * 3 + i), sl:sys + "-SL" + (1000 + (k + i * 13) % 900)
+      });
+      if (f.req === "Yes") f.plan = 2028 + (i % 5);
+      if (f.req === "Yes" && t === "Child care facility" && k % 5 === 0){ f.sampled = "0" + (3 + i % 6) + "/1" + (i % 9) + "/2026"; f.ns = 6 + (k % 9); }
+      out.push(f);
+    });
+    /* utility marked these Not Required although they don't meet both conditions */
+    (opt.flags || []).forEach(function(i){
+      var f = out[i]; if (!f || !scEligibleType(f)) return;
+      if (scExcluded(f)) { f.cat = "Lead status unknown"; }
+      f.req = "No"; f.plan = null; f.sampled = null; f.ns = null;
+    });
+    (opt.wv || []).forEach(function(w, j){
+      /* a waiver only applies where sampling is required, so take the next facility that qualifies */
+      var at = w[0];
+      while (at < out.length && (out[at].req !== "Yes" || out[at].wv)) at++;
+      var f = out[at]; if (!f) return;
+      f.wv = {st:w[1], basis:SC_BASIS[j % SC_BASIS.length], remed:SC_REMED[(j + 1) % SC_REMED.length],
+              on:["02/06/2024", "11/14/2023", "04/22/2025", "09/09/2024"][j % 4], n:8 + j * 3,
+              cmt:["Sampled every drinking and cooking outlet during spring break.", "Results and the remediation invoice are attached in 120Utility.", "Re-sampled after the fixture swap; all outlets below 1 µg/L.", "District facilities office ran the sampling with the county health department."][j % 4]};
+      if (w[2]) f.wv.decided = w[2];
+    });
+    return out;
+  }
+  /* a list's facilities as the utility submitted them (never edited here, except Waiver Request Status) */
+  function scFacs(p){ return p.facs || []; }
+
+  /* ---- submissions for the 11/01/2027 period ---- */
+  var scLists = [
+    {pws:"Glenwood", id:"GA3090001", type:"CWS", cty:"Wheeler", terr:"South", conns:400, pop:11400,
+     st:"Submitted", outcome:"list", date:"10/03/2026", by:"Caryn Edge", byTitle:"Water Superintendent", att:2, assign:"Cam Grundy", invOn:"10/01/2026",
+     prior:{att:1, on:"09/30/2026", by:"M. Okafor", text:"Two licensed family child care homes, on Depot St and Laurel Way, are missing from the list. Check the DECAL licensed provider listing for Wheeler County and resubmit."},
+     facs:SC_GLENWOOD,
+     log:[["09/18/2026", "Attempt 1 submitted", "Caryn Edge · 12 facilities"],
+          ["09/30/2026", "List rejected", "M. Okafor · two licensed family child care homes missing"],
+          ["10/03/2026", "Attempt 2 submitted", "Caryn Edge · 14 facilities, 2 waiver requests"]]},
+    {pws:"City of Cedartown", id:"GA1150000", type:"CWS", cty:"Polk", terr:"Northwest", conns:12400, pop:31200,
+     st:"Submitted", outcome:"list", date:"10/21/2026", by:"Lena Ortiz", byTitle:"Compliance Manager", att:1, assign:"Cam Grundy", invOn:"10/18/2026",
+     facs:scGen("GA1150000", [9, 20, 7], {flags:[4, 17], wv:[[1, "Requested"], [10, "Requested"], [13, "Requested"], [21, "Requested"]]}),
+     log:[["10/21/2026", "Attempt 1 submitted", "Lena Ortiz · 36 facilities, 4 waiver requests"]]},
+    {pws:"City of Milledgeville", id:"GA0090003", type:"CWS", cty:"Baldwin", terr:"Central", conns:7800, pop:18900,
+     st:"Submitted", outcome:"list", date:"11/02/2026", by:"Marcus Bell", byTitle:"Water Resources Director", att:1, assign:"Cam Grundy", invOn:"10/28/2026",
+     facs:scGen("GA0090003", [14, 38, 8], {flags:[6, 31], wv:[0, 2, 4, 7, 9, 11, 14, 16, 18, 20, 22, 24, 27, 29, 31, 34, 37, 40, 43, 46].map(function(ix, j){
+       return j === 2 || j === 7 ? [ix, "Granted", {on:"12/10/2026", by:"A. Whitfield"}] : j === 11 ? [ix, "Denied", {on:"12/10/2026", by:"A. Whitfield"}] : [ix, "Requested"];
+     })}),
+     log:[["11/02/2026", "Attempt 1 submitted", "Marcus Bell · 60 facilities, 20 waiver requests"],
+          ["12/10/2026", "2 waivers granted, 1 denied", "A. Whitfield"]]},
+    {pws:"Adairsville, GA", id:"GA0150000", type:"CWS", cty:"Bartow", terr:"Northwest", conns:2900, pop:5900,
+     st:"Submitted", outcome:"list", date:"10/14/2026", by:"Priya Nandi", byTitle:"Utilities Director", att:1, assign:"A. Whitfield", invOn:"10/10/2026",
+     facs:scGen("GA0150000", [3, 4, 2]),
+     log:[["10/14/2026", "Attempt 1 submitted", "Priya Nandi · 9 facilities"]]},
+    {pws:"Thundering Springs Assoc., Inc.", id:"GA1750043", type:"CWS", cty:"Laurens", terr:"Central", conns:70, pop:860,
+     st:"Submitted", outcome:"none", date:"10/09/2026", by:"Tammy Chambers", byTitle:"Owner / Operator", att:1, assign:"Cam Grundy",
+     log:[["10/09/2026", "Attempt 1 submitted", "Tammy Chambers · certified none served"]]},
+    {pws:"Pine Ridge Water Authority", id:"GA2310012", type:"CWS", cty:"Pike", terr:"Central", conns:840, pop:2100,
+     st:"Submitted", outcome:"list", date:"11/04/2026", by:"Dana Kerr", byTitle:"General Manager", att:1, assign:"Unassigned", invOn:"10/30/2026",
+     facs:scGen("GA2310012", [1, 3, 1], {flags:[2], wv:[[1, "Requested"]]}),
+     log:[["11/04/2026", "Attempt 1 submitted", "Dana Kerr · 5 facilities, 1 waiver request"]]},
+    {pws:"Two Way Utilities", id:"GA1270154", type:"CWS", cty:"Glynn", terr:"Coastal", conns:1180, pop:3100,
+     st:"Accepted", outcome:"list", date:"09/22/2026", by:"Rick Smith", byTitle:"Operator", att:1, assign:"A. Whitfield", invOn:"09/20/2026",
+     decided:{on:"10/09/2026", by:"A. Whitfield"},
+     facs:scGen("GA1270154", [2, 3, 1], {wv:[[0, "Granted", {on:"10/09/2026", by:"A. Whitfield"}], [3, "Denied", {on:"10/09/2026", by:"A. Whitfield"}]]}),
+     log:[["09/22/2026", "Attempt 1 submitted", "Rick Smith · 6 facilities, 2 waiver requests"],
+          ["10/09/2026", "Waiver granted", "A. Whitfield"], ["10/09/2026", "Waiver denied", "A. Whitfield"],
+          ["10/09/2026", "List accepted", "A. Whitfield · review locked"]]},
+    {pws:"Hargett Trailer Park", id:"GA0170002", type:"CWS", cty:"Ben Hill", terr:"South", conns:16, pop:180,
+     st:"Accepted", outcome:"none", date:"09/15/2026", by:"Robert Ehasz", byTitle:"Owner", att:1, assign:"M. Okafor",
+     decided:{on:"09/24/2026", by:"M. Okafor"},
+     log:[["09/15/2026", "Attempt 1 submitted", "Robert Ehasz · certified none served"], ["09/24/2026", "List accepted", "M. Okafor · review locked"]]},
+    {pws:"Spring Creek Mobile Home Park", id:"GA1830008", type:"CWS", cty:"Long", terr:"Coastal", conns:28, pop:240,
+     st:"Rejected", outcome:"list", date:"09/10/2026", by:"John Floyd", byTitle:"Manager", att:1, assign:"M. Okafor", invOn:"09/08/2026",
+     decided:{on:"09/21/2026", by:"M. Okafor"},
+     reject:{on:"09/21/2026", by:"M. Okafor", text:"Sampling Required is No for a child care facility whose service line is lead status unknown, so it doesn’t meet the §141.92(a)(1) exclusion. Correct the determination and resubmit."},
+     facs:scGen("GA1830008", [0, 2, 0], {flags:[0]}),
+     log:[["09/10/2026", "Attempt 1 submitted", "John Floyd · 2 facilities"], ["09/21/2026", "List rejected", "M. Okafor · comment sent to the utility"]]},
+    {pws:"North Doublegate Water System", id:"GA1770026", type:"CWS", cty:"Lee", terr:"Southwest", conns:39, pop:1450,
+     st:"Voided", outcome:"none", date:"09/02/2026", by:"Reid Mills", byTitle:"Operator", att:1, assign:"A. Whitfield",
+     decided:{on:"09/05/2026", by:"A. Whitfield", note:"Submitted against the wrong water system; the utility will refile."},
+     log:[["09/02/2026", "Attempt 1 submitted", "Reid Mills · certified none served"], ["09/05/2026", "Submission voided", "A. Whitfield · submitted against the wrong water system"]]},
+    {pws:"Big Tree Estates", id:"GA1910066", type:"CWS", cty:"McIntosh", terr:"Coastal", conns:18, pop:310, st:"Not submitted", assign:"Unassigned"},
+    {pws:"Fair Haven Acres Mobile Home Park", id:"GA1790145", type:"CWS", cty:"Liberty", terr:"Coastal", conns:27, pop:290, st:"Not submitted", assign:"Cam Grundy"},
+    {pws:"Riverbend Utilities", id:"GA2090031", type:"CWS", cty:"Morgan", terr:"Northeast", conns:610, pop:1700, st:"Not submitted", assign:"Unassigned"},
+    {pws:"Oatland Island Education Cntr.", id:"GA0510095", type:"NTNCWS", cty:"Chatham", terr:"Coastal", conns:5, pop:120, st:null, assign:"Unassigned"},
+    {pws:"Lake Sinclair Campground", id:"GA2370099", type:"TNCWS", cty:"Putnam", terr:"Central", conns:12, pop:400, st:null, assign:"Unassigned"}
+  ];
+  function scFiled(p){ return !!p.date; }
+  function scCount(p){
+    var c = {tot:0, el:0, cc:0, se:0, req:0, excl:0, no:0, wv:0, pend:0, flags:0, sampled:0};
+    scFacs(p).forEach(function(f){
+      c.tot++;
+      if (f.type === "Elementary school") c.el++; else if (f.type === "Child care facility") c.cc++; else c.se++;
+      if (f.req === "Yes") c.req++;
+      if (scEligibleType(f) && f.req === "No") c.no++;
+      if (scEligibleType(f) && scExcluded(f)) c.excl++;
+      if (f.wv){ c.wv++; if (f.wv.st === "Requested") c.pend++; }
+      if (scFlag(f)) c.flags++;
+      if (f.sampled) c.sampled++;
+    });
+    return c;
+  }
+  function scOutcome(p){ return !scFiled(p) ? null : p.outcome === "none" ? "Certified none" : "Facility list"; }
+
+  /* ---- tab: cards and table ---- */
+  (function scCards(){
+    var st = [
+      {label:"Submitted",     v:236, c:C().dvBlue},
+      {label:"Accepted",      v:412, c:C().sevHealthy},
+      {label:"Rejected",      v:38,  c:C().sevCrit},
+      {label:"Voided",        v:5,   c:C().text3},
+      {label:"Not Submitted", v:736, c:C().sevCaution}
+    ];
+    $("scStatusDonut").innerHTML = donut(st, 104) + '<div class="donut-label"><b class="num">1,427</b><span>required</span></div>';
+    $("scStatusKeys").innerHTML = keyList(st, 1427);
+    var ft = [
+      {label:"Child care facilities", v:3862, c:C().dvNavy},
+      {label:"Elementary schools",    v:2914, c:C().dvBlue},
+      {label:"Secondary schools",     v:1048, c:C().text3}
+    ];
+    $("scFacDonut").innerHTML = donut(ft, 104) + '<div class="donut-label"><b class="num">7,824</b><span>facilities</span></div>';
+    $("scFacKeys").innerHTML = keyList(ft, 7824);
+    SC_DONUTS = [
+      {donut:"scStatusDonut", keys:"scStatusKeys", field:"Submission Status", vals:st.map(function(s){ return s.label === "Not Submitted" ? "Not submitted" : s.label; })},
+      {donut:"scFacDonut", keys:"scFacKeys", field:null, vals:["Yes", "Yes", "Yes"], fields:["Has Child Care Facilities", "Has Elementary Schools", "Has Secondary Schools"], names:["Child care facilities", "Elementary schools", "Secondary schools"]}
+    ];
+  })();
+
+  /* Clicking a slice or its legend row filters the submissions table; clicking it again clears it.
+     The filter is the table's own, so the Filters button, its count and the popover all agree. */
+  var SC_DONUTS = SC_DONUTS || [];
+  function scDonutField(d, i){ return d.field || d.fields[i]; }
+  function scDonutToggle(d, i){
+    var st = filterState.scRows = filterState.scRows || {}, f = scDonutField(d, i), v = d.vals[i];
+    var on = st[f] && st[f].length === 1 && st[f][0] === v;
+    /* one slice per card at a time */
+    if (d.fields) d.fields.forEach(function(x){ delete st[x]; }); else delete st[f];
+    if (!on) st[f] = [v];
+    refreshRows("scRows");
+  }
+  function scDonutSync(){
+    var st = filterState.scRows || {}, labels = [];
+    SC_DONUTS.forEach(function(d){
+      var sel = -1;
+      d.vals.forEach(function(v, i){ var f = scDonutField(d, i); if (st[f] && st[f].length === 1 && st[f][0] === v) sel = i; });
+      var circles = $(d.donut).querySelectorAll("circle"), keys = $(d.keys).querySelectorAll(".key");
+      Array.prototype.forEach.call(keys, function(k, i){
+        k.classList.toggle("is-on", sel === i); k.classList.toggle("is-dim", sel > -1 && sel !== i);
+        k.setAttribute("aria-pressed", String(sel === i));
+      });
+      Array.prototype.forEach.call(circles, function(c, i){ c.classList.toggle("is-dim", sel > -1 && sel !== i); });
+      if (sel > -1) labels.push(d.names ? "lists with " + d.names[sel].toLowerCase() : d.vals[sel]);
+    });
+    var n = Object.keys(st).filter(function(k){ return st[k] && st[k].length; }).length;
+    var box = $("scFShow");
+    if (!n){ box.hidden = true; return; }
+    var shown = $("scRows").querySelectorAll("tr:not([hidden]):not(.state-row)").length;
+    box.hidden = false;
+    box.innerHTML = 'Showing <b>' + esc(labels.length ? labels.join(" · ") : n + " filter" + (n > 1 ? "s" : "")) + '</b> · ' + shown + ' of ' + scLists.length
+      + ' <button class="btn-text" type="button" id="scFClear">Clear</button>';
+  }
+  SC_DONUTS.forEach(function(d){
+    var circles = $(d.donut).querySelectorAll("circle"), keys = $(d.keys).querySelectorAll(".key");
+    Array.prototype.forEach.call(circles, function(c, i){ c.classList.add("sc-slice"); c.addEventListener("click", function(){ scDonutToggle(d, i); }); });
+    Array.prototype.forEach.call(keys, function(k, i){
+      k.setAttribute("role", "button"); k.tabIndex = 0;
+      k.addEventListener("click", function(){ scDonutToggle(d, i); });
+      k.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); scDonutToggle(d, i); } });
+    });
+  });
+  $("scFShow").addEventListener("click", function(e){
+    if (!e.target.closest("#scFClear")) return;
+    filterState.scRows = {}; refreshRows("scRows");
+  });
+  /* the Filters popover and search go through refreshRows too, so the donuts follow them */
+  var scRefreshPrev = refreshRows;
+  refreshRows = function(id){ scRefreshPrev(id); if (id === "scRows") scDonutSync(); };
+
+  var T_NONE = '<span class="t-none">—</span>';
+  function renderScRows(){
+    $("scRows").innerHTML = scLists.map(function(p, ix){
+      var filed = scFiled(p), c = scCount(p), list = filed && p.outcome === "list", req = p.type === "CWS";
+      return TR(ix)
+        + '<td class="c-check"><label class="chk"><input type="checkbox" aria-label="Select ' + esc(p.pws) + '"></label></td>'
+        + '<td class="t-wrap"><a class="t-link" href="#">' + esc(p.pws) + '</a><span class="t-sub">' + esc(p.id) + '</span></td>'
+        + '<td>' + (req ? '<span class="rp-req">Required</span>' : '<span class="rp-req muted">Not required</span><span class="t-sub">' + esc(p.type) + '</span>') + '</td>'
+        + '<td>' + (p.st ? spill(SC_ST[p.st], p.st) : '<span class="t-none">Not expected</span>') + '</td>'
+        + cell(filed ? esc(scOutcome(p)) : null)
+        + cell(filed ? esc(p.date) : null, "num")
+        + cell(filed ? esc(p.by) : null)
+        + cell(filed ? String(p.att) : null, "num")
+        + cell(filed ? String(c.tot) : null, "num")
+        + cell(list ? String(c.req) : null, "num")
+        + cell(list ? (c.pend ? '<span style="color:var(--warn);font-weight:600">' + c.pend + '</span>' : "0") : null, "num")
+        + cell(list ? (c.flags ? '<span style="color:var(--warn);font-weight:600">' + c.flags + '</span>' : "0") : null, "num")
+        + cell(esc(p.assign || "Unassigned")) + cell(esc(p.cty)) + cell(esc(p.terr))
+        + cell(list ? (c.el ? "Yes" : "No") : null) + cell(list ? (c.cc ? "Yes" : "No") : null) + cell(list ? (c.se ? "Yes" : "No") : null)
+        + "</tr>";
+    }).join("");
+    scColVisFor("scRows");
+    refreshRows("scRows");
+  }
+  renderScRows();
+  wireRows("scRows", function(ix){ scFiled(scLists[ix]) ? scOpen(ix) : scNotFiled(ix); });
+  wireSearch("q-sc", "scRows");
+  wireTools("scRows");
+  $("scPeriod").addEventListener("change", function(){ showToast("Period changed", "Showing " + this.value + "."); });
+  $("scExport").addEventListener("click", function(){
+    var n = $("scRows").querySelectorAll("tr:not([hidden]):not(.state-row)").length;
+    runBusy(this, "Exporting…", 900, function(){ showToast("Export started", n + " systems, with the filters you’ve applied."); });
+  });
+
+  function scRegDrawer(){
+    openDrawer({title:"School and child care facility lists", sub:"§141.92(a) · §141.90(i)(1) · §141.2",
+      body: dwSec("Who must submit", '<p class="dw-note">Every community water system. A system that serves none certifies that instead of submitting an empty list. Non-transient and transient non-community systems are not required.</p>')
+        + dwSec("What the list includes", dwFacts([
+            ["Elementary schools", "Sampled, 20% a year"],
+            ["Child care facilities", "Licensed facilities, including family homes · sampled, 20% a year"],
+            ["Secondary schools", "Sampled on request"]]))
+        + dwSec("Excluded from sampling", '<p class="dw-note">A facility doesn’t need sampling only when both are true: it was built, or had a full plumbing replacement, after Jan 1, 2014, and it isn’t served by a lead, galvanized requiring replacement, or lead status unknown service line. §141.92(a)(1)</p>')
+        + dwSec("Waivers", '<p class="dw-note">The utility can ask for a sampling waiver for a facility that was already sampled under an equivalent program. You grant or deny each request during list review. §141.92(h)</p>')
+        + dwSec("Due", dwFacts([["List or certification", "Nov 1, 2027"], ["Sampling begins", "Nov 1, 2027"], ["First annual report", "Jan 30, 2029"]]))});
+  }
+  $("btnRegSc").addEventListener("click", scRegDrawer);
+
+  /* a system with nothing filed has nothing to review yet, so it opens a record, not a page */
+  function scNotFiled(ix){
+    var p = scLists[ix], req = p.type === "CWS";
+    var why = req
+      ? "Every community water system must submit its school and child care facility list, or certify it serves none, by Nov 1, 2027. Nothing has been submitted yet."
+      : SC_SYS[p.type] + " systems aren’t required to submit a list. Only community water systems are.";
+    openDrawer({
+      title:p.pws, badge: p.st ? spill(SC_ST[p.st], p.st) : "", sub:p.id + " · School and child care list",
+      body: dwSec("Submission", dwFacts([
+          ["Required", req ? "Required" : "Not required"],
+          ["Status", p.st ? spill(SC_ST[p.st], p.st) : "Not expected"],
+          ["Due", "Nov 1, 2027"],
+          ["Assigned to", esc(p.assign)]]))
+        + dwSec("Why", '<p class="dw-note">' + esc(why) + '</p>')
+        + dwSec("Water system", dwFacts([["PWSID", esc(p.id)], ["Type", esc(SC_SYS[p.type] || p.type)], ["County", esc(p.cty)], ["Territory", esc(p.terr)], ["Service connections", fmt(p.conns)]])),
+      actions: req ? [{label:"Close", id:"scNfClose", onClick:closeDrawer},
+                      {label:"Send reminder", primary:true, id:"scNfRemind", onClick:function(){
+                        runBusy(this, "Sending…", 900, function(){ closeDrawer(); showToast("Reminder sent", p.pws + " will get an email about the Nov 1, 2027 deadline."); }); }}] : null
+    });
+  }
+
+  /* ---- review page ---- */
+  var scIx = 0, scUi = {};
+  function scOpen(ix){ scIx = ix; scUi = {wvTab:null, wvPage:0, wvOpen:{}, wvKeep:{}}; scBulkReset(); scFacFilterReset(); renderScReview(); showView("sc-review", "submissions"); }
+  function scFacFilterReset(){ filterState.scFacRows = {}; searchState.scFacRows = ""; if ($("q-scfac")) $("q-scfac").value = ""; }
+
+  function scOpenState(p){ return p.st === "Submitted"; }
+  function renderScReview(){
+    var p = scLists[scIx], open = scOpenState(p), c = scCount(p), list = p.outcome === "list";
+    $("scCrumbs").innerHTML = '<button type="button" data-sc-crumb="subs">Submissions</button>' + CHEV
+      + '<button type="button" data-sc-crumb="tab">Schools and Childcare</button>' + CHEV
+      + '<span aria-current="page">' + esc(p.pws) + '</span>';
+    $("scTitle").textContent = p.pws;
+    $("scStatus").innerHTML = spill(SC_ST[p.st], p.st);
+    $("scSub").textContent = (list ? "School and child care facilities list" : "Certification: no schools or child care facilities served")
+      + " · Attempt " + p.att + " · Due Nov 1, 2027";
+
+    /* the primary action sits last; what each one needs is said in the note below, not discovered by clicking */
+    var acts = list ? '<button class="btn-pill" type="button" id="scExpBtn">Export list</button>' : '';
+    if (open){
+      var noun = list ? "list" : "certification";
+      acts += '<button class="btn-danger" type="button" id="scRejectBtn">Reject ' + noun + '</button>'
+            + '<button class="btn-solid" type="button" id="scAcceptBtn"' + (c.pend ? ' disabled title="Decide every waiver request first"' : '') + '>Accept ' + noun + '</button>';
+    }
+    $("scActs").innerHTML = acts;
+    if ($("scExpBtn")) $("scExpBtn").addEventListener("click", function(){ scExport(this, false); });
+    if (open){
+      $("scRejectBtn").addEventListener("click", function(){ scDecide("reject"); });
+      $("scAcceptBtn").addEventListener("click", function(){ if (!this.disabled) scDecide("accept"); });
+    }
+
+    $("scReject").innerHTML = p.st === "Rejected" && p.reject
+      ? '<div class="reject-note">' + ICO_WARN + '<span><b>Rejected ' + esc(longDate(p.reject.on)) + ' by ' + esc(p.reject.by) + ' · comment sent to the utility</b>' + esc(p.reject.text) + '</span></div>' : "";
+
+    /* one banner only: the thing that blocks the decision. Everything else lives in the side column. */
+    $("scGate").innerHTML = open && list && c.pend
+      ? rpGateHtml("warn", ICO_WARN, "<b>" + c.pend + " waiver request" + (c.pend > 1 ? "s need" : " needs") + " a decision before you can accept this list.</b> <span>Grant or deny each one below. You can reject the list without deciding them.</span> <a href=\"#\" class=\"rp-link\" data-sc-go=\"waivers\">Go to waiver requests</a>")
+      : "";
+
+    $("scSide").innerHTML = scSideHtml(p);
+    $("scMain").innerHTML = list ? scSummaryHtml(p) + scWaiversHtml(p) : scCertHtml(p);
+    $("scFacSec").hidden = !list;
+    if (list) renderScFacRows();
+  }
+
+  function scSideHtml(p){
+    var sys = sideCell("Water system", [
+      ["Name", esc(p.pws)],
+      ["PWSID", '<span class="num">' + esc(p.id) + '</span>'],
+      ["County", esc(p.cty)],
+      ["Territory", esc(p.terr)],
+      ["Population", '<span class="num">' + fmt(p.pop) + '</span>']
+    ]);
+    var rows = [
+      ["Status", spill(SC_ST[p.st], p.st)],
+      ["List", esc(scOutcome(p))],
+      ["Attempt", '<span class="num">' + p.att + '</span>'],
+      ["Submitted", esc(longDate(p.date))],
+      ["Submitted by", esc(p.by) + '<span class="dl-muted" style="display:block">' + esc(p.byTitle) + '</span>'],
+      ["Reviewer", p.assign && p.assign !== "Unassigned" ? esc(p.assign) : '<span class="dl-muted">Unassigned</span>']
+    ];
+    if (p.decided) rows.push([p.st === "Voided" ? "Voided" : "Decided", esc(longDate(p.decided.on)) + '<span class="dl-muted" style="display:block">' + esc(p.decided.by) + '</span>']);
+    var note = p.prior ? 'Attempt ' + p.prior.att + ' was rejected ' + esc(longDate(p.prior.on)) + ' by ' + esc(p.prior.by) + ': “' + esc(p.prior.text) + '”'
+             : p.st === "Voided" && p.decided.note ? esc(p.decided.note) : null;
+    var sub = sideCell("Submission", rows, note);
+    var certTxt = p.outcome === "none"
+      ? "I certify that " + p.pws + " does not serve any schools or licensed child care facilities as defined in §141.2."
+      : "I certify that this list includes every school and licensed child care facility " + p.pws + " serves, and that each Sampling Required determination follows §141.92(a)(1).";
+    var cert = '<div class="cell"><h3 class="dl-h">Certification</h3><p class="sc-cert-q">' + esc(certTxt) + '</p>'
+      + '<p class="dl-note">Signed by ' + esc(p.by) + ' · ' + esc(longDate(p.date)) + '</p></div>';
+    var card = function(cell, foot){ return '<section class="domain br-details"><div class="cols">' + cell + '</div>' + (foot || '') + '</section>'; };
+    return card(sys)
+      + card(sub, '<div class="rp-det-foot"><a href="#" class="rp-link" id="scActivity">Show activity</a></div>')
+      + (p.outcome === "list" ? card(cert) : '');
+  }
+
+  function scSummaryHtml(p){
+    var c = scCount(p), fs = scFacs(p);
+    var stat = function(lbl, v, col, sub){
+      return '<div class="cell"><div class="rp-stat">' + (col ? '<i style="background:' + col + '"></i>' : '') + esc(lbl) + '</div>'
+        + '<div class="rp-stat-v">' + fmt(v) + (sub ? '<small>' + sub + '</small>' : '') + '</div></div>';
+    };
+    var pct = function(v){ return c.tot ? v / c.tot * 100 : 0; };
+    var row = function(label, sub, pred){
+      var g = fs.filter(pred), elig = g.filter(scEligibleType);
+      var n = function(v, muted){ return '<td class="n' + (muted ? ' muted' : '') + '">' + v + '</td>'; };
+      var isSec = g.length && !elig.length;
+      return '<tr><td>' + esc(label) + (sub ? '<span class="t-sub">' + esc(sub) + '</span>' : '') + '</td>' + n(g.length)
+        + (isSec ? n("On request", true) + n("—", true) + n("—", true)
+                 : n(elig.filter(function(f){ return f.req === "Yes"; }).length)
+                   + n(elig.filter(scExcluded).length)
+                   + n(elig.filter(function(f){ return f.wv; }).length))
+        + n(g.filter(function(f){ return f.sampled; }).length) + '</tr>';
+    };
+    var recon = c.flags
+      ? '<div class="rp-recon warn">' + ICO_WARN + '<span><b>' + c.flags + ' facilit' + (c.flags > 1 ? 'ies are' : 'y is') + ' marked Sampling Required: No without meeting both §141.92(a)(1) conditions.</b> Advisory, doesn’t block a decision. <a href="#" class="rp-link" data-sc-go="flags">Show flagged</a></span></div>'
+      : '<div class="rp-recon ok">' + ICO_OK + '<span>Every Sampling Required: No matches the §141.92(a)(1) conditions.</span></div>';
+    return '<h2 class="sec-head">Facility Summary</h2>'
+      + '<section class="domain sc-sum">'
+      + '<div class="domain-head"><h2>Facilities</h2><span class="pill neutral" style="margin-left:auto">Inventory as of ' + esc(longDate(p.invOn)) + '</span></div>'
+      + '<div class="cols cols-4">'
+      + stat("Elementary schools", c.el, C().dvBlue) + stat("Child care facilities", c.cc, C().dvNavy)
+      + stat("Secondary schools", c.se, C().text3) + stat("Total", c.tot, null, "facilities") + '</div>'
+      + '<div class="rp-bar" role="img" aria-label="Facilities by type">'
+      + '<i style="width:' + pct(c.el) + '%;background:' + C().dvBlue + '"></i>'
+      + '<i style="width:' + pct(c.cc) + '%;background:' + C().dvNavy + '"></i>'
+      + '<i style="width:' + pct(c.se) + '%;background:' + C().text3 + '"></i></div>'
+      + '<div class="sc-mini-wrap"><table class="sc-mini"><thead><tr><th>Facility type</th><th class="n">Listed</th><th class="n">Sampling req.</th><th class="n">Excluded</th><th class="n">Waivers</th><th class="n">Sampled</th></tr></thead><tbody>'
+      + row("Elementary schools", null, function(f){ return f.type === "Elementary school"; })
+      + row("Child care facilities", null, function(f){ return f.type === "Child care facility"; })
+      + row("Secondary schools", null, function(f){ return f.type === "Secondary school"; })
+      + '</tbody></table></div>'
+      + recon + '</section>';
+  }
+
+  function scWaiversHtml(p){
+    var fs = scFacs(p), open = scOpenState(p), items = [];
+    fs.forEach(function(f, i){ if (f.wv) items.push(i); });
+    var pend = items.filter(function(i){ return fs[i].wv.st === "Requested"; }).length;
+    var head = '<h2 class="sec-head" id="sc-waivers" style="scroll-margin-top:22px">Waiver Requests<small>' + (items.length ? items.length + ' requested' : 'None') + '</small></h2>';
+    if (!items.length){
+      return head + '<section class="domain"><p class="sc-empty">No waivers requested. Every elementary school and child care facility marked Sampling Required will be sampled in its planned year.</p></section>';
+    }
+    /* undecided first, so the work is at the top */
+    /* order stays as submitted, so a decision never moves a request */
+    /* five cards a page; Grant all covers every undecided request, not just this page */
+    var PER = 5, pages = Math.max(1, Math.ceil(items.length / PER));
+    var pg = Math.min(scUi.wvPage || 0, pages - 1);
+    var pageItems = items.slice(pg * PER, (pg + 1) * PER);
+    /* Grant all sits on the section heading's line, outside the card */
+    if (open && pend > 1){
+      head = '<div class="sc-wvhead">' + head.replace('style="scroll-margin-top:22px"', 'style="scroll-margin-top:22px;margin:0"')
+        + '<button class="btn-solid btn-sm" type="button" data-sc-wvall="Granted">Grant all ' + pend + '</button></div>';
+    }
+    var bar = '';
+    var pager = pages > 1
+      ? '<div class="sc-wvpg"><span>' + (pg * PER + 1) + '\u2013' + (pg * PER + pageItems.length) + ' of ' + items.length + '</span>'
+        + '<div class="pager"><button type="button" data-sc-wvpg="-1"' + (pg === 0 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.6 3.4 5 8l4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</button>'
+        + '<span class="pg-n">Page ' + (pg + 1) + ' of ' + pages + '</span>'
+        + '<button type="button" data-sc-wvpg="1"' + (pg >= pages - 1 ? ' disabled' : '') + '>Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.4 3.4 11 8l-4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>'
+      : '';
+    return head + '<section class="domain sc-wvlist">' + bar + '<div class="sc-wvcards">' + pageItems.map(function(i){
+      var f = fs[i], w = f.wv, req = w.st === "Requested";
+      var acts = "";
+      if (open && req){
+        acts = '<button class="btn-ghost-danger btn-sm" type="button" data-sc-wv="Denied" data-i="' + i + '">Deny</button>'
+             + '<button class="btn-solid btn-sm" type="button" data-sc-wv="Granted" data-i="' + i + '">Grant waiver</button>';
+      } else if (open){
+        acts = '<button class="btn-text" type="button" data-sc-wv="Requested" data-i="' + i + '">Change decision</button>';
+      }
+      return '<div class="sc-wv is-' + w.st.toLowerCase() + '" id="sc-wv-' + i + '">'
+        + '<div class="sc-wv-h"><div class="sc-wv-t">'
+        + '<div class="sc-wv-nm"><b><a href="#" class="t-link" data-sc-fac="' + i + '">' + esc(f.name) + '</a></b>' + spill(SC_WV[w.st], w.st) + '</div>'
+        + '<div class="sc-wv-meta">' + esc(f.type) + ' · ' + esc(f.sub) + ' · ' + esc(f.addr) + '</div></div>'
+        + (acts ? '<div class="sc-wv-acts">' + acts + '</div>' : '') + '</div>'
+        + '<div class="sc-wv-g">'
+        + '<div><div class="sc-k">Basis</div><div class="sc-v">' + esc(w.basis) + '</div></div>'
+        + '<div><div class="sc-k">Prior sampling</div><div class="sc-v">' + esc(longDate(w.on)) + '<small>' + w.n + ' samples collected</small></div></div>'
+        + '<div><div class="sc-k">Remediation</div><div class="sc-v">' + esc(w.remed) + '</div></div>'
+        + '</div>'
+        + (w.cmt ? '<div class="sc-wv-c"><b>Utility comment</b> · ' + esc(w.cmt) + '</div>' : '')
+        + (w.decided ? '<div class="sc-wv-d">' + esc(w.st) + ' ' + esc(longDate(w.decided.on)) + ' by ' + esc(w.decided.by) + (open ? ' · sent to the utility with your list decision' : '') + '</div>'
+                     : (req && f.plan ? '<div class="sc-wv-d">If denied, the utility’s planned sampling year is ' + f.plan + '.</div>' : ''))
+        + '</div>';
+    }).join("") + '</div>' + pager + '</section>';
+  }
+
+  /* At scale the cards become rows: tabs split the work, one line per request,
+     details open in place, and the whole "to decide" set can be decided at once. */
+  var SC_CHEV = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var SC_WV_PER = 8;
+  function scWvCompact(p, items){
+    var fs = scFacs(p), open = scOpenState(p);
+    var by = function(st){ return items.filter(function(i){ return fs[i].wv.st === st; }); };
+    var todo = by("Requested");
+    var tabs = [["todo", "To decide", todo.length], ["Granted", "Granted", by("Granted").length], ["Denied", "Denied", by("Denied").length], ["all", "All", items.length]];
+    var tab = scUi.wvTab || (todo.length ? "todo" : "all");
+    var list = tab === "all" ? items
+             : tab === "todo" ? items.filter(function(i){ return fs[i].wv.st === "Requested" || scUi.wvKeep[i]; })
+             : by(tab);
+    var pages = Math.max(1, Math.ceil(list.length / SC_WV_PER));
+    var pg = Math.min(scUi.wvPage || 0, pages - 1);
+    var shown = list.slice(pg * SC_WV_PER, (pg + 1) * SC_WV_PER);
+    var bar = '<div class="sc-wvbar"><div class="seg" role="group" aria-label="Show waiver requests">' + tabs.map(function(t){
+        return '<button type="button" data-sc-wvtab="' + t[0] + '" aria-pressed="' + (tab === t[0]) + '">' + t[1] + ' <span class="num">' + t[2] + '</span></button>';
+      }).join("") + '</div>'
+      + (open && tab === "todo" && todo.length > 1 ? '<div class="sc-wvbar-acts"><button class="btn-ghost-danger btn-sm" type="button" data-sc-wvall="Denied">Deny all ' + todo.length + '</button>'
+          + '<button class="btn-solid btn-sm" type="button" data-sc-wvall="Granted">Grant all ' + todo.length + '</button></div>' : '') + '</div>';
+    var hd = '<div class="sc-wvr sc-wvr-h"><span></span><span>Facility</span><span>Basis</span><span>Prior sampling</span><span class="r">Decision</span></div>';
+    var rows = shown.map(function(i){
+      var f = fs[i], w = f.wv, req = w.st === "Requested", x = !!scUi.wvOpen[i];
+      var acts = open && req
+        ? '<button class="btn-ghost-danger btn-sm" type="button" data-sc-wv="Denied" data-i="' + i + '">Deny</button><button class="btn-solid btn-sm" type="button" data-sc-wv="Granted" data-i="' + i + '">Grant</button>'
+        : spill(SC_WV[w.st], w.st) + (open ? '<button class="btn-text" type="button" data-sc-wv="Requested" data-i="' + i + '">Change</button>' : '');
+      return '<div class="sc-wvi is-' + w.st.toLowerCase() + (x ? ' open' : '') + '" id="sc-wv-' + i + '">'
+        + '<div class="sc-wvr"><button class="sc-wvr-tog" type="button" data-sc-wvopen="' + i + '" aria-expanded="' + x + '" aria-label="Details for ' + esc(f.name) + '">' + SC_CHEV + '</button>'
+        + '<span class="nm"><a href="#" class="t-link" data-sc-fac="' + i + '">' + esc(f.name) + '</a><small>' + esc(f.type) + ' · ' + esc(f.addr) + '</small></span>'
+        + '<span>' + esc(SC_BASIS_SHORT[w.basis] || w.basis) + '</span>'
+        + '<span class="num">' + esc(w.on) + '<small>' + w.n + ' samples</small></span>'
+        + '<span class="acts">' + acts + '</span></div>'
+        + (x ? '<div class="sc-wvx"><div class="sc-wv-g">'
+            + '<div><div class="sc-k">Basis</div><div class="sc-v">' + esc(w.basis) + '</div></div>'
+            + '<div><div class="sc-k">Remediation</div><div class="sc-v">' + esc(w.remed) + '</div></div>'
+            + '<div><div class="sc-k">If denied</div><div class="sc-v">' + (f.plan ? 'Sampled in ' + f.plan : '—') + '<small>utility’s planned year</small></div></div></div>'
+            + (w.cmt ? '<div class="sc-wv-c"><b>Utility comment</b> · ' + esc(w.cmt) + '</div>' : '')
+            + (w.decided ? '<div class="sc-wv-d">' + esc(w.st) + ' ' + esc(longDate(w.decided.on)) + ' by ' + esc(w.decided.by) + '</div>' : '')
+            + '</div>' : '')
+        + '</div>';
+    }).join("");
+    var more = pages > 1
+      ? '<div class="sc-wvpg"><span>' + (pg * SC_WV_PER + 1) + '\u2013' + (pg * SC_WV_PER + shown.length) + ' of ' + list.length + '</span>'
+        + '<div class="pager"><button type="button" data-sc-wvpg="-1"' + (pg === 0 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.6 3.4 5 8l4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</button>'
+        + '<span class="pg-n">Page ' + (pg + 1) + ' of ' + pages + '</span>'
+        + '<button type="button" data-sc-wvpg="1"' + (pg >= pages - 1 ? ' disabled' : '') + '>Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.4 3.4 11 8l-4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>'
+      : '';
+    return '<section class="domain sc-wvlist">' + bar
+      + (list.length ? hd + rows + more : '<p class="sc-empty">' + (tab === "todo" ? "Every waiver request is decided." : "No " + tab.toLowerCase() + " waivers.") + '</p>')
+      + '</section>';
+  }
+
+  function scCertHtml(p){
+    return '<h2 class="sec-head">Certification</h2>'
+      + '<section class="domain"><div class="sc-cert"><span class="sc-cert-ico">' + ICO_SCHOOL + '</span><div style="min-width:0">'
+      + '<h3>Certified: serves no schools or child care facilities</h3>'
+      + '<p>' + esc(p.pws) + ' submitted a certification instead of a list. If it’s accepted, there’s nothing to sample for this period.</p>'
+      + '<div class="sc-quote">I certify that ' + esc(p.pws) + ' does not serve any schools or licensed child care facilities as defined in §141.2.</div>'
+      + '<div class="sc-sig">Signed by ' + esc(p.by) + ', ' + esc(p.byTitle) + ' · ' + esc(longDate(p.date)) + '</div>'
+      + '</div></div>'
+      + '<div class="sc-check"><div class="sc-k">Before you decide</div><ul>'
+      + '<li>Check the Georgia DOE school directory for ' + esc(p.cty) + ' County addresses this system serves.</li>'
+      + '<li>Check the DECAL licensed provider listing, including family child care homes.</li>'
+      + '<li>' + fmt(p.conns) + ' service connections · population ' + fmt(p.pop) + '.</li>'
+      + '</ul></div></section>';
+  }
+
+  /* ---- facility table ---- */
+  function scCatCell(f){ return '<span style="white-space:nowrap">' + esc(f.cat) + '</span>'; }
+  function renderScFacRows(){
+    var p = scLists[scIx], fs = scFacs(p);
+    $("scFacCount").textContent = fs.length + " listed";
+    $("scFacNote").innerHTML = rpGateHtml("", ICO_INFO, '<b>Service line categories are from the inventory as of ' + esc(longDate(p.invOn)) + '.</b> <span>Everything except Waiver Request Status is shown as the utility submitted it.</span>');
+    $("scFacRows").innerHTML = fs.map(function(f, ix){
+      var plan = scPlan(f), w = f.wv;
+      var reqCell = f.req === "Yes" ? "Yes" : f.req === "No" ? '<span class="sc-req-no">No</span>' : '<span class="sc-req-no">On request</span>';
+      return TR(ix)
+        + '<td class="c-check"><label class="chk"><input type="checkbox" aria-label="Select ' + esc(f.name) + '"></label></td>'
+        + '<td class="t-wrap"><a class="t-link" href="#">' + esc(f.name) + '</a><span class="t-sub">' + esc(f.sub) + '</span></td>'
+        + cell(esc(f.type)) + cell(esc(f.addr))
+        + '<td>' + reqCell + '</td>'
+        + cell(scFlag(f) ? '<span class="sc-flag" title="' + esc(scFlagWhy(f).join("; ")) + '">' + ICO_WARN + ' Check</span>' : null)
+        + cell(scCatCell(f))
+        + cell(w ? spill(SC_WV[w.st], w.st) : null)
+        + cell(plan === "waived" ? '<span class="sc-waived">Waived</span>' : plan ? String(plan) : null, "num")
+        + cell(f.sampled ? esc(f.sampled) : null, "num")
+        + cell(f.ns ? String(f.ns) : null, "num")
+        + cell(f.sampled ? "Yes" : "No")
+        + cell(esc(f.id)) + cell(String(f.built), "num") + cell(f.replumb ? String(f.replumb) : null, "num")
+        + cell(esc(f.conn)) + cell(esc(f.sl))
+        + cell(w ? esc(w.basis) : null) + cell(w ? esc(w.remed) : null)
+        + cell(w ? esc(w.on) : null, "num") + cell(w ? String(w.n) : null, "num") + cell(w && w.cmt ? esc(w.cmt) : null)
+        + "</tr>";
+    }).join("");
+    scColVis();
+    var foot = $("scFacFoot");
+    foot.setAttribute("data-total", String(fs.length)); foot.setAttribute("data-page", "1"); syncPager(foot);
+    refreshRows("scFacRows");
+    scBulkSync();
+  }
+  /* columns hidden in the Columns tool stay hidden when the rows re-render */
+  function scColVis(){ scColVisFor("scFacRows"); }
+  function scColVisFor(id){
+    var ths = $(id).closest("table").querySelectorAll("thead th");
+    Array.prototype.forEach.call($(id).querySelectorAll("tr:not(.state-row)"), function(tr){
+      Array.prototype.forEach.call(tr.cells, function(td, i){ td.hidden = !!(ths[i] && ths[i].hidden); });
+    });
+  }
+  wireRows("scFacRows", function(ix){ scFacDrawer(ix); });
+  wireSearch("q-scfac", "scFacRows");
+  wireTools("scFacRows");
+  $("scFacExport").addEventListener("click", function(){ scExport(this, true); });
+
+  function scExport(btn, filtered){
+    var p = scLists[scIx];
+    var n = filtered ? $("scFacRows").querySelectorAll("tr:not([hidden]):not(.state-row)").length : scFacs(p).length;
+    var name = p.pws.replace(/[^A-Za-z0-9]+/g, "-") + "-facilities-attempt-" + p.att + ".csv";
+    runBusy(btn, "Exporting…", 900, function(){ showToast("Export started", name + " · " + n + " facilit" + (n === 1 ? "y" : "ies") + (filtered ? ", with your filters" : "")); });
+  }
+
+  /* a facility record is read-only and sits inside the list, so it opens beside the table */
+  function scFacDrawer(ix){
+    var p = scLists[scIx], f = scFacs(p)[ix], w = f.wv, open = scOpenState(p), plan = scPlan(f);
+    var elig;
+    if (!scEligibleType(f)) elig = '<div class="sc-dw-flag ok">' + ICO_INFO + '<p><b>Secondary school.</b> <span>Sampled when the school asks, at most once every five years. No sampling year or waiver applies.</span></p></div>';
+    else if (scFlag(f)) elig = '<div class="sc-dw-flag">' + ICO_WARN + '<p><b>Marked Sampling Required: No, but doesn’t meet both conditions.</b> <span>The exclusion needs new plumbing after Jan 1, 2014 and a non-lead service line, but ' + esc(scFlagWhy(f).join(", and ")) + '. Advisory only.</span></p></div>';
+    else if (f.req === "No") elig = '<div class="sc-dw-flag ok">' + ICO_OK + '<p><b>Excluded from sampling.</b> <span>Built or re-plumbed after Jan 1, 2014 and served by a non-lead line. §141.92(a)(1)</span></p></div>';
+    else elig = '<div class="sc-dw-flag ok">' + ICO_OK + '<p><b>Sampling required.</b> <span>' + (scNewPlumb(f) ? "Its service line is " + esc(f.cat.toLowerCase()) + ", so it isn’t excluded." : "Its plumbing predates Jan 1, 2014, so it isn’t excluded.") + '</span></p></div>';
+    var actions = null;
+    if (open && w && w.st === "Requested"){
+      actions = [{label:"Deny waiver", danger:true, id:"scFdDeny", onClick:function(){ scSetWaiver([ix], "Denied"); scFacDrawer(ix); }},
+                 {label:"Grant waiver", primary:true, id:"scFdGrant", onClick:function(){ scSetWaiver([ix], "Granted"); scFacDrawer(ix); }}];
+    }
+    openDrawer({
+      wide:true, title:f.name, badge: w ? spill(SC_WV[w.st], "Waiver " + w.st.toLowerCase()) : "", sub:f.type + " · " + f.addr + " · " + p.pws,
+      body: dwSec("", elig)
+        + dwSec("Facility", dwFacts([["Facility type", esc(f.type)], ["Details", esc(f.sub)], ["Facility ID", '<span class="num">' + esc(f.id) + '</span>'], ["Address", esc(f.addr)]]))
+        + dwSec("Eligibility", dwFacts([
+            ["Sampling required", esc(f.req)],
+            ["Year built", '<span class="num">' + f.built + '</span>'],
+            ["Full plumbing replacement", f.replumb ? '<span class="num">' + f.replumb + '</span>' : "None reported"],
+            ["Service line category", esc(f.cat)]]))
+        + dwSec("Service connection", dwFacts([["Service connection", '<span class="num">' + esc(f.conn) + '</span>'], ["Service line ID", '<span class="num">' + esc(f.sl) + '</span>'], ["Category as of", esc(longDate(p.invOn))]])
+          + '<p class="dw-note" style="margin-top:10px">From the utility’s inventory when the list was submitted. Later inventory changes don’t update this list.</p>')
+        + (scEligibleType(f) ? dwSec("Sampling waiver", w ? dwFacts([
+            ["Waiver request status", spill(SC_WV[w.st], w.st)],
+            ["Basis", esc(w.basis)],
+            ["Prior sampling date", esc(longDate(w.on))],
+            ["Samples collected", String(w.n)],
+            ["Remediation action", esc(w.remed)],
+            ["Utility comment", w.cmt ? esc(w.cmt) : null],
+            ["Decided", w.decided ? esc(longDate(w.decided.on)) + " · " + esc(w.decided.by) : null]]) : '<p class="dw-note">No waiver requested.</p>') : "")
+        + dwSec("Sampling", dwFacts([
+            ["Planned sampling year", plan === "waived" ? "Waived" : plan ? String(plan) : null],
+            ["Sampled date", f.sampled ? esc(longDate(f.sampled)) : null],
+            ["Samples collected", f.ns ? String(f.ns) : null],
+            ["Sampling completed?", f.sampled ? "Yes" : "No"]])
+          + '<p class="dw-note" style="margin-top:10px">Read only. Planned year is shown as reported; the sampling schedule is reviewed in the sampling plan.</p>'),
+      actions: actions
+    });
+  }
+
+  /* ---- waiver decisions: the one facility field the state edits ---- */
+  function scLog(p, what, who){ (p.log = p.log || []).push([SC_TODAY, what, who]); }
+  function scSetWaiver(idxs, st){
+    var p = scLists[scIx], fs = scFacs(p), n = 0;
+    idxs.forEach(function(i){
+      var f = fs[i]; if (!f || !f.wv || f.wv.st === st) return;
+      f.wv.st = st; n++;
+      if (scUi.wvKeep) scUi.wvKeep[i] = true;
+      if (st === "Requested"){ delete f.wv.decided; scLog(p, "Waiver decision changed back to Requested: " + f.name, SC_ME); }
+      else { f.wv.decided = {on:SC_TODAY, by:SC_ME}; scLog(p, "Waiver " + st.toLowerCase() + ": " + f.name, SC_ME); }
+    });
+    renderScReview(); renderScRows();
+    if (n){
+      var verb = st === "Requested" ? "Decision cleared" : "Waiver" + (n > 1 ? "s " : " ") + st.toLowerCase();
+      var left = scCount(p).pend;
+      var one = n === 1 ? fs[idxs.filter(function(i){ return fs[i] && fs[i].wv; })[0]] : null;
+      showToast(verb, n > 1 ? n + " facilities." + (left ? "" : " You can accept the list.") : (one ? one.name : "") + (st === "Requested" ? " needs a decision again." : left ? "" : ". You can accept the list."));
+    }
+    return n;
+  }
+
+  document.getElementById("view-sc-review").addEventListener("click", function(e){
+    var p = scLists[scIx];
+    var cr = e.target.closest("[data-sc-crumb]");
+    if (cr){
+      if (cr.getAttribute("data-sc-crumb") === "subs") showView("submissions");
+      else { showView("submissions"); selectSubTab("stab-sc"); }
+      return;
+    }
+    var go = e.target.closest("[data-sc-go]");
+    if (go){
+      e.preventDefault();
+      var g = go.getAttribute("data-sc-go");
+      if (g === "waivers"){ var el = $("sc-waivers"); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); }
+      if (g === "flags"){
+        filterState.scFacRows = {"Flag": ["Check"]};
+        refreshRows("scFacRows");
+        $("scFacSec").scrollIntoView({behavior:"smooth", block:"start"});
+      }
+      return;
+    }
+    var fl = e.target.closest("[data-sc-fac]");
+    if (fl){ e.preventDefault(); scFacDrawer(Number(fl.getAttribute("data-sc-fac"))); return; }
+    var wt = e.target.closest("[data-sc-wvtab]");
+    if (wt){ scUi.wvTab = wt.getAttribute("data-sc-wvtab"); scUi.wvPage = 0; scUi.wvKeep = {}; renderScReview(); return; }
+    var wo = e.target.closest("[data-sc-wvopen]");
+    if (wo){ var oi = wo.getAttribute("data-sc-wvopen"); scUi.wvOpen[oi] = !scUi.wvOpen[oi]; renderScReview(); return; }
+    var wp = e.target.closest("[data-sc-wvpg]");
+    if (wp){
+      if (wp.disabled) return;
+      scUi.wvPage = (scUi.wvPage || 0) + Number(wp.getAttribute("data-sc-wvpg")); renderScReview();
+      var wl = document.querySelector(".sc-wvlist"); if (wl && wl.getBoundingClientRect().top < 0) wl.scrollIntoView({block:"start"});
+      return;
+    }
+    var wa = e.target.closest("[data-sc-wvall]");
+    if (wa){
+      var allFs = scFacs(p), todoIx = [];
+      allFs.forEach(function(f, i){ if (f.wv && f.wv.st === "Requested") todoIx.push(i); });
+      scBulkConfirm(wa.getAttribute("data-sc-wvall"), todoIx, 0);
+      return;
+    }
+    var wv = e.target.closest("[data-sc-wv]");
+    if (wv){ scSetWaiver([Number(wv.getAttribute("data-i"))], wv.getAttribute("data-sc-wv")); return; }
+    if (e.target.closest("#scActivity")){ e.preventDefault(); scActivity(); return; }
+    var vb = e.target.closest("[data-sc-base]");
+    if (vb){ e.preventDefault(); rpGoBase(Number(vb.getAttribute("data-sc-base"))); return; }
+  });
+
+  function scActivity(){
+    var p = scLists[scIx];
+    openDrawer({
+      title:"Activity", sub:p.pws + " · " + p.id,
+      body: dwSec("Activity", histRows((p.log || []).slice().reverse().map(function(h){ return [longDate(h[0]), h[1], h[2]]; })))
+        + '<p class="dw-note">Every waiver decision, including one changed back, stays in this log.</p>'
+    });
+  }
+
+  /* ---- list decision ---- */
+  var scPending = null;
+  function scModalOpen(){
+    $("scScrim").hidden = false;
+    requestAnimationFrame(function(){ $("scScrim").classList.add("in"); });
+  }
+  function scModalClose(){
+    $("scScrim").classList.remove("in");
+    window.setTimeout(function(){ $("scScrim").hidden = true; }, 250);
+    scPending = null;
+  }
+  function scDecide(kind){
+    var p = scLists[scIx], c = scCount(p), list = p.outcome === "list";
+    scPending = {kind:kind};
+    if (kind === "reject"){
+      $("scMIco").className = "cf-ico";
+      $("scMIco").innerHTML = '<svg width="19" height="19" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 4.6v4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="11.4" r="1" fill="currentColor"/></svg>';
+      $("scMTitle").textContent = "Reject " + p.pws + "’s " + (list ? "list" : "certification") + "?";
+      $("scMLead").textContent = "The utility will see the Rejected status and your comment, and can resubmit in this same period." + (list && c.wv ? " Waiver decisions you’ve made are kept for the next attempt." : "");
+      $("scMBody").innerHTML = '<div class="sc-m" id="scMField"><label class="sc-m-lbl" for="scMTa">Why is it rejected?</label>'
+        + '<textarea class="sc-m-ta" id="scMTa" placeholder="Say what is missing or wrong, and what the utility needs to change."></textarea>'
+        + '<div class="sc-m-err">' + ICO_WARN + ' Add a comment. The utility needs to know what to fix.</div>'
+        + '<div class="sc-m-hint">Required. Sent to the utility with the decision.</div></div>';
+      $("scMGo").className = "btn-danger";
+      $("scMGo").textContent = "Reject and send comment";
+      scModalOpen();
+      $("scMTa").addEventListener("input", function(){ if (this.value.trim()) $("scMField").classList.remove("has-err"); });
+      window.setTimeout(function(){ $("scMTa").focus(); }, 60);
+    } else {
+      $("scMIco").className = "cf-ico ok";
+      $("scMIco").innerHTML = ICO_OK;
+      $("scMTitle").textContent = "Accept " + p.pws + "’s " + (list ? "list" : "certification") + "?";
+      $("scMLead").textContent = list
+        ? "The utility will see the list as Accepted, with your waiver decisions. The review locks, and the list seeds the sampling plan."
+        : "The utility will see the certification as Accepted. The review locks, and there’s nothing to sample this period.";
+      var granted = scFacs(p).filter(function(f){ return f.wv && f.wv.st === "Granted"; }).length;
+      var denied = scFacs(p).filter(function(f){ return f.wv && f.wv.st === "Denied"; }).length;
+      $("scMBody").innerHTML = list
+        ? '<dl class="dw-facts"><dt>Facilities</dt><dd>' + c.tot + ' listed · ' + c.req + ' need sampling</dd>'
+          + '<dt>Waivers</dt><dd>' + (c.wv ? granted + ' granted, ' + denied + ' denied' : 'None requested') + '</dd>'
+          + '<dt>Flags</dt><dd>' + (c.flags ? '<span style="color:var(--warn);font-weight:600">' + c.flags + ' advisory</span>' : 'None') + '</dd></dl>'
+        : '<dl class="dw-facts"><dt>Certification</dt><dd>Serves no schools or child care facilities</dd><dt>Signed by</dt><dd>' + esc(p.by) + ' · ' + esc(longDate(p.date)) + '</dd></dl>';
+      $("scMGo").className = "btn-solid";
+      $("scMGo").textContent = list ? "Accept list" : "Accept certification";
+      scModalOpen();
+      $("scMCancel").focus();
+    }
+  }
+  $("scMCancel").addEventListener("click", scModalClose);
+  $("scScrim").addEventListener("click", function(e){ if (e.target === $("scScrim")) scModalClose(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !$("scScrim").hidden) scModalClose(); });
+  $("scMGo").addEventListener("click", function(){
+    if (!scPending) return;
+    var p = scLists[scIx], kind = scPending.kind, list = p.outcome === "list";
+    if (kind === "bulk"){
+      var b = scPending;
+      runBusy(this, "Saving…", 700, function(){ scModalClose(); scSetWaiver(b.idx, b.st); scBulkReset(); });
+      return;
+    }
+    if (kind === "reject"){
+      var txt = $("scMTa").value.trim();
+      if (!txt){ $("scMField").classList.add("has-err"); $("scMTa").focus(); return; }
+    }
+    runBusy(this, kind === "reject" ? "Rejecting…" : "Accepting…", 1000, function(){
+      p.decided = {on:SC_TODAY, by:SC_ME};
+      if (kind === "reject"){
+        p.st = "Rejected"; p.reject = {on:SC_TODAY, by:SC_ME, text:txt};
+        scLog(p, (list ? "List" : "Certification") + " rejected", SC_ME + " · comment sent to the utility");
+        showToast((list ? "List" : "Certification") + " rejected", p.pws + " can see your comment and resubmit.");
+      } else {
+        p.st = "Accepted";
+        scLog(p, (list ? "List" : "Certification") + " accepted", SC_ME + " · review locked");
+        showToast((list ? "List" : "Certification") + " accepted", list ? "Waiver decisions were sent to " + p.pws + "." : p.pws + " has nothing to sample this period.");
+      }
+      scModalClose(); scBulkReset(); renderScReview(); renderScRows();
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+
+  /* ---- bulk selection: waivers on the facility table, assignment on the submissions table ---- */
+  var scBulkOn = null;
+  function scBoxes(id){ return Array.prototype.slice.call($(id).querySelectorAll('tr:not([hidden]) input[type="checkbox"]')); }
+  function scSelected(id){
+    return Array.prototype.slice.call($(id).querySelectorAll("tr")).filter(function(tr){
+      var b = tr.querySelector('input[type="checkbox"]'); return b && b.checked;
+    }).map(function(tr){ return Number(tr.getAttribute("data-i")); });
+  }
+  function scBulkShow(on){
+    var bar = $("scBulk");
+    if (on){ if (bar.hidden){ bar.hidden = false; requestAnimationFrame(function(){ bar.classList.add("in"); }); } }
+    else if (!bar.hidden){ bar.classList.remove("in"); window.setTimeout(function(){ if (!bar.classList.contains("in")) bar.hidden = true; }, 240); }
+  }
+  function scBulkSync(id){
+    id = id || scBulkOn;
+    ["scRows", "scFacRows"].forEach(function(t){
+      var all = $(t).closest("table").querySelector('thead input[type="checkbox"]');
+      var bx = scBoxes(t), n = bx.filter(function(b){ return b.checked; }).length;
+      if (all){ all.checked = n > 0 && n === bx.length; all.indeterminate = n > 0 && n < bx.length; }
+    });
+    if (!id){ scBulkShow(false); return; }
+    var sel = scSelected(id);
+    if (!sel.length){ scBulkOn = null; scBulkShow(false); return; }
+    scBulkOn = id;
+    $("scBulkN").textContent = sel.length;
+    /* export sits with Clear as a secondary action; the decisions keep the button treatment */
+    var acts = '<button class="clear" type="button" data-sc-bulk="clear">Clear selections</button>'
+             + '<button class="clear" type="button" data-sc-bulk="export">Export ' + sel.length + '</button>';
+    if (id === "scFacRows"){
+      var p = scLists[scIx], fs = scFacs(p);
+      var pend = sel.filter(function(i){ return fs[i].wv && fs[i].wv.st === "Requested"; }).length;
+      $("scBulkT").textContent = sel.length + " facilit" + (sel.length > 1 ? "ies" : "y") + " selected";
+      $("scBulkS").textContent = !scOpenState(p) ? "This list is " + p.st.toLowerCase() + ", so waivers can’t be changed."
+        : pend ? pend + " waiver" + (pend > 1 ? "s" : "") + " to decide" + (pend < sel.length ? " · " + (sel.length - pend) + " skipped" : "")
+        : "No waiver requests to decide";
+      if (scOpenState(p) && pend){
+        acts += '<button class="bulk-act" type="button" data-sc-bulk="Denied">Deny ' + pend + '</button>'
+              + '<button class="bulk-act" type="button" data-sc-bulk="Granted">Grant ' + pend + '</button>';
+      }
+    } else {
+      $("scBulkT").textContent = sel.length + " system" + (sel.length > 1 ? "s" : "") + " selected";
+      $("scBulkS").textContent = "Assign them to yourself, or export just these rows";
+      acts += '<button class="bulk-act" type="button" data-sc-bulk="assign">Assign to me</button>';
+    }
+    $("scBulkActs").innerHTML = acts;
+    scBulkShow(true);
+  }
+  function scBulkReset(){
+    ["scRows", "scFacRows"].forEach(function(t){ if ($(t)) Array.prototype.forEach.call($(t).querySelectorAll('input[type="checkbox"]'), function(b){ b.checked = false; }); });
+    scBulkOn = null; scBulkSync(null);
+  }
+  ["scRows", "scFacRows"].forEach(function(t){
+    $(t).addEventListener("change", function(e){ if (e.target.matches('input[type="checkbox"]')) scBulkSync(t); });
+    var all = $(t).closest("table").querySelector('thead input[type="checkbox"]');
+    all.addEventListener("change", function(){
+      ["scRows", "scFacRows"].forEach(function(o){ if (o !== t) Array.prototype.forEach.call($(o).querySelectorAll('input[type="checkbox"]'), function(b){ b.checked = false; }); });
+      scBoxes(t).forEach(function(b){ b.checked = all.checked; });
+      scBulkSync(t);
+    });
+  });
+  $("scBulkActs").addEventListener("click", function(e){
+    var b = e.target.closest("[data-sc-bulk]"); if (!b) return;
+    var a = b.getAttribute("data-sc-bulk"), id = scBulkOn, sel = scSelected(id);
+    if (a === "clear"){ scBulkReset(); return; }
+    if (a === "assign"){
+      sel.forEach(function(i){ scLists[i].assign = SC_ME; });
+      renderScRows(); scBulkReset();
+      showToast("Assigned to you", sel.length + " system" + (sel.length > 1 ? "s" : "") + " now list " + SC_ME + " as reviewer.");
+      return;
+    }
+    if (a === "export"){
+      var noun = id === "scFacRows" ? (sel.length > 1 ? "facilities" : "facility") : (sel.length > 1 ? "systems" : "system");
+      runBusy(b, "Exporting…", 800, function(){ showToast("Export started", sel.length + " selected " + noun + " · CSV"); });
+      return;
+    }
+    /* bulk waiver decision: say exactly what will change before it changes */
+    var p = scLists[scIx], fs = scFacs(p);
+    var hit = sel.filter(function(i){ return fs[i].wv && fs[i].wv.st === "Requested"; });
+    scBulkConfirm(a, hit, sel.length - hit.length);
+  });
+  function scBulkConfirm(a, hit, skip){
+    var p = scLists[scIx], fs = scFacs(p);
+    scPending = {kind:"bulk", st:a, idx:hit};
+    var grant = a === "Granted";
+    $("scMIco").className = grant ? "cf-ico ok" : "cf-ico";
+    $("scMIco").innerHTML = grant ? ICO_OK : '<svg width="19" height="19" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 4.6v4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="11.4" r="1" fill="currentColor"/></svg>';
+    $("scMTitle").textContent = (grant ? "Grant " : "Deny ") + hit.length + " waiver request" + (hit.length > 1 ? "s" : "") + "?";
+    $("scMLead").textContent = grant
+      ? "These facilities won’t need sampling in this cycle. The utility sees your decisions when you accept or reject the list."
+      : "These facilities stay in the sampling schedule at the utility’s planned year. The utility sees your decisions when you accept or reject the list.";
+    $("scMBody").innerHTML = '<div class="dw-list">' + hit.map(function(i){
+        var f = fs[i];
+        return '<span class="dw-row" style="cursor:default"><span style="min-width:0"><span class="nm">' + esc(f.name) + '</span>'
+          + '<span class="meta">' + esc(f.type) + ' · ' + esc(f.wv.basis) + '</span></span></span>';
+      }).join("") + '</div>'
+      + (skip ? '<p class="sc-skip">' + skip + ' selected facilit' + (skip > 1 ? 'ies have' : 'y has') + ' no waiver request to decide and ' + (skip > 1 ? 'are' : 'is') + ' skipped.</p>' : '');
+    $("scMGo").className = grant ? "btn-solid" : "btn-danger";
+    $("scMGo").textContent = (grant ? "Grant " : "Deny ") + hit.length;
+    scModalOpen();
+    $("scMCancel").focus();
+  }
+  /* leaving the page clears the selection, the same as the shared bulk bar */
+  var scBulkResetAllPrev = bulkResetAll;
+  bulkResetAll = function(){ scBulkResetAllPrev(); scBulkReset(); };
+  $("subTabs").addEventListener("click", function(){ scBulkReset(); });
 
 
   /* =====================================================================
