@@ -2619,6 +2619,28 @@ circle.sc-slice.is-dim{opacity:.22}
 #view-sc-review .br-layout{display:block}
 #view-sc-review #scSide{display:none}
 
+/* flyouts: bold section headings for hierarchy, a hairline between sections */
+.dw-sec h5{font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin-bottom:12px}
+.dw-sec + .dw-sec{border-top:1px solid var(--border);padding-top:20px}
+.sc-actpg{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--text-3)}
+.sc-actpg span{margin-right:auto}
+.sc-actpg .btn-pill{padding:6px 12px;font-size:13px}
+.sc-actpg .btn-pill[disabled]{opacity:.45;cursor:default}
+.sc-bulk-sum{font-size:14px;line-height:1.55;color:var(--text);margin:0}
+.sc-bulk-sum b{font-weight:600}
+#view-sc-review .page-head{align-items:center!important}
+#view-sc-review .btn-ghost-danger{padding:10px 18px;font-size:14px}
+
+/* one banner holding every review item */
+.sc-gate-multi{align-items:center}
+.sc-gate-multi > svg{margin-top:0}
+.sc-gate-h{font-size:14px;font-weight:600;color:var(--text);margin:0 0 6px}
+.sc-gate-multi ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:var(--text-2)}
+.sc-gate-multi li + li{margin-top:4px}
+.sc-gate-multi li b{color:var(--text);font-weight:600}
+.sc-gate-multi ul{color:var(--text-2)}
+.sc-gate-multi > svg{margin-top:0;align-self:center}
+
 
 /* ---- compliance review, calmer pass (Dec 16) ---- */
 .fw-con1{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px 16px 12px 20px;font-size:13px;color:var(--text-2)}
@@ -10612,7 +10634,7 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
      as a snapshot at submission. The state validates the roster and the Sampling Required calls, and
      decides each §141.92(h) waiver request (Granted / Denied): that is the one field the state edits.
      Flags are advisory and never block a decision. */
-  var SC_ME = "Cam Grundy", SC_TODAY = "12/15/2026";
+  var SC_ME = "Cam Grundy", SC_TODAY = "12/16/2026";
   var SC_ST = {"Submitted":"info", "Accepted":"ok", "Rejected":"crit", "Voided":"neutral", "Not submitted":"warn"};
   var SC_WV = {Requested:"warn", Granted:"ok", Denied:"crit"};
   var SC_SYS = {CWS:"Community (CWS)", NTNCWS:"Non-transient non-community (NTNCWS)", TNCWS:"Transient non-community (TNCWS)"};
@@ -10954,20 +10976,19 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       + '<span aria-current="page">' + esc(p.pws) + '</span>';
     $("scTitle").textContent = p.pws;
     $("scStatus").innerHTML = spill(SC_ST[p.st], p.st);
-    $("scSub").textContent = (list ? "School and child care facilities list" : "Certification: no schools or child care facilities served")
-      + " · Attempt " + p.att + " · Due Nov 1, 2027";
+    /* no subheader: attempt, due date and list type are in System information */
+    $("scSub").textContent = ""; $("scSub").hidden = true;
 
     /* the primary action sits last; what each one needs is said in the note below, not discovered by clicking */
-    var acts = '<button class="btn-pill" type="button" id="scInfoBtn">View system information</button>'
-      + (list ? '<button class="btn-pill" type="button" id="scExpBtn">Export list</button>' : '');
+    var acts = '<button class="btn-pill" type="button" id="scInfoBtn">View system information</button>';
     if (open){
       var noun = list ? "list" : "certification";
-      acts += '<button class="btn-danger" type="button" id="scRejectBtn">Reject ' + noun + '</button>'
+      acts += '<button class="btn-ghost-danger" type="button" id="scRejectBtn">Reject ' + noun + '</button>'
             + '<button class="btn-solid" type="button" id="scAcceptBtn"' + (c.pend ? ' disabled title="Decide every waiver request first"' : '') + '>Accept ' + noun + '</button>';
     }
     $("scActs").innerHTML = acts;
     if ($("scExpBtn")) $("scExpBtn").addEventListener("click", function(){ scExport(this, false); });
-    $("scInfoBtn").addEventListener("click", scInfoDrawer);
+    $("scInfoBtn").addEventListener("click", function(){ scInfoDrawer(0); });
     if (open){
       $("scRejectBtn").addEventListener("click", function(){ scDecide("reject"); });
       $("scAcceptBtn").addEventListener("click", function(){ if (!this.disabled) scDecide("accept"); });
@@ -10977,13 +10998,14 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       ? '<div class="reject-note">' + ICO_WARN + '<span><b>Rejected ' + esc(longDate(p.reject.on)) + ' by ' + esc(p.reject.by) + ' · comment sent to the utility</b>' + esc(p.reject.text) + '</span></div>' : "";
 
     /* one banner only: the thing that blocks the decision. Everything else lives in the side column. */
-    /* every item that needs the reviewer's eye, together at the top */
-    $("scGate").innerHTML = (open && list && c.pend
-        ? rpGateHtml("warn", ICO_WARN, "<b>" + c.pend + " waiver request" + (c.pend > 1 ? "s need" : " needs") + " a decision before you can accept this list.</b> <span>Grant or deny each one below. You can reject the list without deciding them.</span> <a href=\"#\" class=\"rp-link\" data-sc-go=\"waivers\">Go to waiver requests</a>")
-        : "")
-      + (list && c.flags
-        ? rpGateHtml("warn", ICO_WARN, "<b>" + c.flags + " facilit" + (c.flags > 1 ? "ies are" : "y is") + " marked Sampling Required: No without meeting both §141.92(a)(1) conditions.</b> <span>Advisory, doesn’t block a decision.</span> <a href=\"#\" class=\"rp-link\" data-sc-go=\"flags\">Show flagged</a>")
-        : "");
+    /* one banner (Calypso: at most one per page). Each review item is a line inside it. */
+    var items = [];
+    if (open && list && c.pend) items.push("<b>" + c.pend + " waiver request" + (c.pend > 1 ? "s need" : " needs") + " a decision before you can accept this list.</b> <span>You can reject the list without deciding them.</span> <a href=\"#\" class=\"rp-link\" data-sc-go=\"waivers\">Go to waiver requests</a>");
+    if (list && c.flags) items.push("<b>" + c.flags + " facilit" + (c.flags > 1 ? "ies are" : "y is") + " marked Sampling Required: No without meeting both §141.92(a)(1) conditions.</b> <span>Advisory, doesn’t block a decision.</span> <a href=\"#\" class=\"rp-link\" data-sc-go=\"flags\">Show flagged</a>");
+    $("scGate").innerHTML = !items.length ? ""
+      : items.length === 1 ? rpGateHtml("warn", ICO_WARN, items[0])
+      : '<div class="rp-gate warn sc-gate-multi">' + ICO_WARN + '<div><ul>'
+        + items.map(function(t){ return '<li>' + t + '</li>'; }).join("") + '</ul></div></div>';
 
     $("scSide").innerHTML = "";
     $("scMain").innerHTML = list ? scSummaryHtml(p) + scWaiversHtml(p) : scCertHtml(p);
@@ -11020,8 +11042,17 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       + (p.outcome === "list" ? card(cert) : '');
   }
   /* the water system, submission and certification details, in a flyout instead of a right-hand rail */
-  function scInfoDrawer(){
+  function scInfoDrawer(actPage){
     var p = scLists[scIx];
+    /* activity sits at the bottom of the flyout, newest first, five a page */
+    var log = (p.log || []).slice().reverse(), PER = 5, pages = Math.max(1, Math.ceil(log.length / PER));
+    var ap = Math.min(Math.max(0, Number(actPage) || 0), pages - 1);
+    var shown = log.slice(ap * PER, (ap + 1) * PER).map(function(h){ return [longDate(h[0]), h[1], h[2]]; });
+    var actHtml = log.length ? histRows(shown)
+      + (pages > 1 ? '<div class="sc-actpg"><span>' + (ap * PER + 1) + '\u2013' + (ap * PER + shown.length) + ' of ' + log.length + '</span>'
+          + '<button type="button" class="btn-pill btn-sm" data-sc-actpg="' + (ap - 1) + '"' + (ap === 0 ? ' disabled' : '') + '>Newer</button>'
+          + '<button type="button" class="btn-pill btn-sm" data-sc-actpg="' + (ap + 1) + '"' + (ap >= pages - 1 ? ' disabled' : '') + '>Older</button></div>' : '')
+      : '<p class="dw-note">Nothing has happened on this submission yet.</p>';
     var prior = p.prior ? '<p class="dw-note" style="margin-top:10px">Attempt ' + p.prior.att + ' was rejected ' + esc(longDate(p.prior.on)) + ' by ' + esc(p.prior.by) + ': “' + esc(p.prior.text) + '”</p>' : '';
     var voided = p.st === "Voided" && p.decided && p.decided.note ? '<p class="dw-note" style="margin-top:10px">' + esc(p.decided.note) + '</p>' : '';
     openDrawer({
@@ -11036,9 +11067,16 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
           ["Reviewer", esc(p.assign || "Unassigned")],
           ["Decided", p.decided ? esc(longDate(p.decided.on)) + ' · ' + esc(p.decided.by) : null]]) + prior + voided)
         + dwSec("Certification", '<p class="dw-note" style="color:var(--text)">' + esc(scCertText(p)) + '</p>'
-          + '<p class="dw-note" style="margin-top:8px">Signed by ' + esc(p.by) + ' · ' + esc(longDate(p.date)) + '</p>'),
-      actions:[{label:"Show activity", id:"scInfoAct", onClick:function(){ scActivity(); }},
-               {label:"Close", primary:true, id:"scInfoClose", onClick:closeDrawer}]
+          + '<p class="dw-note" style="margin-top:8px">Signed by ' + esc(p.by) + ' · ' + esc(longDate(p.date)) + '</p>')
+        + dwSec("Activity", actHtml),
+      actions:[{label:"Close", primary:true, id:"scInfoClose", onClick:closeDrawer}]
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#drawer [data-sc-actpg]"), function(b){
+      b.addEventListener("click", function(){
+        if (b.disabled) return;
+        scInfoDrawer(Number(b.getAttribute("data-sc-actpg")));
+        var sec = document.querySelector("#drawer .sc-actpg"); if (sec) sec.scrollIntoView({block:"nearest"});
+      });
     });
   }
   function scCertText(p){
@@ -11245,15 +11283,17 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
 
   /* ---- waiver decisions: the one facility field the state edits ---- */
   function scLog(p, what, who){ (p.log = p.log || []).push([SC_TODAY, what, who]); }
-  function scSetWaiver(idxs, st){
-    var p = scLists[scIx], fs = scFacs(p), n = 0;
+  function scSetWaiver(idxs, st, bulk){
+    var p = scLists[scIx], fs = scFacs(p), n = 0, quiet = bulk && idxs.length > 1;
     idxs.forEach(function(i){
       var f = fs[i]; if (!f || !f.wv || f.wv.st === st) return;
       f.wv.st = st; n++;
       if (scUi.wvKeep) scUi.wvKeep[i] = true;
-      if (st === "Requested"){ delete f.wv.decided; scLog(p, "Waiver decision changed back to Requested: " + f.name, SC_ME); }
-      else { f.wv.decided = {on:SC_TODAY, by:SC_ME}; scLog(p, "Waiver " + st.toLowerCase() + ": " + f.name, SC_ME); }
+      if (st === "Requested"){ delete f.wv.decided; if (!quiet) scLog(p, "Waiver decision changed back to Requested: " + f.name, SC_ME); }
+      else { f.wv.decided = {on:SC_TODAY, by:SC_ME}; if (!quiet) scLog(p, "Waiver " + st.toLowerCase() + ": " + f.name, SC_ME); }
     });
+    /* a bulk decision is one line in the activity, not one per facility */
+    if (quiet && n) scLog(p, n + " waivers " + st.toLowerCase() + " at once", SC_ME);
     renderScReview(); renderScRows();
     if (n){
       var verb = st === "Requested" ? "Decision cleared" : "Waiver" + (n > 1 ? "s " : " ") + st.toLowerCase();
@@ -11389,7 +11429,7 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
     var p = scLists[scIx], kind = scPending.kind, list = p.outcome === "list";
     if (kind === "bulk"){
       var b = scPending;
-      runBusy(this, "Saving…", 700, function(){ scModalClose(); scSetWaiver(b.idx, b.st); scBulkReset(); });
+      runBusy(this, "Saving…", 700, function(){ scModalClose(); scSetWaiver(b.idx, b.st, true); scBulkReset(); });
       return;
     }
     if (kind === "reject"){
@@ -11502,11 +11542,11 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
     $("scMLead").textContent = grant
       ? "These facilities won’t need sampling in this cycle. The utility sees your decisions when you accept or reject the list."
       : "These facilities stay in the sampling schedule at the utility’s planned year. The utility sees your decisions when you accept or reject the list.";
-    $("scMBody").innerHTML = '<div class="dw-list">' + hit.map(function(i){
-        var f = fs[i];
-        return '<span class="dw-row" style="cursor:default"><span style="min-width:0"><span class="nm">' + esc(f.name) + '</span>'
-          + '<span class="meta">' + esc(f.type) + ' · ' + esc(f.wv.basis) + '</span></span></span>';
-      }).join("") + '</div>'
+    /* one sentence, not a list of every facility */
+    $("scMBody").innerHTML = '<p class="sc-bulk-sum">' + (grant
+        ? '<b>' + hit.length + ' facilit' + (hit.length > 1 ? 'ies' : 'y') + '</b> will be marked <b>Granted</b>.'
+        : '<b>' + hit.length + ' facilit' + (hit.length > 1 ? 'ies' : 'y') + '</b> will be marked <b>Denied</b>.')
+      + ' You can change any of them afterward.</p>'
       + (skip ? '<p class="sc-skip">' + skip + ' selected facilit' + (skip > 1 ? 'ies have' : 'y has') + ' no waiver request to decide and ' + (skip > 1 ? 'are' : 'is') + ' skipped.</p>' : '');
     $("scMGo").className = grant ? "btn-solid" : "btn-danger";
     $("scMGo").textContent = (grant ? "Grant " : "Deny ") + hit.length;
