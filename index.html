@@ -2519,13 +2519,136 @@ circle.sc-slice.is-dim{opacity:.22}
 
 .sc-wvbar-t{font-size:14px;color:var(--text-2)}
 .sc-wvbar-t b{color:var(--text);font-weight:600}
-.sc-wvbar + .sc-wvcards .sc-wv:first-child::before{top:0;border-radius:0}
+.sc-wvall + .sc-wvcards .sc-wv:first-child::before{top:0;border-radius:0}
 .sc-wvcards:not(:last-child) .sc-wv:last-child::before{bottom:0;border-radius:0}
 
 /* waiver heading with Grant all on the same line */
 .rv .br-main > .sc-wvhead{display:flex;align-items:center;gap:16px;margin:44px 0 16px}
 .sc-wvhead .btn-solid{margin-left:auto;flex:none}
 
+.sc-wvall{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 22px 24px;margin-bottom:8px;box-shadow:0 1px 0 var(--border);border-bottom:0;background:var(--surface-2);border-bottom:1px solid var(--border);border-radius:var(--r) var(--r) 0 0;font-size:13px;line-height:1.5;color:var(--text-2)}
+.sc-wvall-acts{margin-left:auto;display:flex;gap:10px}
+
+/* ---------- focused view, calmer pass (Dec 16) ----------
+   One heading size, one label style, no boxes inside boxes, and the same 40px
+   between sections all the way down the page. */
+#view-sc-review .sec-head.sc-h{margin:40px 0 14px;font-size:18px}
+#view-sc-review .br-main > .sec-head.sc-h:first-child{margin-top:0}
+#view-sc-review .br-layout{margin-top:0}
+#scGate:not(:empty){margin:0 0 28px}
+#view-sc-review .page-head{margin-bottom:24px}
+#view-sc-review .sec-head small{font-size:13px;font-weight:500;color:var(--text-3);margin-left:8px}
+
+#scSide .sc-side-card .cell{padding:18px 20px}
+#scSide .sc-side-card .dl-h{margin-bottom:10px}
+#scSide .sc-inline{display:block;font-size:12px;margin-top:2px}
+
+.sc-sum2{padding:18px 20px 4px}
+.sc-sum2 .dl-h{margin-bottom:6px}
+.sc-sum2 .sc-mini th{padding:8px 0 8px}
+.sc-sum2 .sc-mini th.n,.sc-sum2 .sc-mini td.n{width:92px}
+.sc-sum2 .sc-mini tr.tot td{border-top:1px solid var(--border-2)}
+.sc-sum-flag{display:flex;gap:8px;align-items:flex-start;padding:12px 0 14px;border-top:1px solid var(--border);font-size:13px;line-height:1.5;color:var(--text-2)}
+.sc-sum-flag svg{flex:none;margin-top:2px;color:var(--warn)}
+
+/* waiver table of cards */
+.sc-wt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.15fr) 150px minmax(0,1.15fr) 220px;gap:24px;align-items:center}
+.sc-wt>span{min-width:0;font-size:14px;line-height:1.45;color:var(--text)}
+.sc-wt small{display:block;font-size:12px;line-height:1.5;color:var(--text-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-wt .nm .t-link{font-weight:600}
+.sc-wt-h{padding:0 20px 8px 23px}
+.sc-wt-h>span{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.sc-wt-h>span:last-child{text-align:right}
+.sc-wt-h .sc-wt-acts{text-transform:none;letter-spacing:0}
+.sc-wt-acts{display:flex;justify-content:flex-end;gap:8px}
+.sc-wt-dec{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;column-gap:10px;text-align:right}
+.sc-wt-dec small{flex-basis:100%;margin-top:4px}
+.sc-wt-dec .btn-text{min-height:0;padding:2px 4px;font-size:13px}
+.sc-wvlist{display:flex;flex-direction:column;gap:8px}
+.sc-wc{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--warn);border-radius:var(--r);padding:16px 20px}
+.sc-wc.is-granted{border-left-color:var(--ok)}
+.sc-wc.is-denied{border-left-color:var(--crit)}
+.sc-wc.is-denied .sc-wt-dec small{color:var(--crit)}
+.sc-wc-cmt{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--text-2);max-width:90ch}
+.sc-wv-none{font-size:14px;line-height:1.5;color:var(--text-2);margin:0}
+.sc-wvpg2{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:13px;color:var(--text-2)}
+.sc-wvpg2 .pager{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sc-wvpg2 .pg-n{font-variant-numeric:tabular-nums}
+@media (max-width:1100px){
+  .sc-wt{grid-template-columns:minmax(0,1fr) 200px;row-gap:8px}
+  .sc-wt>span:nth-child(2),.sc-wt>span:nth-child(3),.sc-wt>span:nth-child(4){grid-column:1}
+  .sc-wt>span:last-child{grid-column:2;grid-row:1}
+  .sc-wt-h>span:not(:first-child):not(:last-child){display:none}
+}
+.sc-wt-dec{flex-wrap:nowrap;min-height:34px}
+.sc-wc.is-denied .spill{font-weight:700}
+
+
+
+.sc-sum2 .sc-mini th.n{padding-left:12px}
+.sc-sum2 .sc-mini th:first-child,.sc-sum2 .sc-mini td:first-child{white-space:nowrap}
+.sc-sum2 .sc-mini td.n{padding-left:12px}
+
+/* waiver cards, organized inside the card (Dec 16 pm) */
+.sc-wvlist{gap:16px}
+.sc-wc{padding:20px 24px 22px}
+.sc-wc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.sc-wc-top .nm{min-width:0}
+.sc-wc-top .nm .t-link{font-size:16px;font-weight:600}
+.sc-wc-top .nm small{display:block;font-size:13px;line-height:1.5;color:var(--text-3);margin-top:2px}
+.sc-wc-top .sc-wt-acts,.sc-wc-top .sc-wt-dec{flex:none}
+.sc-wc-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:18px 0 0;max-width:820px}
+.sc-wc-facts dt{font-size:12px;line-height:1.4;color:var(--text-3);margin-bottom:4px}
+.sc-wc-facts dd{margin:0;font-size:14px;line-height:1.5;color:var(--text)}
+.sc-wc-facts dd small{display:block;font-size:12px;color:var(--text-3)}
+.sc-wc .sc-wc-cmt{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--border);font-size:14px;line-height:1.55;color:var(--text-2);max-width:none}
+.sc-wc-cmt span{display:block;margin-top:4px;font-size:12px;color:var(--text-3)}
+.sc-wvhead{display:flex;align-items:center;gap:16px;margin:40px 0 14px}
+.sc-wvhead .sec-head.sc-h{margin:0}
+.sc-wvhead .sc-wt-acts{margin-left:auto}
+@media (max-width:760px){.sc-wc-top{flex-direction:column}.sc-wc-facts{grid-template-columns:minmax(0,1fr);gap:12px}}
+#view-sc-review .sc-wvhead .sec-head.sc-h{margin:0}
+
+/* back to main column + side column (Dec 16 pm) */
+#scGate .rp-gate + .rp-gate{margin-top:10px}
+.rv:not([data-layout="top"]) #scSide{margin-top:39px}
+#scSide .sc-side-card + .sc-side-card{margin-top:16px}
+#view-sc-review .br-main .sc-wvlist .sc-wc-facts{max-width:none}
+
+/* no right rail: everything runs full width (Dec 16 pm) */
+#view-sc-review .br-layout{display:block}
+#view-sc-review #scSide{display:none}
+
+
+/* ---- compliance review, calmer pass (Dec 16) ---- */
+.fw-con1{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px 16px 12px 20px;font-size:13px;color:var(--text-2)}
+.fw-con1-k{font-size:13px;color:var(--text-3)}
+.fw-con1-who b{font-weight:600;color:var(--text)}
+.fw-con1 a{display:inline-flex;align-items:center;gap:6px;color:var(--brand);font-weight:500;text-decoration:none;font-variant-numeric:tabular-nums}
+.fw-con1 a:hover{text-decoration:underline;text-underline-offset:3px}
+.fw-con1 a svg{color:var(--text-3)}
+.fw-con1 .cr-con-go{margin-left:auto}
+.fw .tabs.fw-ctabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0}
+.fw-ctabs .tab{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:var(--r);font-size:14px;font-weight:600;color:var(--text-2);background:transparent;border:0}
+.fw-ctabs .tab:hover{color:var(--text);background:var(--tab-hover, rgba(255,255,255,.66))}
+.fw-ctabs .tab[aria-selected="true"]{color:var(--brand);background:var(--surface);box-shadow:0 1px 2px rgba(33,37,43,.06),0 4px 10px rgba(33,37,43,.07)}
+.fw-ctabs .tab-ct{font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums}
+.fw-ctabs .tab[aria-selected="true"] .tab-ct{color:var(--brand)}
+.fw-tabs-acts{margin-left:auto;display:flex;align-items:center;gap:12px}
+.cr-req{gap:3px}
+.cr-req b{font-size:14px}
+.cr-req small{font-size:13px;line-height:1.5;color:var(--text-3)}
+.fw-filt{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:-8px 0 -12px;padding:0 4px}
+.fw-filt-k{font-size:13px;color:var(--text-3);margin-right:6px}
+.fw-filt .fw-cnt{height:30px;padding:0 10px;border:0;background:transparent;border-radius:999px;font-size:13px;font-weight:500;color:var(--text-2);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.fw-filt .fw-cnt i{width:7px;height:7px;border-radius:50%}
+.fw-filt .fw-cnt b{font-weight:600;color:var(--text)}
+.fw-filt .fw-cnt:hover:not([disabled]){background:var(--surface)}
+.fw-filt .fw-cnt[disabled]{opacity:.5;cursor:default}
+.fw-filt .fw-cnt.is-on{background:var(--brand-tint);color:var(--brand)}
+.fw-filt .fw-cnt.is-on b{color:var(--brand)}
+.fw-filt .fw-cnt svg{margin-left:2px}
+.cr-req small .cr-more{display:inline-flex;font-size:13px;padding:0;margin-left:6px;vertical-align:baseline}
 /* ==================== UTILITY RECORD FLYOUT (wide, resizable) ==================== */
 .drawer.drawer--xl{width:min(1020px,max(560px,calc(100vw - 280px)),100vw);max-width:100vw}
 .drawer.drawer--xl .dw-body{background:var(--bg);padding:20px 24px 28px;gap:16px}
@@ -4867,9 +4990,10 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       <div class="br-main" id="scMain"></div>
       <aside class="br-side rp-side" aria-label="Submission details" id="scSide"></aside>
     </div>
+    <div id="scWv"></div>
 
     <div id="scFacSec">
-    <h2 class="sec-head" style="margin-top:44px">Facilities<small id="scFacCount"></small></h2>
+    <h2 class="sec-head sc-h">Facilities<small id="scFacCount"></small></h2>
     <div class="sc-tblnote" id="scFacNote"></div>
     <div class="tbl-card">
       <div class="tbl-toolbar">
@@ -10834,7 +10958,8 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       + " · Attempt " + p.att + " · Due Nov 1, 2027";
 
     /* the primary action sits last; what each one needs is said in the note below, not discovered by clicking */
-    var acts = list ? '<button class="btn-pill" type="button" id="scExpBtn">Export list</button>' : '';
+    var acts = '<button class="btn-pill" type="button" id="scInfoBtn">View system information</button>'
+      + (list ? '<button class="btn-pill" type="button" id="scExpBtn">Export list</button>' : '');
     if (open){
       var noun = list ? "list" : "certification";
       acts += '<button class="btn-danger" type="button" id="scRejectBtn">Reject ' + noun + '</button>'
@@ -10842,6 +10967,7 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
     }
     $("scActs").innerHTML = acts;
     if ($("scExpBtn")) $("scExpBtn").addEventListener("click", function(){ scExport(this, false); });
+    $("scInfoBtn").addEventListener("click", scInfoDrawer);
     if (open){
       $("scRejectBtn").addEventListener("click", function(){ scDecide("reject"); });
       $("scAcceptBtn").addEventListener("click", function(){ if (!this.disabled) scDecide("accept"); });
@@ -10851,12 +10977,17 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       ? '<div class="reject-note">' + ICO_WARN + '<span><b>Rejected ' + esc(longDate(p.reject.on)) + ' by ' + esc(p.reject.by) + ' · comment sent to the utility</b>' + esc(p.reject.text) + '</span></div>' : "";
 
     /* one banner only: the thing that blocks the decision. Everything else lives in the side column. */
-    $("scGate").innerHTML = open && list && c.pend
-      ? rpGateHtml("warn", ICO_WARN, "<b>" + c.pend + " waiver request" + (c.pend > 1 ? "s need" : " needs") + " a decision before you can accept this list.</b> <span>Grant or deny each one below. You can reject the list without deciding them.</span> <a href=\"#\" class=\"rp-link\" data-sc-go=\"waivers\">Go to waiver requests</a>")
-      : "";
+    /* every item that needs the reviewer's eye, together at the top */
+    $("scGate").innerHTML = (open && list && c.pend
+        ? rpGateHtml("warn", ICO_WARN, "<b>" + c.pend + " waiver request" + (c.pend > 1 ? "s need" : " needs") + " a decision before you can accept this list.</b> <span>Grant or deny each one below. You can reject the list without deciding them.</span> <a href=\"#\" class=\"rp-link\" data-sc-go=\"waivers\">Go to waiver requests</a>")
+        : "")
+      + (list && c.flags
+        ? rpGateHtml("warn", ICO_WARN, "<b>" + c.flags + " facilit" + (c.flags > 1 ? "ies are" : "y is") + " marked Sampling Required: No without meeting both §141.92(a)(1) conditions.</b> <span>Advisory, doesn’t block a decision.</span> <a href=\"#\" class=\"rp-link\" data-sc-go=\"flags\">Show flagged</a>")
+        : "");
 
-    $("scSide").innerHTML = scSideHtml(p);
+    $("scSide").innerHTML = "";
     $("scMain").innerHTML = list ? scSummaryHtml(p) + scWaiversHtml(p) : scCertHtml(p);
+    $("scWv").innerHTML = "";
     $("scFacSec").hidden = !list;
     if (list) renderScFacRows();
   }
@@ -10881,17 +11012,42 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
     var note = p.prior ? 'Attempt ' + p.prior.att + ' was rejected ' + esc(longDate(p.prior.on)) + ' by ' + esc(p.prior.by) + ': “' + esc(p.prior.text) + '”'
              : p.st === "Voided" && p.decided.note ? esc(p.decided.note) : null;
     var sub = sideCell("Submission", rows, note);
-    var certTxt = p.outcome === "none"
-      ? "I certify that " + p.pws + " does not serve any schools or licensed child care facilities as defined in §141.2."
-      : "I certify that this list includes every school and licensed child care facility " + p.pws + " serves, and that each Sampling Required determination follows §141.92(a)(1).";
-    var cert = '<div class="cell"><h3 class="dl-h">Certification</h3><p class="sc-cert-q">' + esc(certTxt) + '</p>'
+    var cert = '<div class="cell"><h3 class="dl-h">Certification</h3><p class="sc-cert-q">' + esc(scCertText(p)) + '</p>'
       + '<p class="dl-note">Signed by ' + esc(p.by) + ' · ' + esc(longDate(p.date)) + '</p></div>';
-    var card = function(cell, foot){ return '<section class="domain br-details"><div class="cols">' + cell + '</div>' + (foot || '') + '</section>'; };
+    var card = function(cell, foot){ return '<section class="domain br-details sc-side-card"><div class="cols">' + cell + '</div>' + (foot || '') + '</section>'; };
     return card(sys)
       + card(sub, '<div class="rp-det-foot"><a href="#" class="rp-link" id="scActivity">Show activity</a></div>')
       + (p.outcome === "list" ? card(cert) : '');
   }
+  /* the water system, submission and certification details, in a flyout instead of a right-hand rail */
+  function scInfoDrawer(){
+    var p = scLists[scIx];
+    var prior = p.prior ? '<p class="dw-note" style="margin-top:10px">Attempt ' + p.prior.att + ' was rejected ' + esc(longDate(p.prior.on)) + ' by ' + esc(p.prior.by) + ': “' + esc(p.prior.text) + '”</p>' : '';
+    var voided = p.st === "Voided" && p.decided && p.decided.note ? '<p class="dw-note" style="margin-top:10px">' + esc(p.decided.note) + '</p>' : '';
+    openDrawer({
+      title:"System information", sub:p.pws + " · " + p.id,
+      body: dwSec("Water system", dwFacts([
+          ["Name", esc(p.pws)], ["PWSID", '<span class="num">' + esc(p.id) + '</span>'], ["Type", esc(SC_SYS[p.type] || p.type)],
+          ["County", esc(p.cty)], ["Territory", esc(p.terr)], ["Population", '<span class="num">' + fmt(p.pop) + '</span>'],
+          ["Service connections", '<span class="num">' + fmt(p.conns) + '</span>']]))
+        + dwSec("Submission", dwFacts([
+          ["Status", spill(SC_ST[p.st], p.st)], ["List", esc(scOutcome(p))], ["Attempt", String(p.att)],
+          ["Submitted", esc(longDate(p.date))], ["Submitted by", esc(p.by) + ' · ' + esc(p.byTitle)],
+          ["Reviewer", esc(p.assign || "Unassigned")],
+          ["Decided", p.decided ? esc(longDate(p.decided.on)) + ' · ' + esc(p.decided.by) : null]]) + prior + voided)
+        + dwSec("Certification", '<p class="dw-note" style="color:var(--text)">' + esc(scCertText(p)) + '</p>'
+          + '<p class="dw-note" style="margin-top:8px">Signed by ' + esc(p.by) + ' · ' + esc(longDate(p.date)) + '</p>'),
+      actions:[{label:"Show activity", id:"scInfoAct", onClick:function(){ scActivity(); }},
+               {label:"Close", primary:true, id:"scInfoClose", onClick:closeDrawer}]
+    });
+  }
+  function scCertText(p){
+    return p.outcome === "none"
+      ? "I certify that " + p.pws + " does not serve any schools or licensed child care facilities as defined in §141.2."
+      : "I certify that this list includes every school and licensed child care facility " + p.pws + " serves, and that each Sampling Required determination follows §141.92(a)(1).";
+  }
 
+  /* summary: stat tiles, the composition bar, then counts by type. The flag lives in the banners at the top. */
   function scSummaryHtml(p){
     var c = scCount(p), fs = scFacs(p);
     var stat = function(lbl, v, col, sub){
@@ -10899,21 +11055,16 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
         + '<div class="rp-stat-v">' + fmt(v) + (sub ? '<small>' + sub + '</small>' : '') + '</div></div>';
     };
     var pct = function(v){ return c.tot ? v / c.tot * 100 : 0; };
-    var row = function(label, sub, pred){
+    var row = function(label, pred){
       var g = fs.filter(pred), elig = g.filter(scEligibleType);
       var n = function(v, muted){ return '<td class="n' + (muted ? ' muted' : '') + '">' + v + '</td>'; };
-      var isSec = g.length && !elig.length;
-      return '<tr><td>' + esc(label) + (sub ? '<span class="t-sub">' + esc(sub) + '</span>' : '') + '</td>' + n(g.length)
-        + (isSec ? n("On request", true) + n("—", true) + n("—", true)
-                 : n(elig.filter(function(f){ return f.req === "Yes"; }).length)
-                   + n(elig.filter(scExcluded).length)
-                   + n(elig.filter(function(f){ return f.wv; }).length))
+      var sec = g.length && !elig.length;
+      return '<tr><td>' + esc(label) + '</td>' + n(g.length)
+        + (sec ? n("On request", true) + n("—", true) + n("—", true)
+               : n(elig.filter(function(f){ return f.req === "Yes"; }).length) + n(elig.filter(scExcluded).length) + n(elig.filter(function(f){ return f.wv; }).length))
         + n(g.filter(function(f){ return f.sampled; }).length) + '</tr>';
     };
-    var recon = c.flags
-      ? '<div class="rp-recon warn">' + ICO_WARN + '<span><b>' + c.flags + ' facilit' + (c.flags > 1 ? 'ies are' : 'y is') + ' marked Sampling Required: No without meeting both §141.92(a)(1) conditions.</b> Advisory, doesn’t block a decision. <a href="#" class="rp-link" data-sc-go="flags">Show flagged</a></span></div>'
-      : '<div class="rp-recon ok">' + ICO_OK + '<span>Every Sampling Required: No matches the §141.92(a)(1) conditions.</span></div>';
-    return '<h2 class="sec-head">Facility Summary</h2>'
+    return '<h2 class="sec-head sc-h">Facility Summary</h2>'
       + '<section class="domain sc-sum">'
       + '<div class="domain-head"><h2>Facilities</h2><span class="pill neutral" style="margin-left:auto">Inventory as of ' + esc(longDate(p.invOn)) + '</span></div>'
       + '<div class="cols cols-4">'
@@ -10924,121 +11075,67 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       + '<i style="width:' + pct(c.cc) + '%;background:' + C().dvNavy + '"></i>'
       + '<i style="width:' + pct(c.se) + '%;background:' + C().text3 + '"></i></div>'
       + '<div class="sc-mini-wrap"><table class="sc-mini"><thead><tr><th>Facility type</th><th class="n">Listed</th><th class="n">Sampling req.</th><th class="n">Excluded</th><th class="n">Waivers</th><th class="n">Sampled</th></tr></thead><tbody>'
-      + row("Elementary schools", null, function(f){ return f.type === "Elementary school"; })
-      + row("Child care facilities", null, function(f){ return f.type === "Child care facility"; })
-      + row("Secondary schools", null, function(f){ return f.type === "Secondary school"; })
-      + '</tbody></table></div>'
-      + recon + '</section>';
+      + row("Elementary schools", function(f){ return f.type === "Elementary school"; })
+      + row("Child care facilities", function(f){ return f.type === "Child care facility"; })
+      + row("Secondary schools", function(f){ return f.type === "Secondary school"; })
+      + '</tbody></table></div></section>';
   }
 
+  /* Waiver requests: a table whose rows are separate cards. Column labels sit once above them,
+     the bulk decision sits over the Decision column, and every card keeps its place when decided. */
+  var SC_PG_PREV = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.6 3.4 5 8l4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var SC_PG_NEXT = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.4 3.4 11 8l-4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function scWaiversHtml(p){
     var fs = scFacs(p), open = scOpenState(p), items = [];
     fs.forEach(function(f, i){ if (f.wv) items.push(i); });
     var pend = items.filter(function(i){ return fs[i].wv.st === "Requested"; }).length;
-    var head = '<h2 class="sec-head" id="sc-waivers" style="scroll-margin-top:22px">Waiver Requests<small>' + (items.length ? items.length + ' requested' : 'None') + '</small></h2>';
+    var head = '<h2 class="sec-head sc-h" id="sc-waivers" style="scroll-margin-top:22px">Waiver Requests<small>' + items.length + ' requested</small></h2>';
     if (!items.length){
-      return head + '<section class="domain"><p class="sc-empty">No waivers requested. Every elementary school and child care facility marked Sampling Required will be sampled in its planned year.</p></section>';
+      return head + '<p class="sc-wv-none">No waivers requested. Every elementary school and child care facility that needs sampling will be sampled in its planned year.</p>';
     }
-    /* undecided first, so the work is at the top */
-    /* order stays as submitted, so a decision never moves a request */
-    /* five cards a page; Grant all covers every undecided request, not just this page */
     var PER = 5, pages = Math.max(1, Math.ceil(items.length / PER));
     var pg = Math.min(scUi.wvPage || 0, pages - 1);
     var pageItems = items.slice(pg * PER, (pg + 1) * PER);
-    /* Grant all sits on the section heading's line, outside the card */
-    if (open && pend > 1){
-      head = '<div class="sc-wvhead">' + head.replace('style="scroll-margin-top:22px"', 'style="scroll-margin-top:22px;margin:0"')
-        + '<button class="btn-solid btn-sm" type="button" data-sc-wvall="Granted">Grant all ' + pend + '</button></div>';
-    }
-    var bar = '';
-    var pager = pages > 1
-      ? '<div class="sc-wvpg"><span>' + (pg * PER + 1) + '\u2013' + (pg * PER + pageItems.length) + ' of ' + items.length + '</span>'
-        + '<div class="pager"><button type="button" data-sc-wvpg="-1"' + (pg === 0 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.6 3.4 5 8l4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</button>'
-        + '<span class="pg-n">Page ' + (pg + 1) + ' of ' + pages + '</span>'
-        + '<button type="button" data-sc-wvpg="1"' + (pg >= pages - 1 ? ' disabled' : '') + '>Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.4 3.4 11 8l-4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>'
+    var bulk = open && pend > 1
+      ? '<span class="sc-wt-acts"><button class="btn-ghost-danger btn-sm" type="button" data-sc-wvall="Denied">Deny all ' + pend + '</button>'
+        + '<button class="btn-solid btn-sm" type="button" data-sc-wvall="Granted">Grant all ' + pend + '</button></span>'
       : '';
-    return head + '<section class="domain sc-wvlist">' + bar + '<div class="sc-wvcards">' + pageItems.map(function(i){
+    /* no column headers: the bulk decision sits on the section heading's line */
+    if (open && pend > 1) head = '<div class="sc-wvhead">' + head + bulk + '</div>';
+    var hd = '';
+    var cards = pageItems.map(function(i){
       var f = fs[i], w = f.wv, req = w.st === "Requested";
-      var acts = "";
-      if (open && req){
-        acts = '<button class="btn-ghost-danger btn-sm" type="button" data-sc-wv="Denied" data-i="' + i + '">Deny</button>'
-             + '<button class="btn-solid btn-sm" type="button" data-sc-wv="Granted" data-i="' + i + '">Grant waiver</button>';
-      } else if (open){
-        acts = '<button class="btn-text" type="button" data-sc-wv="Requested" data-i="' + i + '">Change decision</button>';
-      }
-      return '<div class="sc-wv is-' + w.st.toLowerCase() + '" id="sc-wv-' + i + '">'
-        + '<div class="sc-wv-h"><div class="sc-wv-t">'
-        + '<div class="sc-wv-nm"><b><a href="#" class="t-link" data-sc-fac="' + i + '">' + esc(f.name) + '</a></b>' + spill(SC_WV[w.st], w.st) + '</div>'
-        + '<div class="sc-wv-meta">' + esc(f.type) + ' · ' + esc(f.sub) + ' · ' + esc(f.addr) + '</div></div>'
-        + (acts ? '<div class="sc-wv-acts">' + acts + '</div>' : '') + '</div>'
-        + '<div class="sc-wv-g">'
-        + '<div><div class="sc-k">Basis</div><div class="sc-v">' + esc(w.basis) + '</div></div>'
-        + '<div><div class="sc-k">Prior sampling</div><div class="sc-v">' + esc(longDate(w.on)) + '<small>' + w.n + ' samples collected</small></div></div>'
-        + '<div><div class="sc-k">Remediation</div><div class="sc-v">' + esc(w.remed) + '</div></div>'
-        + '</div>'
-        + (w.cmt ? '<div class="sc-wv-c"><b>Utility comment</b> · ' + esc(w.cmt) + '</div>' : '')
-        + (w.decided ? '<div class="sc-wv-d">' + esc(w.st) + ' ' + esc(longDate(w.decided.on)) + ' by ' + esc(w.decided.by) + (open ? ' · sent to the utility with your list decision' : '') + '</div>'
-                     : (req && f.plan ? '<div class="sc-wv-d">If denied, the utility’s planned sampling year is ' + f.plan + '.</div>' : ''))
-        + '</div>';
-    }).join("") + '</div>' + pager + '</section>';
-  }
-
-  /* At scale the cards become rows: tabs split the work, one line per request,
-     details open in place, and the whole "to decide" set can be decided at once. */
-  var SC_CHEV = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var SC_WV_PER = 8;
-  function scWvCompact(p, items){
-    var fs = scFacs(p), open = scOpenState(p);
-    var by = function(st){ return items.filter(function(i){ return fs[i].wv.st === st; }); };
-    var todo = by("Requested");
-    var tabs = [["todo", "To decide", todo.length], ["Granted", "Granted", by("Granted").length], ["Denied", "Denied", by("Denied").length], ["all", "All", items.length]];
-    var tab = scUi.wvTab || (todo.length ? "todo" : "all");
-    var list = tab === "all" ? items
-             : tab === "todo" ? items.filter(function(i){ return fs[i].wv.st === "Requested" || scUi.wvKeep[i]; })
-             : by(tab);
-    var pages = Math.max(1, Math.ceil(list.length / SC_WV_PER));
-    var pg = Math.min(scUi.wvPage || 0, pages - 1);
-    var shown = list.slice(pg * SC_WV_PER, (pg + 1) * SC_WV_PER);
-    var bar = '<div class="sc-wvbar"><div class="seg" role="group" aria-label="Show waiver requests">' + tabs.map(function(t){
-        return '<button type="button" data-sc-wvtab="' + t[0] + '" aria-pressed="' + (tab === t[0]) + '">' + t[1] + ' <span class="num">' + t[2] + '</span></button>';
-      }).join("") + '</div>'
-      + (open && tab === "todo" && todo.length > 1 ? '<div class="sc-wvbar-acts"><button class="btn-ghost-danger btn-sm" type="button" data-sc-wvall="Denied">Deny all ' + todo.length + '</button>'
-          + '<button class="btn-solid btn-sm" type="button" data-sc-wvall="Granted">Grant all ' + todo.length + '</button></div>' : '') + '</div>';
-    var hd = '<div class="sc-wvr sc-wvr-h"><span></span><span>Facility</span><span>Basis</span><span>Prior sampling</span><span class="r">Decision</span></div>';
-    var rows = shown.map(function(i){
-      var f = fs[i], w = f.wv, req = w.st === "Requested", x = !!scUi.wvOpen[i];
-      var acts = open && req
-        ? '<button class="btn-ghost-danger btn-sm" type="button" data-sc-wv="Denied" data-i="' + i + '">Deny</button><button class="btn-solid btn-sm" type="button" data-sc-wv="Granted" data-i="' + i + '">Grant</button>'
-        : spill(SC_WV[w.st], w.st) + (open ? '<button class="btn-text" type="button" data-sc-wv="Requested" data-i="' + i + '">Change</button>' : '');
-      return '<div class="sc-wvi is-' + w.st.toLowerCase() + (x ? ' open' : '') + '" id="sc-wv-' + i + '">'
-        + '<div class="sc-wvr"><button class="sc-wvr-tog" type="button" data-sc-wvopen="' + i + '" aria-expanded="' + x + '" aria-label="Details for ' + esc(f.name) + '">' + SC_CHEV + '</button>'
-        + '<span class="nm"><a href="#" class="t-link" data-sc-fac="' + i + '">' + esc(f.name) + '</a><small>' + esc(f.type) + ' · ' + esc(f.addr) + '</small></span>'
-        + '<span>' + esc(SC_BASIS_SHORT[w.basis] || w.basis) + '</span>'
-        + '<span class="num">' + esc(w.on) + '<small>' + w.n + ' samples</small></span>'
-        + '<span class="acts">' + acts + '</span></div>'
-        + (x ? '<div class="sc-wvx"><div class="sc-wv-g">'
-            + '<div><div class="sc-k">Basis</div><div class="sc-v">' + esc(w.basis) + '</div></div>'
-            + '<div><div class="sc-k">Remediation</div><div class="sc-v">' + esc(w.remed) + '</div></div>'
-            + '<div><div class="sc-k">If denied</div><div class="sc-v">' + (f.plan ? 'Sampled in ' + f.plan : '—') + '<small>utility’s planned year</small></div></div></div>'
-            + (w.cmt ? '<div class="sc-wv-c"><b>Utility comment</b> · ' + esc(w.cmt) + '</div>' : '')
-            + (w.decided ? '<div class="sc-wv-d">' + esc(w.st) + ' ' + esc(longDate(w.decided.on)) + ' by ' + esc(w.decided.by) + '</div>' : '')
-            + '</div>' : '')
+      var dec = open && req
+        ? '<span class="sc-wt-acts"><button class="btn-ghost-danger btn-sm" type="button" data-sc-wv="Denied" data-i="' + i + '">Deny</button>'
+          + '<button class="btn-solid btn-sm" type="button" data-sc-wv="Granted" data-i="' + i + '">Grant</button></span>'
+        /* one line, the same height as the Deny/Grant pair, so deciding never resizes the card */
+        : '<span class="sc-wt-dec"' + (w.decided ? ' title="' + esc(w.st + ' ' + longDate(w.decided.on) + ' by ' + w.decided.by) + '"' : '') + '>'
+          + (open ? '<button class="btn-text" type="button" data-sc-wv="Requested" data-i="' + i + '">Change</button>' : '')
+          + spill(SC_WV[w.st], w.st) + '</span>';
+      /* who, then what they did, then what they said: each in its own band of the card */
+      var fact = function(k, v, sub){ return '<div><dt>' + k + '</dt><dd>' + v + (sub ? '<small>' + sub + '</small>' : '') + '</dd></div>'; };
+      return '<div class="sc-wc is-' + w.st.toLowerCase() + '" id="sc-wv-' + i + '">'
+        + '<div class="sc-wc-top"><div class="nm"><a href="#" class="t-link" data-sc-fac="' + i + '">' + esc(f.name) + '</a>'
+        + '<small>' + esc(f.type) + ' · ' + esc(f.addr) + '</small></div>' + dec + '</div>'
+        + '<dl class="sc-wc-facts">'
+        + fact("Basis", esc(SC_BASIS_SHORT[w.basis] || w.basis))
+        + fact("Prior sampling", esc(longDate(w.on)), w.n + ' samples')
+        + fact("Remediation", esc(w.remed))
+        + '</dl>'
+        + (w.cmt ? '<p class="sc-wc-cmt">“' + esc(w.cmt) + '”<span>Utility comment</span></p>' : '')
         + '</div>';
     }).join("");
-    var more = pages > 1
-      ? '<div class="sc-wvpg"><span>' + (pg * SC_WV_PER + 1) + '\u2013' + (pg * SC_WV_PER + shown.length) + ' of ' + list.length + '</span>'
-        + '<div class="pager"><button type="button" data-sc-wvpg="-1"' + (pg === 0 ? ' disabled' : '') + '><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.6 3.4 5 8l4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</button>'
+    var pager = pages > 1
+      ? '<div class="sc-wvpg2"><span>' + (pg * PER + 1) + '–' + (pg * PER + pageItems.length) + ' of ' + items.length + '</span>'
+        + '<div class="pager"><button type="button" data-sc-wvpg="-1"' + (pg === 0 ? ' disabled' : '') + '>' + SC_PG_PREV + ' Previous</button>'
         + '<span class="pg-n">Page ' + (pg + 1) + ' of ' + pages + '</span>'
-        + '<button type="button" data-sc-wvpg="1"' + (pg >= pages - 1 ? ' disabled' : '') + '>Next <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.4 3.4 11 8l-4.6 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>'
+        + '<button type="button" data-sc-wvpg="1"' + (pg >= pages - 1 ? ' disabled' : '') + '>Next ' + SC_PG_NEXT + '</button></div></div>'
       : '';
-    return '<section class="domain sc-wvlist">' + bar
-      + (list.length ? hd + rows + more : '<p class="sc-empty">' + (tab === "todo" ? "Every waiver request is decided." : "No " + tab.toLowerCase() + " waivers.") + '</p>')
-      + '</section>';
+    return head + '<div class="sc-wvlist">' + hd + cards + '</div>' + pager;
   }
 
   function scCertHtml(p){
-    return '<h2 class="sec-head">Certification</h2>'
-      + '<section class="domain"><div class="sc-cert"><span class="sc-cert-ico">' + ICO_SCHOOL + '</span><div style="min-width:0">'
+    return '<section class="domain"><div class="sc-cert"><span class="sc-cert-ico">' + ICO_SCHOOL + '</span><div style="min-width:0">'
       + '<h3>Certified: serves no schools or child care facilities</h3>'
       + '<p>' + esc(p.pws) + ' submitted a certification instead of a list. If it’s accepted, there’s nothing to sample for this period.</p>'
       + '<div class="sc-quote">I certify that ' + esc(p.pws) + ' does not serve any schools or licensed child care facilities as defined in §141.2.</div>'
@@ -11210,6 +11307,19 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
     var wv = e.target.closest("[data-sc-wv]");
     if (wv){ scSetWaiver([Number(wv.getAttribute("data-i"))], wv.getAttribute("data-sc-wv")); return; }
     if (e.target.closest("#scActivity")){ e.preventDefault(); scActivity(); return; }
+    if (e.target.closest("[data-sc-prior]")){
+      e.preventDefault();
+      openDrawer({title:"Attempt " + p.prior.att + " rejected", sub:p.pws + " · " + longDate(p.prior.on) + " · " + p.prior.by,
+        body: dwSec("Comment sent to the utility", '<p class="dw-note" style="color:var(--text)">' + esc(p.prior.text) + '</p>')});
+      return;
+    }
+    if (e.target.closest("[data-sc-cert]")){
+      e.preventDefault();
+      openDrawer({title:"Certification", sub:p.pws + " · Attempt " + p.att,
+        body: dwSec("Statement", '<p class="dw-note" style="color:var(--text)">' + esc(scCertText(p)) + '</p>')
+          + dwSec("Signed", dwFacts([["Name", esc(p.by)], ["Title", esc(p.byTitle)], ["Date", esc(longDate(p.date))]]))});
+      return;
+    }
     var vb = e.target.closest("[data-sc-base]");
     if (vb){ e.preventDefault(); rpGoBase(Number(vb.getAttribute("data-sc-base"))); return; }
   });
@@ -13184,20 +13294,28 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       });
       return c;
     }
-    function trkHtml(){
+    function trkHtml(acts){
       var r = morSubs[F.ix], c = counts(), when = r[2] === "—" ? "" : " · Received " + esc(shiftDate(r[2], F.w.period));
       function cnt(dot, n, a, b, k){
         var on = F.filt && F.filt.k === k;
         return '<button type="button" class="fw-cnt' + (on ? " is-on" : "") + '" data-filt="' + k + '" aria-pressed="' + !!on + '"' + (n ? "" : ' disabled title="Nothing to show"')
           + '><i style="background:' + dot + '"></i><b>' + n + '</b> ' + (n === 1 ? a : b) + (on ? SV.x : "") + '</button>'; }
-      return '<div class="fw-card fw-trk"><span class="fw-trk-l"><b>' + esc(r[0]) + (r[1] === "—" ? "" : " · " + esc(r[1])) + '</b>'
-        + '<span>' + r[3] + ' · ' + esc(F.w.period) + when + ' · PWSID ' + pwsid(F.ix) + '</span></span>'
-        + '<div class="fw-trk-list">'
-        + cnt("var(--crit)", c.v, "violation", "violations", "v") + cnt("var(--dv-amber)", c.a, "alert", "alerts", "a")
-        + cnt("#8C1D40", c.conf, "confirmed", "confirmed", "conf") + cnt("var(--btn-line)", c.dis, "dismissed", "dismissed", "dis")
-        + (c.res ? cnt("var(--ok)", c.res, "resolved", "resolved", "res") : "")
-        + cnt("#9DC7B4", c.pass, "passing", "passing", "pass") + '</div>'
-        + contactHtml(F.ix, F.w, "in-fw") + '</div>';
+      var k = contactOf(F.ix);
+      return '<div class="fw-card fw-con1"><span class="fw-con1-k">Contact</span>'
+        + '<span class="fw-con1-who"><b>' + esc(k.name) + '</b> · ' + esc(k.role) + '</span>'
+        + '<a href="mailto:' + k.email + '" data-crmail="' + F.ix + '">' + SVG_MAIL + esc(k.email) + '</a>'
+        + '<a href="tel:' + k.phone.replace(/[^0-9]/g, "") + '" data-crcall="' + F.ix + '">' + SVG_PHONE + esc(k.phone) + '</a>'
+        + '<button type="button" class="b b-s b-sm cr-con-go" data-crmail="' + F.ix + '">' + SVG_MAIL + 'Email ' + esc(k.first) + '</button></div>'
+        /* category tabs (Calypso raised tabs): one per kind of calculation, only when there are any.
+           The current step's own tab is always there, so the tab you're on never disappears. */
+        + (function(){
+            var selK = F.filt ? F.filt.k : ({viol:"v", alert:"a", pass:"pass"})[steps()[F.step].key];
+            var tabs = [["v","Violations",c.v],["a","Alerts",c.a],["conf","Confirmed",c.conf],["dis","Dismissed",c.dis],["res","Resolved",c.res],["pass","Passing",c.pass]]
+              .filter(function(t){ return t[2] > 0 || t[0] === selK; });
+            return '<div class="tabs fw-ctabs" role="tablist" aria-label="Calculations">' + tabs.map(function(t){
+                return '<button type="button" class="tab" role="tab" data-filt="' + t[0] + '" aria-selected="' + (t[0] === selK) + '">' + t[1] + '<span class="tab-ct">' + t[2] + '</span></button>';
+              }).join("") + (acts || "") + '</div>';
+          })();
     }
 
     /* ---------------- paging: 10 rows a page everywhere in the flow ---------------- */
@@ -13288,9 +13406,9 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
 
     /* ---------------- rows ---------------- */
     function reqCell(c){
-      return '<div class="cr-req"><b>' + esc(c.r.name) + '</b><small>' + esc(M.CHECK[c.r.check]) + ' · ' + esc(M.sampling(c.r)) + '</small>'
-        + '<div class="rq-cols">' + M.chipList(c.els) + '</div>'
-        + '<button type="button" class="cr-more" data-det="' + c.id + '" aria-expanded="' + !!F.open[c.id] + '">' + (F.open[c.id] ? "Hide details" : "Show details") + SV.chev + '</button></div>';
+      var els = M.chipList(c.els).replace(/<\/span>/g, "\u0001").replace(/<[^>]+>/g, "").split("\u0001").filter(Boolean).join(", ");
+      return '<div class="cr-req"><b>' + esc(c.r.name) + '</b><small>' + esc(els) + ' · ' + esc(M.sampling(c.r))
+        + ' <button type="button" class="cr-more" data-det="' + c.id + '" aria-expanded="' + !!F.open[c.id] + '">' + (F.open[c.id] ? "Hide" : "Details") + SV.chev + '</button></small></div>';
     }
     function evalCell(c, quiet){
       var e = evaluated(c);
@@ -13301,7 +13419,7 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       var act;
       if (mode === "todo"){
         act = '<div class="fw-act"><button type="button" class="fw-link" data-ed="dismiss" data-id="' + c.id + '">Dismiss</button>'
-          + '<button type="button" class="b b-s b-sm" data-confirm="' + c.id + '">Confirm ' + c.outcome.toLowerCase() + '</button></div>';
+          + '<button type="button" class="b b-p b-sm" data-confirm="' + c.id + '">Confirm ' + c.outcome.toLowerCase() + '</button></div>';
       } else if (mode === "done"){
         var d = DEC[dr.status];
         act = '<div class="fw-decided"><span class="fw-dec ' + d[0] + '">' + (dr.status === "Open" ? "" : SV.check) + d[1] + '</span>'
@@ -13317,9 +13435,9 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       var h = '<tr class="' + cls + '" data-row="' + c.id + '">'
         + (mode === "todo" ? '<td class="c-cb"><label class="fw-cb"><input type="checkbox" data-sel="' + c.id + '"' + (F.sel[c.id] ? " checked" : "") + ' aria-label="Select ' + esc(c.r.name) + '"></label></td>' : '<td class="c-cb"></td>')
         + '<td>' + reqCell(c) + '</td><td>' + evalCell(c, quiet && mode !== "todo") + '</td><td>' + sampling(c) + '</td>'
-        + '<td>' + outcomePill(c, quiet && mode !== "todo") + '</td><td class="c-act">' + act + '</td></tr>';
-      if (F.edit && F.edit.id === c.id) h += editorRow(F.edit, 6);
-      if (F.open[c.id]) h += '<tr class="cr-det"><td colspan="6">' + details(c) + '</td></tr>';
+        + '<td class="c-act">' + act + '</td></tr>';
+      if (F.edit && F.edit.id === c.id) h += editorRow(F.edit, 5);
+      if (F.open[c.id]) h += '<tr class="cr-det"><td colspan="5">' + details(c) + '</td></tr>';
       return h;
     }
     function editorRow(ed, span){
@@ -13345,7 +13463,10 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       var all = inStep(key).length;
       var h = head(s.name, (isV ? "Calculations that failed a requirement set as a violation. " : "Calculations that failed a requirement set as an alert. ")
         + (F.reviewed && !T.todo.length ? "These were decided in the saved review. Reopen one to change it." : "Confirm or dismiss each one."));
-      h += trkHtml();
+      var selN = Object.keys(F.sel).filter(function(k){ return F.sel[k] && !F.draft[k]; }).length;
+      h += trkHtml(!F.filt && tab === "todo" && left.length > 1 && !selN
+        ? '<span class="fw-tabs-acts"><button type="button" class="fw-link" data-bulk="dismissall">Dismiss all ' + left.length + '</button>'
+          + '<button type="button" class="b b-s b-sm" data-bulk="confirmall">Confirm all ' + left.length + '</button></span>' : '');
       if (!all){
         h += '<div class="fw-card"><div class="fw-done" style="padding:40px"><div class="fw-done-ico">' + SV.checkL + '</div><h2>No ' + word + 's this month</h2>'
           + '<p>Every requirement set as ' + (isV ? "a violation" : "an alert") + ' passed for this report.</p></div></div>';
@@ -13354,13 +13475,9 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       var cnt = {todo: left.length, prev: T.prev.length};
       if (F.filt && F.filt.k !== "pass"){
         var fm = inStep(key).filter(function(c){ return filtMatch(c, F.filt.k); }).length;
-        h += '<div class="fw-card"><div class="fw-tb is-filt"><span>' + SV.filter + 'Showing <b>' + fm + ' ' + (FILT[F.filt.k].out ? FILT[F.filt.k].lbl : FILT[F.filt.k].lbl + " " + word + (fm === 1 ? "" : "s")) + '</b> in this step</span>'
-          + '<button type="button" class="b b-s b-sm" data-filt="clear">Clear filter</button></div>';
+        h += '<div class="fw-card">';
       } else
-      h += '<div class="fw-card"><div class="fw-tabs" role="tablist">'
-        + [["todo","To review"],["prev","Previously reviewed"]].map(function(t){
-            return '<button type="button" class="fw-tab" role="tab" data-tab="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] + '<span>' + cnt[t[0]] + '</span></button>';
-          }).join("") + '</div>';
+      h += '<div class="fw-card">';
       var selIds = Object.keys(F.sel).filter(function(k){ return F.sel[k] && !F.draft[k]; });
       if (F.filt && F.filt.k !== "pass"){ /* filter bar already drawn */ }
       else if (tab === "todo" && left.length){
@@ -13369,9 +13486,7 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
             + '<button type="button" class="fw-link" data-a="clearsel">Clear</button>'
             + '<button type="button" class="fw-link" data-bulk="dismiss">Dismiss ' + selIds.length + '</button>'
             + '<button type="button" class="b b-s b-sm" data-bulk="confirm">Confirm ' + selIds.length + '</button></div>'
-          : '<div class="fw-tb"><span>' + (dn.length ? '<b>' + dn.length + ' of ' + T.todo.length + '</b> decided. ' : "") + 'Decide one at a time, or tick several to act on them together.</span>'
-            + (left.length > 1 ? '<button type="button" class="fw-link" data-bulk="dismissall">Dismiss all (' + left.length + ')</button>'
-              + '<button type="button" class="b b-s b-sm" data-bulk="confirmall">Confirm all (' + left.length + ')</button>' : "") + '</div>';
+          : '';
       } else if (tab === "todo"){
         h += '<div class="fw-tb"><span><b>All ' + T.todo.length + ' decided.</b> Nothing is saved until you click <b>Save review</b> on the last step. Undo any decision below.</span></div>';
       } else if (tab === "prev"){
@@ -13384,8 +13499,8 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       }
       var pk = key + ":" + tab + (F.filt ? ":" + F.filt.k : ""), rows = pgSlice(pk, src);
       h += '<span class="fw-pgtop" data-pgtop="' + pk + '"></span>';
-      h += rows.length ? '<div class="fw-tblw"><table class="fw-tbl"><colgroup><col style="width:52px"><col><col style="width:220px"><col style="width:150px"><col style="width:130px"><col style="width:300px"></colgroup>'
-          + '<thead><tr><th></th><th>Requirement</th><th>Evaluated</th><th>Sampling</th><th>Proposed</th><th style="text-align:right">Decision</th></tr></thead><tbody>'
+      h += rows.length ? '<div class="fw-tblw"><table class="fw-tbl"><colgroup><col style="width:52px"><col><col style="width:200px"><col style="width:150px"><col style="width:260px"></colgroup>'
+          + '<thead><tr><th></th><th>Requirement</th><th>Evaluated</th><th>Sampling</th><th style="text-align:right">Decision</th></tr></thead><tbody>'
           + rows.map(function(c){ return rowHtml(c, F.draft[c.id] ? "done" : tab === "prev" ? "prev" : st(c) === "Open" ? "todo" : "prev"); }).join("") + '</tbody></table></div>' + pager(pk, src.length, word + "s")
         : '<div style="padding:22px"><p class="fw-empty">' + (tab === "filt" ? "Nothing in this step matches the filter." : tab === "todo" ? "Nothing left to review here. Continue to the next step." : "Nothing was reviewed before this review.") + '</p></div>';
       h += '</div>';
@@ -13501,7 +13616,7 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
     }
     function head(title, sub, noExport){
       var s = steps();
-      return '<div class="fw-head"><div><div class="fw-head-ov">' + esc(morSubs[F.ix][0]) + (F.reviewed ? ' · Reviewed' : '') + ' · Step ' + (F.step + 1) + ' of ' + s.length + '</div><h1>' + esc(title) + '</h1><p>' + esc(sub) + '</p></div>'
+      return '<div class="fw-head"><div>' + (F.reviewed ? '<div class="fw-head-ov">Reviewed</div>' : '') + '<h1>' + esc(title) + '</h1><p>' + esc(sub) + '</p></div>'
         + '<div class="fw-head-acts"><button type="button" class="b b-s" data-a="export">' + SV.dl + 'Export</button></div></div>';
     }
 
@@ -13580,9 +13695,17 @@ body:has(#lgb.has-panel) .toast{left:calc(205px + (100vw - 645px) / 2)}
       }
       if (t.hasAttribute("data-filt")){
         var fk = t.getAttribute("data-filt"), ssF = steps(), cur = ssF[F.step].key;
-        if (fk === "clear" || (F.filt && F.filt.k === fk)){ F.filt = null; render(); return; }
+        if (fk === "clear"){ F.filt = null; render(); return; }
+        var own = fk === "v" ? "viol" : fk === "a" ? "alert" : fk === "pass" ? "pass" : null;
+        if (own){
+          F.sel = {}; F.edit = null;
+          var si = F.step; ssF.forEach(function(x, i){ if (x.key === own) si = i; });
+          if (si === F.step){ F.filt = null; render(); } else go(si);
+          return;
+        }
+        if (F.filt && F.filt.k === fk) return;
         F.filt = {k:fk}; F.sel = {}; F.edit = null;
-        var target = fk === "v" ? "viol" : fk === "a" ? "alert" : fk === "pass" ? "pass" : null;
+        var target = null;
         if (!target){
           if ((cur === "viol" || cur === "alert") && inStep(cur).some(function(c){ return filtMatch(c, fk); })) target = cur;
           else target = inStep("viol").some(function(c){ return filtMatch(c, fk); }) ? "viol" : "alert";
